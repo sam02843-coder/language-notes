@@ -1,0 +1,173 @@
+"use strict";
+const root=document.getElementById("app");
+const LANGS={
+ en:{name:"영어 어휘 학습하기",short:"영어 어휘",book:"EN",sub:"고급 어휘 · 지리 용어"},
+ ja:{name:"한자 및 일본어 어휘 학습하기",short:"한자 및 일본어",book:"漢・日",sub:"한자 · 일본어"},
+ es:{name:"스페인어 어휘 학습하기",short:"스페인어 어휘",book:"ES",sub:"Español · English"}
+};
+const $=(tag,cls="",txt="")=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+const btn=(text,cls,action)=>{const e=$("button",cls,text);e.type="button";e.addEventListener("click",action);return e};
+const append=(p,...children)=>{p.append(...children);return p};
+const shuffle=(arr)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+const TYPES=["en","kanji","ja","es"];
+const LANG_TYPES={en:["en"],ja:["kanji","ja"],es:["es"]};
+const SIZES={en:2,kanji:5,ja:3,es:2};
+let DAYS=[];
+const dayCache=new Map();
+const descriptor=(day,type,i)=>({id:`${day}-${type}-${i}`,day,type,lang:type==="kanji"?"ja":type,index:i});
+const cardRefs=(d,lang)=> (lang?LANG_TYPES[lang]:TYPES).flatMap(type=>Array.from({length:d.counts[type]},(_,i)=>descriptor(d.day,type,i)));
+const allRefs=()=>DAYS.flatMap(d=>cardRefs(d));
+const totalCards=()=>DAYS.reduce((n,d)=>n+TYPES.reduce((s,t)=>s+d.counts[t],0),0);
+async function getJson(path){
+ const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw new Error("데이터 파일을 불러오지 못했습니다.");return r.json();
+}
+function validateManifest(data){
+ if(!Array.isArray(data)||!data.length)throw new Error("목록 파일이 비어 있습니다.");
+ const ids=new Set();
+ for(const d of data){
+  if(!Number.isInteger(d.day)||d.day<1||ids.has(d.day)||typeof d.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!d.counts||!TYPES.every(t=>Number.isInteger(d.counts[t])&&d.counts[t]>=0))throw new Error("목록 파일의 형식이 잘못되었습니다.");
+  ids.add(d.day);
+ }return data.sort((a,b)=>a.day-b.day);
+}
+async function getDay(day){
+ if(dayCache.has(day))return dayCache.get(day);
+ const task=(async()=>{
+  const d=await getJson("./data/day-"+String(day).padStart(3,"0")+".json"),m=DAYS.find(x=>x.day===day);
+  if(!m||d.day!==day||d.date!==m.date||!TYPES.every(t=>Array.isArray(d[t])&&d[t].length===m.counts[t]&&d[t].every(row=>Array.isArray(row)&&row.length===SIZES[t]&&row.every(v=>typeof v==="string"))))throw new Error("목록 갱신 중입니다. 새로고침 후 다시 시도해 주세요.");
+  return d;
+ })();
+ dayCache.set(day,task);try{return await task}catch(e){dayCache.delete(day);throw e;}
+}
+async function hydrate(refs){
+ const dayNums=[...new Set(refs.map(r=>r.day))];
+ const records=new Map(await Promise.all(dayNums.map(async day=>[day,await getDay(day)])));
+ return refs.map(r=>({...r,data:records.get(r.day)[r.type][r.index]}));
+}
+let navigation=0;
+function showLoading(){
+ root.replaceChildren($( "p","help","단어 카드를 불러오는 중…"),btn("목록으로","outline",renderHome));
+}
+function showError(e){
+ root.replaceChildren($("p","help",e?.message||"단어 목록을 불러올 수 없습니다."),btn("새로고침","outline",()=>location.reload()),btn("목록으로","outline",()=>DAYS.length?renderHome():location.reload()));
+}
+const progressKey=(day,lang,dir="normal")=>`language-notes-v1:${day}:${lang}:${dir}`;
+function readKnown(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?new Set(v):new Set()}catch{return new Set()}}
+function writeKnown(key,set){try{localStorage.setItem(key,JSON.stringify([...set]))}catch{}}
+function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
+let expanded=new Set(), session=null;
+function renderHome(){
+ navigation++;session=null;root.replaceChildren();
+ const intro=$("div","intro");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
+ const total=$("div","total");append(total,$("strong","",String(totalCards())),$("span","","장 누적"));append(intro,heading,total);root.append(intro);
+ const random=btn("","random-button",startRandom);const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
+ const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","","모든 DAY · 모든 언어에서 무작위 추출"));
+ append(random,glyph,randomText,$("span","count",Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
+ const section=$("div","section-title");append(section,$("h2","","DAY 목록"),$("span","",DAYS.length+"일"));root.append(section);
+ const list=$("div","day-list");
+ [...DAYS].sort((a,b)=>b.day-a.day).forEach(d=>{
+  const detail=$("details","day");detail.open=expanded.has(d.day);detail.addEventListener("toggle",()=>{if(detail.open)expanded.add(d.day);else expanded.delete(d.day)});
+  const summary=$("summary");const title=$("div");append(title,$("div","day-number","DAY "+d.day),$("div","day-date",dateLabel(d.date)));
+  const meta=$("div","day-meta");const c=cardRefs(d).length;const chevron=$("span","chevron");chevron.setAttribute("aria-hidden","true");append(meta,$("span","",c+"장"),chevron);append(summary,title,meta);detail.append(summary);
+  const decks=$("div","day-decks");
+  for(const lang of ["en","ja","es"]){
+   const info=LANGS[lang],cards=cardRefs(d,lang),known=readKnown(progressKey(d.day,lang));
+   const completed=cards.filter(c=>known.has(c.id)).length;
+   const b=btn("",`deck-button deck-${lang}`,()=>startDay(d.day,lang));const label=$("div");append(label,$("span","deck-title",info.name),$("span","deck-meta",lang==="ja"?`한자 ${cards.filter(c=>c.type==="kanji").length}장 · 일본어 ${cards.filter(c=>c.type==="ja").length}장`:`${cards.length}장 · ${info.sub}`));
+   append(b,$("span","book",info.book),label,$("span","deck-status",completed===cards.length&&cards.length>0?"완료 ✓":`${completed}/${cards.length}`));
+   b.disabled=!cards.length;decks.append(b);
+  }
+  detail.append(decks);list.append(detail);
+ });root.append(list);
+ window.scrollTo(0,0);
+}
+async function startDay(day,lang,dir="normal"){
+ const ticket=++navigation;showLoading();
+ try{
+  const pool=await hydrate(cardRefs(DAYS.find(d=>d.day===day),lang));if(ticket!==navigation)return;
+  const key=progressKey(day,lang,dir),known=readKnown(key);
+  session={mode:"daily",day,lang,dir,pool,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:0,flipped:false};renderStudy(true);
+ }catch(e){if(ticket===navigation)showError(e);}
+}
+async function startRandom(){
+ const ticket=++navigation;showLoading();
+ try{
+  const pool=await hydrate(shuffle(allRefs()).slice(0,10));if(ticket!==navigation)return;
+  session={mode:"random",lang:"random",dir:"normal",pool,known:new Set(),queue:[...pool],attempts:0,flipped:false};renderStudy(true);
+ }catch(e){if(ticket===navigation)showError(e);}
+}
+function resetSession(){
+ if(!session)return;
+ if(session.mode==="random"){startRandom();return}
+ session.known=new Set();writeKnown(session.key,session.known);session.queue=shuffle(session.pool);session.flipped=false;session.attempts=0;renderStudy();
+}
+function answer(known){
+ const s=session;if(!s||!s.flipped||!s.queue.length)return;
+ const c=s.queue.shift();s.attempts++;
+ if(known){s.known.add(c.id);if(s.mode==="daily")writeKnown(s.key,s.known)}
+ else s.queue.push(c);
+ s.flipped=false;renderStudy();
+}
+function flip(){if(session&&session.queue.length){session.flipped=!session.flipped;renderFlash();}}
+function cardContents(card,flip,dir){
+ const [a,b,c,d,e]=card.data, frag=document.createDocumentFragment();
+ if(card.type==="kanji"){
+  const main=$("div","card-main kanji",flip&&b?`${a}（${b}）`:a);main.lang="ja";frag.append(main);
+  if(flip){
+   frag.append($("div","card-detail",c));
+   const readings=$("div","reading");
+   const kun=$("div"),on=$("div");const kd=$("span","",d),od=$("span","",e);kd.lang=od.lang="ja";
+   append(kun,$("small","","훈독"),kd);append(on,$("small","","음독"),od);append(readings,kun,on);frag.append(readings);
+  }
+ } else if(card.type==="ja"){
+  const main=$("div","card-main",flip?`${a}（${b}）`:a);main.lang="ja";frag.append(main);if(flip)frag.append($("div","card-detail",c));
+ } else {
+  const reversed=card.type==="es"&&dir==="reverse";
+  const value=(flip!==reversed)?b:a;const main=$("div","card-main",value);
+  main.lang=card.type==="en"?(flip?"ko":"en"):((flip!==reversed)?"en":"es");
+  frag.append(main);
+ }
+ return frag;
+}
+function renderFlash(){
+ const s=session,card=s.queue[0],area=document.getElementById("flash-area");if(!card||!area)return;
+ area.replaceChildren();
+ const flash=btn("",`flash-card deck-${card.lang}${s.flipped?" back":""}`,flip);
+ flash.id="active-card";flash.setAttribute("aria-label",s.flipped?"카드 앞면으로 뒤집기":"카드 정답 보기");flash.setAttribute("aria-pressed",String(s.flipped));
+ const categories={en:"EN · 영어",es:"ES · Español",kanji:"漢字 · 한자",ja:"単語 · 일본어"};
+ const type=categories[card.type];
+ append(flash,$("span","card-category",type),$("span","card-origin","DAY "+card.day),cardContents(card,s.flipped,s.dir),$("span","card-hint",s.flipped?"탭하여 앞면 보기":"탭하여 정답 보기"));
+ const actions=$("div","study-actions");const retry=btn("다시 학습","retry",()=>answer(false)),master=btn("암기 완료 ✓","master",()=>answer(true));retry.disabled=master.disabled=!s.flipped;
+ append(actions,retry,master);append(area,flash,actions,$("p","help",s.flipped?"모르면 뒤로 보내고, 알면 암기 완료를 선택하세요.":"뜻이나 독음을 떠올린 뒤 카드를 뒤집으세요."));
+}
+function renderStudy(scroll=false){
+ const s=session;if(!s)return;
+ root.replaceChildren();
+ const layout=$("section","study deck-"+s.lang);
+ const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome),$("span","header-sub",s.mode==="daily"?"DAY "+s.day+" · "+dateLabel(DAYS.find(d=>d.day===s.day).date):"무작위 복습"));layout.append(top);
+ const heading=$("div","study-heading");append(heading,$("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short),$("p","",s.mode==="random"?"이번 10장만 학습하며 암기 기록은 저장하지 않습니다.":s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다."));layout.append(heading);
+ const total=s.pool.length,done=total-s.queue.length;
+ const progress=$("div","progress-row");const count=$("span");append(count,$("strong","",String(done)),document.createTextNode(" / "+total+"장 암기"));append(progress,count,$("span","",s.queue.length+"장 남음"));
+ const track=$("div","progress-track");track.setAttribute("role","progressbar");track.setAttribute("aria-label","암기 진행률");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(total));track.setAttribute("aria-valuenow",String(done));const fill=$("div","progress-fill");fill.style.width=(total?done/total*100:0)+"%";track.append(fill);append(layout,progress,track);
+ if(s.lang==="es"){
+  const modes=$("div","mode-row");[["normal","ES → EN"],["reverse","EN → ES"]].forEach(([dir,label])=>{const b=btn(label,"",()=>{if(s.dir!==dir)startDay(s.day,s.lang,dir)});b.setAttribute("aria-pressed",String(s.dir===dir));modes.append(b)});layout.append(modes);
+ }
+ if(s.queue.length){
+  const area=$("div","card-container");area.id="flash-area";layout.append(area);
+  const bottom=$("div","study-bottom");append(bottom,$("small","",`시도 ${s.attempts}회`),btn("남은 카드 섞기","subtle-button",()=>{s.queue=shuffle(s.queue);s.flipped=false;renderStudy()}));
+  if(s.mode==="daily")bottom.append(btn("처음부터","subtle-button",()=>{if(confirm("이 학습의 암기 기록을 초기화할까요?"))resetSession()}));
+  layout.append(bottom);
+ }else{
+  const doneBox=$("div","done");append(doneBox,$("div","done-icon","✓"),$("h2","","암기 완료!"),$("p","",`${total}장을 모두 암기했어요.`));
+  if(s.mode==="random")doneBox.append($("p","","이번 복습 내용은 저장되지 않습니다."));
+  const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?"새 카드 10장":"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions);layout.append(doneBox);
+ }
+ root.append(layout);
+ if(s.queue.length)renderFlash();
+ if(scroll)window.scrollTo(0,0);
+}
+document.getElementById("home-link").addEventListener("click",renderHome);
+document.addEventListener("keydown",e=>{if(!session||!session.queue.length||e.target.tagName==="BUTTON"||e.repeat)return;if(e.code==="Space"){e.preventDefault();flip();}else if(e.key==="1"&&session.flipped){answer(false)}else if(e.key==="2"&&session.flipped){answer(true)}});
+(async()=>{
+ try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);renderHome();}
+ catch(e){showError(e);}
+})();
