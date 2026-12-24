@@ -7,11 +7,9 @@
   const VERIFIER = "d29f080270b5ed8212d72c0014a4363bfe7a06f7828a629ffaaade5f706d0690";
   const ITERATIONS = 600000;
   const STATE_KEY = "geo-quiz-screen-lock:v1";
-  const STATE_VALUE = "unlocked";
   const login = document.getElementById("geo-login");
   const quiz = document.getElementById("quiz-app");
   const footer = document.querySelector(".quiz-footer");
-  const logout = document.getElementById("geo-logout");
   const form = document.getElementById("geo-login-form");
   const username = document.getElementById("geo-username");
   const password = document.getElementById("geo-password");
@@ -20,33 +18,21 @@
   const submit = document.getElementById("geo-login-submit");
   let unlocked = false;
   let pending = false;
-  function saved() {
-    try { if (localStorage.getItem(STATE_KEY) === STATE_VALUE) return true; } catch {}
-    try { return sessionStorage.getItem(STATE_KEY) === STATE_VALUE; } catch { return false; }
+  const auth = window.StudyAuth;
+  const returnTo = auth.returnTarget();
+  if(returnTo) {
+    document.getElementById("geo-login-title").textContent = "학습 노트";
+    const title = document.getElementById("geo-note-link");
+    if(title){title.textContent="학습 노트";title.href="../";}
   }
-  function clearState() {
-    try { localStorage.removeItem(STATE_KEY); } catch {}
-    try { sessionStorage.removeItem(STATE_KEY); } catch {}
-  }
-  function saveState(persistent) {
-    clearState();
-    try {
-      (persistent ? localStorage : sessionStorage).setItem(STATE_KEY, STATE_VALUE);
-      return true;
-    } catch {
-      if (persistent) {
-        try { sessionStorage.setItem(STATE_KEY, STATE_VALUE); } catch {}
-      }
-      return false;
-    }
-  }
+  function saved() { return auth.isLoggedIn(); }
   function unlock(passwordValue = "") {
     if (unlocked) return;
     unlocked = true;
     login.hidden = true;
     quiz.hidden = false;
     footer.hidden = false;
-    logout.hidden = false;
+    auth.refresh();
     password.value = "";
     if(passwordValue) window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
@@ -83,7 +69,17 @@
         password.focus();
         return;
       }
-      saveState(remember.checked);
+      const stored = auth.save(remember.checked);
+      if (returnTo) {
+        if (!stored) {
+          message.textContent = "로그인 상태를 저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.";
+          password.value = "";
+          return;
+        }
+        password.value = "";
+        location.replace(returnTo.href);
+        return;
+      }
       unlock(password.value);
     } catch {
       message.textContent = "로그인할 수 없습니다. HTTPS 연결을 확인한 뒤 다시 시도해 주세요.";
@@ -93,14 +89,22 @@
       submit.textContent = "로그인";
     }
   });
-  logout.addEventListener("click", () => {
-    window.GeoCrypto?.lock();
-    clearState();
-    location.reload();
+  document.getElementById("geo-note-link")?.addEventListener("click", event => {
+    if(unlocked && !returnTo) {
+      event.preventDefault();
+      if(location.hash)location.hash="";
+      else window.scrollTo(0,0);
+    }
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === STATE_KEY && unlocked && !saved()) location.reload();
+    if ((event.key === STATE_KEY || event.key === null) && unlocked !== saved()) {
+      if(!saved())window.GeoCrypto?.lock();
+      location.reload();
+    }
   });
   submit.disabled = false;
-  if (saved()) unlock();
+  if (saved()) {
+    if(returnTo)location.replace(returnTo.href);
+    else unlock();
+  }
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#fcfbfa">
 <meta name="description" content="일일 영어 독해 지리 퀴즈 · 지리 임용 전문용어 이중 인출">
 <title>일일 영어 독해 지리 퀴즈</title>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -12,17 +12,22 @@
 <link rel="stylesheet" href="../portal.css">
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="login.css?v=1">
+<link rel="stylesheet" href="../header.css?v=1">
+<script src="../header.js?v=1" defer></script>
 <script src="result-crypto.js?v=1" defer></script>
-<script src="login.js?v=2" defer></script>
+<script src="login.js?v=3" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand portal-brand" href="../" aria-label="학습 노트 홈"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>학습 노트</span></a>
-    <div class="geo-header-actions">
-      <button type="button" class="portal-back geo-logout" id="geo-logout" hidden>로그아웃</button>
-      <a class="portal-back" href="../">메인 메뉴</a>
+    <div class="header-brand-group">
+      <a class="header-logo-link" href="../" aria-label="학습 홈"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <a class="header-title" id="geo-note-link" href="./">영어 지리 노트</a>
     </div>
+    <nav class="header-actions" aria-label="사이트 메뉴">
+      <a class="portal-back header-action" href="#geo-login-form" data-site-auth data-return="geography">로그인</a>
+      <a class="portal-back header-action" href="../">학습 홈</a>
+    </nav>
   </div>
 </header>
 <main id="geo-login" class="geo-login">

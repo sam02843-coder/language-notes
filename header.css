@@ -1,0 +1,64 @@
+/* One shared, opaque sticky site bar. Keep the status-bar safe area covered. */
+:root {
+  --site-header-row-height:65px;
+  --site-header-height:calc(var(--site-header-row-height) + env(safe-area-inset-top, 0px) + 1px);
+  --site-header-surface:#fcfbfa;
+}
+html { scroll-padding-top:calc(var(--site-header-height) + 12px); }
+.site-header {
+  position:sticky; top:0; z-index:50; flex:0 0 auto; width:100%;
+  padding-top:env(safe-area-inset-top, 0px);
+  background:var(--site-header-surface); border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.site-header .header-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:880px; margin:0 auto; height:var(--site-header-row-height);
+  padding:0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px));
+  gap:12px; flex-wrap:nowrap;
+}
+.header-brand-group { display:flex; align-items:center; gap:9px; min-width:0; flex-shrink:0; }
+.header-logo-link {
+  flex:0 0 31px; width:31px; height:36px; display:grid; place-items:center;
+  color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent;
+}
+.header-title {
+  display:block; color:var(--ink); text-decoration:none; white-space:nowrap;
+  font-family:inherit; font-size:19px; line-height:1.2; font-weight:800; letter-spacing:-.6px;
+}
+.header-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.site-header .header-action {
+  display:inline-flex; align-items:center; justify-content:center;
+  height:34px; padding:0 10px; min-width:0; flex:0 0 auto; box-sizing:border-box;
+  font-family:inherit; font-size:13px; font-weight:650; line-height:1;
+  white-space:nowrap; color:var(--muted); text-decoration:none;
+  border:1px solid var(--line); border-radius:8px; background:transparent;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.site-header .header-action:hover { color:var(--ink); border-color:var(--muted); }
+.site-header :is(.header-logo-link,.header-title,.header-action):focus-visible {
+  outline:3px solid #42a39b; outline-offset:3px; border-radius:5px;
+}
+/* The quiz's own progress panel remains visible below the common header. */
+.quiz-progress { top:var(--site-header-height); }
+@media(max-width:480px) {
+  :root { --site-header-row-height:59px; }
+  .site-header .header-inner {
+    padding:0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px));
+    gap:8px;
+  }
+  .header-brand-group { gap:7px; }
+  .header-title { font-size:18px; }
+  .header-actions { gap:7px; }
+}
+@media(max-width:360px) {
+  .site-header .header-inner {
+    padding:0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+    gap:7px;
+  }
+  .header-brand-group { gap:6px; }
+  .header-logo-link { flex-basis:28px; width:28px; }
+  .header-title { font-size:16px; letter-spacing:-.55px; }
+  .header-actions { gap:6px; }
+  .site-header .header-action { padding:0 8px; }
+}

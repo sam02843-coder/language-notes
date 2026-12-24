@@ -171,7 +171,7 @@ function renderStudy(scroll=false){
  }else window.languageStudyAd?.remove();
  if(scroll)window.scrollTo(0,0);
 }
-document.getElementById("home-link").addEventListener("click",renderHome);
+document.getElementById("home-link").addEventListener("click",event=>{event.preventDefault();renderHome();});
 document.addEventListener("keydown",e=>{if(!session||!session.queue.length||e.target.tagName==="BUTTON"||e.repeat)return;if(e.code==="Space"){e.preventDefault();flip();}else if(e.key==="1"&&session.flipped){answer(false)}else if(e.key==="2"&&session.flipped){answer(true)}});
 (async()=>{
  try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);renderHome();}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#fcfbfa">
 <meta name="description" content="날짜별 영어, 한자·일본어, 스페인어 플래시카드와 무작위 복습">
 <title>언어 노트</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -12,17 +12,22 @@
 <link rel="stylesheet" href="style.css?v=ads1">
 <link rel="stylesheet" href="portal.css">
 
+<link rel="stylesheet" href="./header.css?v=1">
+<script src="./header.js?v=1" defer></script>
 <script src="language/ads.js?v=2" defer></script>
-<script src="app.js?v=ads1" defer></script>
+<script src="app.js?v=header1" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <button class="brand" id="home-link" aria-label="언어 노트 홈">
-      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>언어 노트</span>
-    </button>
-    <a class="portal-back" href="./" aria-label="학습 메뉴로 돌아가기">학습 홈</a>
+    <div class="header-brand-group">
+      <a class="header-logo-link" href="./" aria-label="학습 홈"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <a class="header-title" id="home-link" href="./language/">언어 노트</a>
+    </div>
+    <nav class="header-actions" aria-label="사이트 메뉴">
+      <a class="portal-back header-action" href="./geography/?return=language" data-site-auth data-return="language">로그인</a>
+      <a class="portal-back header-action" href="./">학습 홈</a>
+    </nav>
   </div>
 </header>
 <main id="app" tabindex="-1"><p role="status">학습 목록 불러오는 중…</p></main>
