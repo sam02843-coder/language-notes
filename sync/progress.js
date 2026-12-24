@@ -5,6 +5,16 @@ window.StudySync=(()=>{
  const DB="study-sync-keys-v1", SESSION="study-sync-session-v1", CACHE="study-sync-cache:v1:";
  const deckRE=/^language-notes-v1:([1-9]\d{0,6}):(en|ja|es):(normal|reverse)$/;
  const stampRE=/^\d{13}:[0-9a-f-]{36}$/;
+ // Reserve the upper half of the existing five-digit card-index range for
+ // individual unmark stamps. Older clients preserve these entries in merges
+ // even though they do not display or interpret them as actual cards.
+ const UNMARK_OFFSET=50000;
+ function unmarkId(id){
+  const m=/^(\d+-(?:en|ja|kanji|es)-)(\d{1,5})$/.exec(id);
+  if(!m||Number(m[2])>=UNMARK_OFFSET)throw Error("잘못된 카드 번호");
+  return m[1]+(UNMARK_OFFSET+Number(m[2]));
+ }
+ const isUnmarkId=id=>Number(id.split("-").at(-1))>=UNMARK_OFFSET;
  const empty=()=>({reset:"",cards:{}});
  let keys=null,states=new Map(),remote=new Map(),lastStamp=0,status="잠금 해제 필요",timer=null,running=false,again=false,localError=false,initialized=false,epoch=0;
  const persistence=new Map();
@@ -21,6 +31,12 @@ window.StudySync=(()=>{
    const m=/^([1-9]\d{0,6})-(en|ja|kanji|es)-(\d{1,5})$/.exec(id),stamp=s.cards[id];
    if(!m||m[1]!==match[1]||(match[2]==="ja"? !["ja","kanji"].includes(m[2]):m[2]!==match[2])||!validStamp(stamp)||stamp==="")throw Error("잘못된 카드 기록");
    if(stamp>out.reset)out.cards[id]=stamp;
+  }
+  // A newer unmark wins against a stale known stamp; unrelated cards survive.
+  for(const id of Object.keys(out.cards)){
+   if(isUnmarkId(id))continue;
+   const removed=out.cards[unmarkId(id)];
+   if(removed&&removed>=out.cards[id])delete out.cards[id];
   }
   return out;
  }
@@ -162,10 +178,17 @@ window.StudySync=(()=>{
   let remember=false;try{remember=localStorage.getItem("geo-quiz-screen-lock:v1")==="unlocked";}catch{}
   await prepare(password,remember);states=new Map();remote=new Map();initialized=false;await initialize();changed();return ready();
  }
- function known(deck){return new Set(Object.keys((states.get(deck)||empty()).cards));}
+ function known(deck){return new Set(Object.keys((states.get(deck)||empty()).cards).filter(id=>!isUnmarkId(id)));}
  function mark(deck,id){
   if(!ready())throw Error("동기화 기록을 잠금 해제하세요.");
+  unmarkId(id); // Validate a real card index before writing.
   const s=states.get(deck)||empty(),next=normalize(deck,{reset:s.reset,cards:{...s.cards,[id]:stamp()}});
+  states.set(deck,next);persist(deck,next);setStatus("저장 중…");schedule();
+ }
+ function unmark(deck,id){
+  if(!ready())throw Error("동기화 기록을 잠금 해제하세요.");
+  const s=states.get(deck)||empty(),marker=unmarkId(id);
+  const next=normalize(deck,{reset:s.reset,cards:{...s.cards,[marker]:stamp()}});
   states.set(deck,next);persist(deck,next);setStatus("저장 중…");schedule();
  }
  function reset(deck){
@@ -199,5 +222,5 @@ window.StudySync=(()=>{
  });
  setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},60000);
  async function flushLocal(){await Promise.allSettled([...persistence.values()]);}
- return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,mark,reset,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
+ return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,mark,unmark,reset,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();
