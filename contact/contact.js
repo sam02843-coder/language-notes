@@ -1,9 +1,9 @@
 "use strict";
 (()=>{
  const sitekey="0x4AAAAAAG_5Yj1A7bSNs7sa",endpoint="https://study-contact.sam02843.workers.dev/contact";
- const status=document.getElementById("contact-status"),widget=document.getElementById("contact-widget"),retry=document.getElementById("contact-retry"),mail=document.getElementById("contact-mail");
+ const status=document.getElementById("contact-status"),widget=document.getElementById("contact-widget"),retry=document.getElementById("contact-retry"),mail=document.getElementById("contact-mail"),address=document.getElementById("contact-address"),copy=document.getElementById("contact-copy"),copyStatus=document.getElementById("contact-copy-status");
  let id=null,generation=0,timeout=null,clearTimer=null,loaded=false;
- const clearMail=()=>{mail.hidden=true;mail.removeAttribute("href");};
+ const clearMail=()=>{mail.hidden=true;mail.removeAttribute("href");address.hidden=true;address.textContent="";copy.hidden=true;copyStatus.textContent="";};
  function fail(message){status.textContent=message;retry.hidden=false;clearMail();}
  async function verified(token,run){
   if(run!==generation)return;
@@ -15,11 +15,11 @@
    const {email}=await result.json();if(run!==generation)return;
    if(typeof email!=="string"||!/^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(email))throw new Error("invalid response");
    window.turnstile.remove(id);id=null;widget.hidden=true;
-   status.textContent="인증이 완료되었습니다. 메일 앱이 열리지 않으면 아래 버튼을 눌러 주세요.";
-   mail.href="mailto:"+email+"?subject="+encodeURIComponent("[학습 노트] 사이트 문의");
+   status.textContent="인증이 완료되었습니다. 아래 이메일 주소로 문의해 주세요.";
+   address.textContent=email;address.hidden=false;copy.hidden=false;
+   mail.href="mailto:"+email;
    mail.hidden=false;
    clearTimeout(clearTimer);clearTimer=setTimeout(()=>{clearMail();fail("인증 시간이 만료되었습니다. 다시 인증해 주세요.");},300000);
-   try{window.location.href=mail.href;}catch{}
   }catch{if(run===generation)fail("인증을 확인하지 못했습니다. 다시 시도해 주세요.");}
  }
  function render(){
@@ -38,6 +38,19 @@
   timeout=setTimeout(()=>{if(!loaded){script.remove();fail("보안 인증을 불러올 수 없습니다. 다시 시도해 주세요.");}},16000);
   document.head.append(script);
  }
+ copy.addEventListener("click",async()=>{
+  const value=address.textContent;
+  if(!value||address.hidden)return;
+  try{
+   await navigator.clipboard.writeText(value);
+   if(!address.hidden&&address.textContent===value)copyStatus.textContent="이메일 주소를 복사했습니다.";
+  }catch{
+   if(address.hidden)return;
+   const selection=window.getSelection(),range=document.createRange();
+   range.selectNodeContents(address);selection.removeAllRanges();selection.addRange(range);
+   copyStatus.textContent="선택한 이메일 주소를 복사해 주세요.";
+  }
+ });
  retry.addEventListener("click",load);
  load();
 })();

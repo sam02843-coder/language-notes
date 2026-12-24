@@ -15,3 +15,6 @@
 .contact-action.secondary{background:transparent;color:var(--teal-dark);border-color:var(--line)}
 .contact-card [hidden]{display:none!important}
 @media(max-width:480px){.site-footer{font-size:11px;padding-left:10px;padding-right:10px}.site-footer nav{gap:4px 6px}.contact-card{padding:16px}}
+
+.contact-address{font-size:clamp(16px,4vw,19px);font-weight:650;line-height:1.4;color:var(--ink);padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#contact-copy-status:empty,.contact-actions:not(:has(:not([hidden]))){display:none}
