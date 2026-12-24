@@ -1,7 +1,7 @@
 "use strict";
 // Load one standard responsive display ad per document, only with public study content.
 (() => {
-  const LIVE_ADS = false; // Enable after owner confirms Auto ads exclusion and consent settings.
+  const LIVE_ADS = true; // Owner confirmed the Auto ads exclusion for study.sunwoos.pe.kr.
   const STATE_KEY = "geo-quiz-screen-lock:v1";
   const STATE_VALUE = "unlocked";
   const CLIENT = "ca-pub-5346988492610406";
