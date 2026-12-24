@@ -125,21 +125,21 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .sync-import{text-align:right;margin:-12px 0 12px}
 .sync-import-link{background:transparent;border:0;padding:4px 0;color:#284f49;font-size:.82rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .study-sync-status{margin-top:-4px;margin-bottom:8px}
-/* Signed-in title row: both sync status and card count stay beside the heading. */
-.intro.intro-synced{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:start;column-gap:16px;row-gap:0}
-.intro-synced>div:first-child{display:contents}
-.intro-synced h1{grid-column:1;grid-row:1;align-self:start}
-.intro-synced p{grid-column:1/-1;grid-row:2;margin-top:8px}
-.intro-synced .total{grid-column:2;grid-row:1;align-self:start;padding:0}
-.intro-synced .compact-sync{margin-bottom:1px;min-height:20px}
-.intro-synced .sync-refresh{min-height:20px}
-.intro-synced .total-count{line-height:1.2}
+/* Same title/count row for both login states; owner status lives on the description row. */
+.intro.intro-language{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:start;column-gap:16px;row-gap:0}
+.intro-language>div:first-child{display:contents}
+.intro-language h1{grid-column:1;grid-row:1;align-self:start}
+.intro-language p{grid-column:1/-1;grid-row:2;margin-top:8px}
+.intro-language .total{grid-column:2;grid-row:1;align-self:center;padding:0}
+.intro-language.intro-synced p{grid-column:1}
+.intro-language>.compact-sync{grid-column:2;grid-row:2;align-self:center;justify-self:end;font-size:14px;margin:8px 0 0;min-height:20px}
+.intro-language .sync-refresh{min-height:20px}
 @media(max-width:480px){
- .intro.intro-synced{column-gap:8px}
- .intro-synced .compact-sync{gap:2px;margin-bottom:0;min-height:18px}
- .intro-synced .sync-refresh{min-width:19px;min-height:18px}
- .intro-synced .total-count{line-height:1.12}
+ .intro.intro-language{column-gap:8px}
+ .intro-language .total{align-self:start;padding-top:7px;padding-bottom:3px}
+ .intro-language>.compact-sync{font-size:12px;gap:2px;min-height:18px}
+ .intro-language .sync-refresh{min-width:19px;min-height:18px}
 }
 @media(max-width:350px){
- .intro-synced h1{font-size:26px}
+ .intro-language h1{font-size:26px}
 }

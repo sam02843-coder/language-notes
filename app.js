@@ -127,10 +127,11 @@ window.addEventListener("pageshow",()=>{if(initialOwner!==ownerSync())location.r
 function renderHome(){
  window.languageStudyAd?.remove();
  navigation++;session=null;root.replaceChildren();
- const intro=$("div","intro");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
+ const intro=$("div","intro intro-language");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
  const total=$("div","total"),count=$("div","total-count");append(count,$("strong","",String(totalCards())),$("span","","장 누적"));
- if(ownerSync()){intro.classList.add("intro-synced");total.append(compactSyncRow());}
- total.append(count);append(intro,heading,total);root.append(intro);
+ total.append(count);append(intro,heading,total);
+ if(ownerSync()){intro.classList.add("intro-synced");intro.append(compactSyncRow());}
+ root.append(intro);
  if(ownerSync()){const extra=syncExtra();if(extra)root.append(extra);}
  const random=btn("","random-button",startRandom);const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
  const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","","모든 DAY · 모든 언어에서 무작위 추출"));
