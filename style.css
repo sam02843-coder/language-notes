@@ -100,3 +100,10 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .done-actions button:first-child{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
 @media(max-width:480px){.header-inner{padding:15px 18px}main{padding:26px 16px 32px}.header-sub{display:none}.intro{gap:8px;margin-bottom:19px;align-items:flex-start}.intro p{font-size:14px}.total{font-size:12px;padding-top:7px}.total strong{font-size:16px}.random-button{padding:15px;gap:10px;margin-bottom:30px}.random-button .symbol{width:42px;height:42px;font-size:23px}.random-button strong{font-size:18px}.random-button small{font-size:12px}.random-button .count{padding:6px 10px;font-size:13px}.day summary{padding:18px 16px}.day-number{font-size:29px}.day-date{font-size:14px}.day-meta{gap:10px}.day-decks{padding:0 10px 10px;gap:8px}.deck-button{padding:12px 10px;gap:10px}.deck-title{font-size:15px}.deck-meta{font-size:12px}.deck-status{font-size:13px}.study-top{margin-bottom:17px}.study-heading{margin-bottom:17px}.flash-card{min-height:320px;border-radius:19px;padding:48px 15px 38px}.card-category{left:14px;top:15px}.card-origin{top:20px;right:14px}.study-actions button{font-size:15px}.study-bottom{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* A single responsive advertisement below the study content, away from controls. */
+.language-ad { width:100%; max-width:728px; margin:28px auto 24px; padding:20px 24px 0; border-top:1px solid var(--line); }
+.language-ad[hidden],.language-ad:has(ins[data-ad-status="unfilled"]) { display:none!important; }
+.language-ad .ad-label { color:var(--muted); font-size:11px; text-align:center; margin-bottom:12px; }
+.footer a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+@media(max-width:480px){.language-ad{padding:16px 16px 0;margin:24px auto 14px;}}

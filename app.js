@@ -45,9 +45,11 @@ async function hydrate(refs){
 }
 let navigation=0;
 function showLoading(){
+ window.languageStudyAd?.remove();
  root.replaceChildren($( "p","help","단어 카드를 불러오는 중…"),btn("목록으로","outline",renderHome));
 }
 function showError(e){
+ window.languageStudyAd?.remove();
  root.replaceChildren($("p","help",e?.message||"단어 목록을 불러올 수 없습니다."),btn("새로고침","outline",()=>location.reload()),btn("목록으로","outline",()=>DAYS.length?renderHome():location.reload()));
 }
 const progressKey=(day,lang,dir="normal")=>`language-notes-v1:${day}:${lang}:${dir}`;
@@ -56,6 +58,7 @@ function writeKnown(key,set){try{localStorage.setItem(key,JSON.stringify([...set
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
 let expanded=new Set(), session=null;
 function renderHome(){
+ window.languageStudyAd?.remove();
  navigation++;session=null;root.replaceChildren();
  const intro=$("div","intro");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
  const total=$("div","total");append(total,$("strong","",String(totalCards())),$("span","","장 누적"));append(intro,heading,total);root.append(intro);
@@ -162,7 +165,10 @@ function renderStudy(scroll=false){
   const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?"새 카드 10장":"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions);layout.append(doneBox);
  }
  root.append(layout);
- if(s.queue.length)renderFlash();
+ if(s.queue.length){
+  renderFlash();
+  if(s.mode==="daily")window.languageStudyAd?.show();
+ }else window.languageStudyAd?.remove();
  if(scroll)window.scrollTo(0,0);
 }
 document.getElementById("home-link").addEventListener("click",renderHome);
