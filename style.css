@@ -124,7 +124,7 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .sync-unlock .help:empty{display:none}
 .sync-import{text-align:right;margin:-12px 0 12px}
 .sync-import-link{background:transparent;border:0;padding:4px 0;color:#284f49;font-size:.82rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.study-sync-status{margin-top:-4px;margin-bottom:8px}
+
 /* Same title/count row for both login states; owner status lives on the description row. */
 .intro.intro-language{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:start;column-gap:16px;row-gap:0}
 .intro-language>div:first-child{display:contents}
@@ -142,4 +142,14 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 }
 @media(max-width:350px){
  .intro-language h1{font-size:26px}
+}
+
+/* Keep the home guidance one pixel smaller and daily study status inline. */
+.intro-language p{font-size:14px}
+.study-guidance{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px}
+.study-guidance p{margin:0;flex:1;min-width:0}
+.study-guidance .study-sync-status{display:block;flex-shrink:0;white-space:nowrap;margin:0;color:#284f49;font-size:14px;font-weight:750;text-align:right;line-height:1.45}
+@media(max-width:480px){
+ .intro-language p{font-size:13px}
+ .study-guidance .study-sync-status{font-size:12px}
 }

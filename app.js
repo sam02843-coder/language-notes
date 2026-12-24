@@ -66,11 +66,17 @@ function compactSyncText(status){
  if(status.includes("실패"))return "동기화 오류";
  return "동기화 대기";
 }
+function studySyncText(status){
+ const text=compactSyncText(status);
+ return (text==="학습 기록 동기화됨"?"동기화됨":text)+" ↻";
+}
 function updateSyncStatus(){
  const status=StudySync.status();
  for(const el of document.querySelectorAll(".sync-status")){
-  el.textContent=el.classList.contains("compact-sync-label")?compactSyncText(status):status;
-  if(el.classList.contains("compact-sync-label"))el.title=status;
+  if(el.classList.contains("compact-sync-label"))el.textContent=compactSyncText(status);
+  else if(el.classList.contains("study-sync-status"))el.textContent=studySyncText(status);
+  else el.textContent=status;
+  el.title=status;
  }
 }
 function compactSyncRow(){
@@ -220,8 +226,13 @@ function renderStudy(scroll=false){
  root.replaceChildren();
  const layout=$("section","study deck-"+s.lang);
  const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome),$("span","header-sub",s.mode==="daily"?"DAY "+s.day+" · "+dateLabel(DAYS.find(d=>d.day===s.day).date):"무작위 복습"));layout.append(top);
- const heading=$("div","study-heading");append(heading,$("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short),$("p","",s.mode==="random"?"이번 10장만 학습하며 암기 기록은 저장하지 않습니다.":s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다."));layout.append(heading);
- if(s.mode==="daily"&&ownerSync()){const status=$("p","sync-status study-sync-status",StudySync.status());status.setAttribute("role","status");layout.append(status);}
+ const heading=$("div","study-heading");heading.append($("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short));
+ const guidance=$("p","",s.mode==="random"?"이번 10장만 학습하며 암기 기록은 저장하지 않습니다.":s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다.");
+ if(s.mode==="daily"&&ownerSync()){
+  const row=$("div","study-guidance"),status=$("span","sync-status study-sync-status",studySyncText(StudySync.status()));
+  status.setAttribute("role","status");status.title=StudySync.status();append(row,guidance,status);heading.append(row);
+ }else heading.append(guidance);
+ layout.append(heading);
  const total=s.pool.length,done=total-s.queue.length;
  const progress=$("div","progress-row");const count=$("span");append(count,$("strong","",String(done)),document.createTextNode(" / "+total+"장 암기"));append(progress,count,$("span","",s.queue.length+"장 남음"));
  const track=$("div","progress-track");track.setAttribute("role","progressbar");track.setAttribute("aria-label","암기 진행률");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(total));track.setAttribute("aria-valuenow",String(done));const fill=$("div","progress-fill");fill.style.width=(total?done/total*100:0)+"%";track.append(fill);append(layout,progress,track);
