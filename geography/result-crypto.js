@@ -1,6 +1,7 @@
 "use strict";
 // Public-key encrypted grade data. The login password and unwrapped key stay in memory only.
 window.GeoCrypto = (() => {
+  const dataBase = new URL("data/", document.currentScript.src);
   const VERSION=1, ITERATIONS=1000000, enc=new TextEncoder(), dec=new TextDecoder();
   const loginSalt="197c041ee914c119c776a065537e92a4d7769b86e35fa47f", loginVerifier="d29f080270b5ed8212d72c0014a4363bfe7a06f7828a629ffaaade5f706d0690", loginIterations=600000;
   let activeKey=null, activeId=null, inFlight=null, keyringPromise=null;
@@ -43,7 +44,7 @@ window.GeoCrypto = (() => {
   }
   async function getKeyring(){
     if(!keyringPromise)keyringPromise=(async()=>{
-      const res=await fetch("./data/result-keyring.json",{cache:"no-store"});
+      const res=await fetch(new URL("result-keyring.json",dataBase),{cache:"no-store"});
       if(res.status===404)return null;
       if(!res.ok)throw Error("암호화 키를 불러오지 못했습니다.");
       return validateKeyring(await res.json());
@@ -84,7 +85,7 @@ window.GeoCrypto = (() => {
   async function readResult(d){
     if(!await ready())throw Error("RESULT_LOCKED");
     if(!/^day-\d{3,}-result\.enc\.json$/.test(d.resultFile))throw Error("결과 파일 경로 오류");
-    const res=await fetch("./data/"+d.resultFile,{cache:"no-store"});
+    const res=await fetch(new URL(d.resultFile,dataBase),{cache:"no-store"});
     if(!res.ok)throw Error("암호화 채점 결과를 불러오지 못했습니다.");
     const grade=await decryptEnvelope(await res.json(),activeKey,activeId,d.day,d.sourceDay);
     return grade;

@@ -210,6 +210,35 @@ window.StudySync=(()=>{
   if(!ready())throw Error("동기화 기록을 잠금 해제하세요.");
   const next={reset:stamp(),cards:{},attempts:{}};states.set(deck,next);persist(deck,next);setStatus("저장 중…");schedule();
  }
+ // Clear every eligible deck using the existing timestamped reset protocol.
+ // Pull before choosing reset stamps so older server/device records cannot resurrect.
+ async function syncSettled(){
+  clearTimeout(timer);
+  const deadline=Date.now()+30000;
+  while(running&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100));
+  if(running||!ready()||!initialized)throw Error("동기화가 준비되지 않았습니다.");
+  clearTimeout(timer);await syncNow();
+  if(status!=="동기화 완료"||pending().length)throw Error("서버 동기화가 완료되지 않았습니다.");
+ }
+ async function resetAll(deckKeys){
+  if(!ready()||!initialized)throw Error("기록 잠금 해제가 필요합니다.");
+  if(!Array.isArray(deckKeys)||deckKeys.some(deck=>!deckRE.test(deck)))throw Error("학습 목록을 확인할 수 없습니다.");
+  await syncSettled();
+  const decks=new Set([...states.keys(),...remote.keys(),...deckKeys]);
+  // Include locally pending owner attempts even if no card was marked yet.
+  const localPending="language-attempt-pending:v1:owner:";
+  for(let i=0;i<localStorage.length;i++){
+   const name=localStorage.key(i);if(name?.startsWith(localPending)&&deckRE.test(name.slice(localPending.length)))decks.add(name.slice(localPending.length));
+  }
+  const resetAt=stamp();
+  for(const deck of decks){const next={reset:resetAt,cards:{},attempts:{}};states.set(deck,next);persist(deck,next);}
+  // Do not touch guest data or unrelated browser storage.
+  for(const deck of decks)localStorage.removeItem(localPending+deck);
+  changed();setStatus("저장 중…");
+  await flushLocal();
+  try{await syncSettled();}catch{schedule(0);throw Error("초기화 기록은 이 기기에 저장되었지만 서버 반영이 끝나지 않았습니다. 다시 동기화해 주세요.");}
+  return decks.size;
+ }
  function anonymousRecords(){
   const out=[];
   try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!deckRE.test(key||""))continue;const ids=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(ids)&&ids.length)out.push([key,ids]);}}catch{}
@@ -237,5 +266,5 @@ window.StudySync=(()=>{
  });
  setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},60000);
  async function flushLocal(){await Promise.allSettled([...persistence.values()]);}
- return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
+ return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();
