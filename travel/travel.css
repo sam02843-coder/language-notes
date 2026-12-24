@@ -1,0 +1,17 @@
+/* Country flag crops on the shared portal cards. */
+.travel-card .flag-icon {
+  display:block; background:#fff; border:1px solid rgba(36,46,44,.10);
+}
+.flag-icon img {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+}
+/* Retain the canton or coat of arms of these three flags when square-cropped. */
+.flag-us img,.flag-my img,.flag-es img { object-position:left center; }
+.travel-title-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 9px; }
+.travel-status { color:var(--muted); font-size:12px; font-weight:650; white-space:nowrap; }
+.travel-card:disabled { opacity:.72; cursor:default; }
+.travel-card .menu-detail { word-break:keep-all; overflow-wrap:anywhere; }
+@media(max-width:480px) {
+  .travel-title-row { gap:3px 6px; }
+  .travel-status { font-size:11px; }
+}
