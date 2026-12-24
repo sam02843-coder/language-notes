@@ -1,10 +1,11 @@
 .account-main{max-width:880px}
+.account-main h1,.account-section-heading{font-size:19px;letter-spacing:-.45px;line-height:1.4;font-weight:700}
 .account-main h1{margin-bottom:24px}
 .account-main [hidden]{display:none!important}
 #account-content{display:grid;gap:20px}
 .account-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #212a2308}
 .profile-card{padding:21px 22px}
-.account-role{font-size:clamp(27px,5vw,34px);font-weight:850;letter-spacing:-.8px;line-height:1.2;color:var(--teal-dark)}
+.account-role{font-size:inherit;font-weight:850;letter-spacing:-.8px;line-height:1.2;color:var(--teal-dark)}
 .profile-card dl{margin:19px 0 0}
 .profile-card dl>div{display:flex;gap:16px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
 .profile-card dt{color:var(--muted);font-weight:600}
@@ -17,7 +18,7 @@
 .account-stats[open] .account-chevron{transform:rotate(45deg);margin-bottom:4px}
 .stats-body{padding:0 21px 21px}
 .account-muted{font-size:13px;color:var(--muted);line-height:1.55;word-break:keep-all}
-.account-section-heading{font-size:19px;letter-spacing:-.45px;margin:0 0 10px}
+.account-section-heading{margin:0 0 10px}
 .reset-row{appearance:none;border:0;background:transparent;color:var(--ink)}
 .reset-row+.reset-row{border-top:1px solid var(--line)}
 .reset-row:disabled{opacity:1;color:var(--muted);cursor:default}
@@ -43,5 +44,5 @@
 .stats-table th{color:var(--muted);font-weight:650}
 .stats-table td:first-child a{color:var(--teal-dark);font-weight:700;text-decoration:none}
 .stats-note{margin-top:10px}
-@media(max-width:480px){.account-main h1{margin-bottom:20px}.profile-card{padding:18px}.account-stats summary,.reset-row{padding:15px;min-height:57px;font-size:15px}.stats-body{padding:0 15px 15px}.reset-status{font-size:11px}.account-section-heading{font-size:18px}.stats-metric strong{font-size:19px}}
+@media(max-width:480px){.account-main h1{margin-bottom:20px}.profile-card{padding:18px}.account-stats summary,.reset-row{padding:15px;min-height:57px;font-size:15px}.stats-body{padding:0 15px 15px}.reset-status{font-size:11px}.account-main h1,.account-section-heading{font-size:18px}.stats-metric strong{font-size:19px}}
 @media(max-width:360px){.reset-row{gap:5px;font-size:14px}.reset-status{font-size:10px}}
