@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfbfa">
+<meta name="description" content="일일 지형학 퀴즈 · 지리 임용 기입형·서술형">
+<title>일일 지형학 퀴즈</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../portal.css">
+<link rel="stylesheet" href="../geography/quiz.css?v=sync-font1">
+<link rel="stylesheet" href="../geography/login.css?v=1">
+<link rel="stylesheet" href="../header.css?v=2">
+<script src="../member-auth.js?v=2" defer></script>
+<script src="../header.js?v=members2" defer></script>
+<script src="result-crypto.js?v=1" defer></script>
+<script src="../sync/config.js?v=2" defer></script>
+<script src="../sync/keys.js?v=1" defer></script>
+<script src="../sync/progress.js?v=members2" defer></script>
+<script src="login.js?v=1" defer></script>
+<link rel="stylesheet" href="/footer.css?v=1">
+<link rel="stylesheet" href="geomorph.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand-group">
+      <a class="header-logo-link" href="../" aria-label="학습 홈"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <a class="header-title" id="geo-note-link" href="./">지형학 노트</a>
+    </div>
+    <nav class="header-actions" aria-label="사이트 메뉴">
+      <a class="portal-back header-action" href="#geo-login-form" data-site-auth data-return="geography">로그인</a>
+      <a class="portal-back header-action" href="../">학습 홈</a>
+    </nav>
+  </div>
+</header>
+<main id="geo-login" class="geo-login">
+  <section class="geo-login-card" aria-labelledby="geo-login-title">
+    <div class="quiz-intro geo-login-heading">
+      
+      <div>
+        <h1 id="geo-login-title">일일 지형학 퀴즈</h1>
+        <p>로그인</p>
+      </div>
+    </div>
+    <form id="geo-login-form">
+      <div class="geo-login-fields">
+        <label for="geo-username" class="geo-login-label">Username
+          <input id="geo-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username" required>
+        </label>
+        <label for="geo-password" class="geo-login-label">Password
+          <input id="geo-password" type="password" autocomplete="current-password" placeholder="Password" required>
+        </label>
+      </div>
+      <label class="geo-login-remember"><input id="geo-remember" type="checkbox"> 로그인 정보 저장</label>
+      <p id="geo-login-message" class="geo-login-message" role="alert" aria-live="assertive"></p>
+      <button id="geo-login-submit" type="submit" disabled class="quiz-button primary geo-login-submit">로그인</button>
+    </form>
+    <p class="geo-login-contact">로그인하면 모든 광고가 제거되며, 학습 기록을 저장할 수 있습니다.<br>계정 생성을 원하시면 <a href="/contact/">Contact me</a>를 통해 문의 부탁드립니다.</p>
+    <noscript><p class="geo-login-message">로그인하려면 JavaScript를 활성화해 주세요.</p></noscript>
+  </section>
+</main>
+<main id="quiz-app" tabindex="-1" aria-live="off" hidden><p class="muted">퀴즈를 불러오는 중…</p></main>
+<footer class="site-footer quiz-footer"><nav aria-label="사이트 하단 메뉴"><a href="/contact/">Contact me</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보처리방침</a><span aria-hidden="true">·</span><span class="site-copyright">© 2026 sunwoos.pe.kr</span></nav></footer>
+</body>
+</html>

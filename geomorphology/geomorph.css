@@ -1,0 +1,10 @@
+.geomorph-figure{margin:12px 0; padding:12px; background:#fff; border:1px solid #e5e2df; border-radius:12px}
+.geomorph-figure img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}
+.geomorph-figure figcaption{font-size:13px;color:#666;margin-top:8px}
+.geomorph-answer{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d9d8d3;border-radius:9px;font:inherit;background:#fff;color:inherit}
+textarea.geomorph-answer{min-height:120px;resize:vertical;line-height:1.65}
+.geomorph-sync{font-size:inherit;color:#245b53;border:0;background:transparent;font-weight:700;cursor:pointer;white-space:nowrap}
+.geomorph-rubric{padding:10px 0;border-top:1px solid #e5e2df}
+.geomorph-rubric select{font:inherit;padding:8px;min-width:80px;margin-top:6px}
+.grade-body{word-break:break-word;white-space:pre-wrap}
+.geomorph-figure figcaption,.geomorph-rubric{white-space:normal}
