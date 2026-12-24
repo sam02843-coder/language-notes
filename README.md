@@ -2,9 +2,10 @@
 Static portal and public learning cards, with private local-browser progress. No WordPress or PHP needed.
 
 ## Routes
-- `/`: study menu (`index.html`, `portal.css`). Only Language Notes is enabled until the other sections are built.
+- `/`: study menu (`index.html`, `portal.css`). Language Notes and Daily English Geography Quiz are enabled.
 - `/language/`: original Language Notes (`language/index.html`). The page uses the root `app.js`, `style.css`, `apple-touch-icon.png` and `data/` files via its base URL. Keeping the same origin and progress keys preserves existing local-browser progress. Update the existing root `data/` directory, not a duplicate under `language/`.
-- Future geography, geomorphology and travel-language sections can be added without changing the Language Notes data.
+- `/geography/`: daily English geography quiz; see `geography/README.md` for data and publishing workflow.
+- Future geomorphology and travel-language sections can be added without changing existing data.
 
 ## Publish
 GitHub Pages: Settings > Pages > Deploy from a branch > main, /(root). For the custom subdomain, set study.sunwoos.pe.kr in Pages after configuring the DNS record CNAME study -> <github-login>.github.io. Enable HTTPS after the certificate is ready. Preserve existing records for the main domain.

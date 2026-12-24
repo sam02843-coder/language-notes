@@ -1,0 +1,64 @@
+{
+  "day": 2,
+  "sourceDay": 44,
+  "date": "2026-12-24",
+  "sections": [
+    {
+      "name": "Ⅰ. Geomorphology",
+      "sub": "지형학 · 4문항 · 20점",
+      "qs": [
+        "In a region underlain by permanently frozen ground, the ground contracts during severe winter cooling and develops deep cracks. Water enters these cracks and freezes, producing masses of ice that become wider near the surface over successive years. What are these features called?",
+        "A relatively flat surface develops at the base of a coastal cliff as waves repeatedly erode the cliff and cause it to retreat. What is this erosional landform called?",
+        "A steep-sided isolated rocky hill remains above a surrounding erosion surface because it is more resistant to weathering and erosion than the surrounding material. What is this residual landform called?",
+        "Fine sediment transported by wind accumulates over extensive areas, forming deposits composed predominantly of silt-sized particles. What is this sediment called?"
+      ]
+    },
+    {
+      "name": "Ⅱ. Climatology",
+      "sub": "기후학 · 4문항 · 20점",
+      "qs": [
+        "The amount of infrared energy emitted by the ground is greater than the amount of infrared energy it receives from the atmosphere. What term describes the resulting net radiative loss from the ground in the longwave spectrum?",
+        "Moist air is forced to rise over a mountain range and loses moisture through precipitation. On the opposite side, the descending air becomes warmer and relatively drier. What is this warm, dry wind called?",
+        "Within a particular atmospheric layer, temperature increases rather than decreases as altitude increases. What general atmospheric phenomenon is described?",
+        "When water vapor changes into liquid water, energy previously absorbed during evaporation is released into the surrounding air without being directly associated with a change in the temperature of the water itself. What type of heat is released?"
+      ]
+    },
+    {
+      "name": "Ⅲ. Economic Geography",
+      "sub": "경제지리 · 5문항 · 25점",
+      "qs": [
+        "A company purchases another company that operates at a later stage of its production and distribution chain, allowing the original company to control the distribution and sale of its products. What specific type of corporate integration is illustrated?",
+        "Regional economic development is facilitated by the presence of numerous organizations, frequent interaction among them, shared norms and a collective awareness of common regional interests. What concept describes this organizational environment?",
+        "A firm transfers part of its business operations to another country, regardless of whether the activities are performed by its own subsidiary or by an independent contractor. What is this geographical relocation of business activities called?",
+        "A regional industry accounts for a greater proportion of local employment than the same industry accounts for in national employment. What statistical indicator is commonly used to measure this relative industrial concentration?",
+        "According to a theory of industrial development, a newly introduced manufactured good is initially produced near advanced markets, but its production may later move to lower-cost regions as manufacturing becomes standardized. What theory explains this geographical change?"
+      ]
+    },
+    {
+      "name": "Ⅳ. Urban Geography",
+      "sub": "도시지리 · 3문항 · 15점",
+      "qs": [
+        "The central part of a city contains a high concentration of offices, retail establishments and specialized services. Land values are generally high because many activities compete for accessible locations. What is this urban district called?",
+        "A model developed by Ernest Burgess describes urban land use as a series of successive rings extending outward from the center of a city. What is this model called?",
+        "Population and economic activities move away from large metropolitan areas toward smaller towns and rural settlements beyond the metropolitan fringe. What is this demographic and spatial process called?"
+      ]
+    },
+    {
+      "name": "Ⅴ. Population Geography",
+      "sub": "인구지리 · 2문항 · 10점",
+      "qs": [
+        "A society initially experiences high fertility and high mortality. Improvements in living conditions reduce mortality before fertility falls, and population growth subsequently slows as both rates become low. What model explains this sequence?",
+        "A demographic measure expresses the number of deaths among children before their first birthday per 1,000 live births during a given period. What is this indicator called?"
+      ]
+    },
+    {
+      "name": "Ⅵ. Cultural Geography",
+      "sub": "문화지리 · 2문항 · 10점",
+      "qs": [
+        "An innovation is adopted first by major cities or influential individuals and subsequently spreads to smaller settlements or less influential groups. What type of cultural diffusion is described?",
+        "Individuals develop emotional attachments, personal meanings and feelings of belonging associated with a particular geographical location. What geographical concept describes this relationship between people and their surroundings?"
+      ]
+    }
+  ],
+  "tip": "형성 과정과 형성 결과를 구분하고, 비교급·시간적 선후 관계·공간적 이동 방향에 주의하세요."
+}

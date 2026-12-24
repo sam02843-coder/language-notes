@@ -1,0 +1,64 @@
+{
+  "day": 1,
+  "sourceDay": 43,
+  "date": "2026-12-23",
+  "sections": [
+    {
+      "name": "Ⅰ. Geomorphology",
+      "sub": "지형학 · 4문항 · 20점",
+      "qs": [
+        "A nearly level surface is formed by the prolonged retreat of mountain slopes in an arid or semi-arid environment. Several gently sloping erosion surfaces at the foot of mountains gradually merge into one extensive surface. What is this landform called?",
+        "When water freezes in cracks within permanently frozen ground, repeated thermal contraction and the addition of ice cause large, vertically tapering bodies of ice to develop. What are these bodies called?",
+        "A river deposits sediment along the inner side of a bend, where flow velocity is generally lower than along the outer bank. What is the resulting depositional landform called?",
+        "A narrow, elongated ridge of sand or gravel extends from the mainland and connects it to an offshore island through the action of waves and coastal sediment transport. What is this landform called?"
+      ]
+    },
+    {
+      "name": "Ⅱ. Climatology",
+      "sub": "기후학 · 4문항 · 20점",
+      "qs": [
+        "At night, the ground continues to emit infrared energy while the atmosphere returns some infrared energy toward the surface. What term describes the difference when the upward emission exceeds the downward input?",
+        "Above the layer strongly affected by surface friction, a horizontal pressure difference accelerates air until the deflecting influence of the Earth's rotation balances that force. The resulting steady wind follows straight lines of equal pressure. What is this wind called?",
+        "An unsaturated parcel of air rises and cools until its temperature reaches the dew point. What is the altitude at which this rising parcel first becomes saturated called?",
+        "During the daytime, mountain slopes become warmer than the surrounding air at the same elevation. Air moves upward along the slopes from the lower parts of the terrain. What is this local wind called?"
+      ]
+    },
+    {
+      "name": "Ⅲ. Economic Geography",
+      "sub": "경제지리 · 5문항 · 25점",
+      "qs": [
+        "A region contains numerous firms, trade associations, research institutions and public organizations. Strong relationships among these organizations support shared expectations, cooperation and regional economic development. What concept describes this dense organizational environment?",
+        "A firm continues to operate in an established industrial region even after another location becomes more profitable, because relocating its facilities, workers and existing business relationships would be costly. What locational phenomenon does this illustrate?",
+        "A manufacturing process requires large quantities of raw materials that lose much of their weight during production. According to Weber's theory, the factory tends to locate near the source of these materials. What type of locational orientation is illustrated?",
+        "Firms belonging to the same industry benefit from locating close to one another because they can share specialized suppliers, draw from a common pool of skilled workers and exchange industry-specific knowledge. What type of external economic advantage is described?",
+        "A company assigns different stages of production, such as research, component manufacturing and final assembly, to different geographical locations according to their respective economic advantages. What geographical division of production does this represent?"
+      ]
+    },
+    {
+      "name": "Ⅳ. Urban Geography",
+      "sub": "도시지리 · 3문항 · 15점",
+      "qs": [
+        "According to Alonso's theory, households and firms are willing to pay different amounts for land at different distances from the city center. What curve represents the maximum rent that a particular land user is willing to pay at each location?",
+        "As metropolitan development extends into the surrounding countryside, residential and commercial construction occurs at scattered locations, leaving undeveloped parcels between newly built areas. What specific pattern of urban development is described?",
+        "An urban land-use model developed by Harris and Ullman explains the internal structure of a city through several distinct centers of activity, each attracting compatible land uses. What is this model called?"
+      ]
+    },
+    {
+      "name": "Ⅴ. Population Geography",
+      "sub": "인구지리 · 2문항 · 10점",
+      "qs": [
+        "Improvements in sanitation, nutrition and medical care initially reduce mortality while fertility remains high. At a later stage, fertility also declines, eventually reducing the rate of natural population increase. What theoretical model describes these historical changes?",
+        "A demographic indicator expresses the combined number of people aged under 15 and people aged 65 or older per 100 people aged 15 to 64. What is this indicator called?"
+      ]
+    },
+    {
+      "name": "Ⅵ. Cultural Geography",
+      "sub": "문화지리 · 2문항 · 10점",
+      "qs": [
+        "A new custom is adopted by people who interact with those already practicing it. Its adoption gradually spreads outward to nearby communities through repeated interpersonal contact. What type of cultural diffusion is illustrated?",
+        "A cultural practice spreads from its original location when people migrate to distant places and carry the practice with them. The practice becomes established in their destinations. What type of cultural diffusion is described?"
+      ]
+    }
+  ],
+  "tip": "지문에서 익숙한 단어 몇 개만 보고 개념을 결정하지 말고, 주어와 동사, 형성 과정, 힘의 평형 관계, 원인과 결과를 끝까지 확인하세요."
+}
