@@ -2,7 +2,7 @@
 .quiz-intro{display:flex;align-items:center;gap:15px;margin-bottom:12px}
 .quiz-intro .menu-icon{background:#78a849;width:73px;height:73px;flex-basis:73px}
 .quiz-intro h1{font-size:clamp(24px,5.5vw,36px);word-break:keep-all;letter-spacing:-1.1px}
-.quiz-intro p,.muted{color:var(--muted);font-size:14px}
+.quiz-intro p,.muted{color:var(--muted);font-size:14px}.quiz-intro #member-sync{font-size:14px}
 .quiz-notice{padding:14px 16px;margin:20px 0 26px;border-radius:12px;border:1px solid var(--geo-line);background:#eff4e7;color:var(--geo-deep);font-size:14px;word-break:keep-all}
 .quiz-notice small{display:block;color:var(--geo-muted);margin-top:5px;font-size:13px}
 .quiz-day-list{display:grid;gap:14px}
@@ -69,4 +69,4 @@
 .grade-answer strong{display:block}
 .grade-label{color:var(--muted);display:block;font-size:12px;font-weight:650}
 .quiz-footer{max-width:880px;margin:auto;padding:12px 24px 24px;font-size:12px;color:var(--muted);text-align:center;word-break:keep-all}
-@media(max-width:480px){.quiz-intro{gap:12px}.quiz-intro .menu-icon{width:61px;height:61px;flex-basis:61px}.quiz-intro h1{font-size:24px}.quiz-intro p{font-size:12px}.quiz-day{padding:16px}.quiz-heading h1{font-size:30px}.question{padding:15px}.question-text{font-size:16px}.answer-grid{grid-template-columns:1fr}.quiz-actions{gap:7px}.quiz-button{font-size:14px;padding:10px 8px}.score-card{padding:16px}.score-total{font-size:40px}}
+@media(max-width:480px){.quiz-intro{gap:12px}.quiz-intro .menu-icon{width:61px;height:61px;flex-basis:61px}.quiz-intro h1{font-size:24px}.quiz-intro p,.quiz-intro #member-sync{font-size:12px}.quiz-day{padding:16px}.quiz-heading h1{font-size:30px}.question{padding:15px}.question-text{font-size:16px}.answer-grid{grid-template-columns:1fr}.quiz-actions{gap:7px}.quiz-button{font-size:14px;padding:10px 8px}.score-card{padding:16px}.score-total{font-size:40px}}

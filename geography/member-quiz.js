@@ -7,7 +7,7 @@ let state=null,gradeKey=null,syncing=false,version=0,mode="",syncStatus="동기�
 const notice="모든 일일 퀴즈를 완료했습니다. 추후 새로운 퀴즈가 생성되면 학습을 계속 이어나갈 수 있습니다.";
 const getDraft=(d,k)=>{try{return JSON.parse(localStorage.getItem(prefix+d+":"+k)||"null");}catch{return null;}};
 const saveDraft=(d,k,a)=>{try{localStorage.setItem(prefix+d+":"+k,JSON.stringify(a));}catch{}};
-function syncLabel(){return '<button id="member-sync" type="button" style="border:0;background:transparent;color:#245b53;font:inherit;font-size:0.86em;font-weight:700;white-space:nowrap;padding:0;cursor:pointer">'+esc(syncStatus)+' ↻</button>';}
+function syncLabel(){return '<button id="member-sync" type="button" style="border:0;background:transparent;color:#245b53;font-family:inherit;font-weight:700;white-space:nowrap;padding:0;cursor:pointer">'+esc(syncStatus)+' ↻</button>';}
 function setStatus(s){syncStatus=s;const b=document.getElementById("member-sync");if(b)b.textContent=s+" ↻";}
 function denied(){app.innerHTML='<section class="submit-panel"><p role="alert">권한이 없습니다. 계정을 업그레이드하거나 관리자에게 문의하세요</p><div class="quiz-actions single"><a class="quiz-button primary" href="/">학습 홈으로 돌아가기</a></div></section>';}
 async function refresh(redraw=true){if(syncing)return;syncing=true;setStatus("동기화 중...");try{state=await api("/v2/geo/list");setStatus("학습 기록 동기화됨");if(redraw&&mode==="home")home();}catch(e){setStatus("동기화 대기");if(e.status===403)denied();else if(!state)app.innerHTML='<div class="submit-panel"><p>학습 기록을 불러오지 못했습니다.</p><button class="quiz-button" id="reload-sync">다시 시도</button></div>',document.getElementById("reload-sync").onclick=()=>route();}finally{syncing=false;}}

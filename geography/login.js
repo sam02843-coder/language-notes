@@ -38,7 +38,7 @@
     if(role==="basic"){quiz.innerHTML='<section class="submit-panel"><p role="alert">권한이 없습니다. 계정을 업그레이드하거나 관리자에게 문의하세요</p><div class="quiz-actions single"><a class="quiz-button primary" href="/">학습 홈으로 돌아가기</a></div></section>';return;}
     if(passwordValue&&role==="admin") window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
-    script.src = role==="standard"?"member-quiz.js?v=denial-home1":"quiz.js?v=members2";
+    script.src = role==="standard"?"member-quiz.js?v=sync-font1":"quiz.js?v=members2";
     script.onerror = () => {
       quiz.innerHTML = '<p class="muted" role="alert">퀴즈를 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.</p>';
     };
