@@ -96,12 +96,16 @@
       else window.scrollTo(0,0);
     }
   });
-  window.addEventListener("storage", (event) => {
-    if ((event.key === STATE_KEY || event.key === null) && unlocked !== saved()) {
+  function checkSession() {
+    if (unlocked !== saved()) {
       if(!saved())window.GeoCrypto?.lock();
       location.reload();
     }
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === STATE_KEY || event.key === null) checkSession();
   });
+  window.addEventListener("pageshow", event => { if(event.persisted) checkSession(); });
   submit.disabled = false;
   if (saved()) {
     if(returnTo)location.replace(returnTo.href);
