@@ -3,7 +3,7 @@
   // Shared client-side display lock; never store a password or decryption key.
   const STATE_KEY = "geo-quiz-screen-lock:v1", STATE_VALUE = "unlocked";
   const base = new URL(".", document.currentScript.src);
-  const routes = Object.freeze({home:"", language:"language/", geography:"geography/", travel:"travel/", privacy:"privacy/", "grade-setup":"geography/grade-setup.html"});
+  const routes = Object.freeze({home:"", language:"language/", geography:"geography/", travel:"travel/", privacy:"privacy/", contact:"contact/", "grade-setup":"geography/grade-setup.html"});
   const auth = document.querySelector("[data-site-auth]");
   const returnKey = auth?.dataset.return || "home";
   const isLoggedIn = () => {

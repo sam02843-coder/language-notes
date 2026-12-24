@@ -17,7 +17,8 @@
 .policy ul{padding-left:1.3em;line-height:1.75}
 </style>
 <link rel="stylesheet" href="../header.css?v=2">
-<script src="../header.js?v=sync1" defer></script>
+<script src="../header.js?v=contact1" defer></script>
+<link rel="stylesheet" href="/footer.css?v=1">
 </head>
 <body>
 <header class="site-header">
@@ -36,16 +37,18 @@
 <h1>개인정보처리방침</h1>
 <p>학습 노트(study.sunwoos.pe.kr)의 학습 기능과 광고에서 사용되는 정보를 안내합니다.</p>
 <h2>학습 기록 및 로그인 상태</h2>
-<p>언어 카드의 암기 진행 상태와 로그인 여부는 브라우저의 로컬 또는 세션 저장소에 저장됩니다. 공개 언어 자료는 누구나 사용할 수 있으며, 지리 퀴즈의 채점 결과는 암호화된 파일로 제공됩니다. 기기나 브라우저를 변경하면 로컬 학습 기록이 이전되지 않습니다. 브라우저의 사이트 데이터 삭제 기능으로 로컬 기록을 지울 수 있습니다.</p>
+<p>언어 카드의 암기 진행 상태와 로그인 여부는 브라우저의 로컬 또는 세션 저장소에 저장됩니다. 공개 언어 자료는 누구나 사용할 수 있으며, 지리 퀴즈의 채점 결과는 암호화된 파일로 제공됩니다. 로그아웃 상태의 학습 기록은 기기와 브라우저에만 저장됩니다. 로그인 상태에서는 언어 카드 학습 진행 기록을 암호화하여 Cloudflare Workers 및 D1에 저장하고 로그인 기기 사이에서 동기화합니다. 브라우저의 사이트 데이터 삭제 기능으로 로컬 기록을 지울 수 있습니다.</p>
 <h2>광고와 제3자의 데이터 처리</h2>
 <p>공개 언어 학습 화면에서는 Google AdSense를 사용합니다. 광고 게재 시 Google과 제3자 광고 기술 제공업체가 브라우저 쿠키를 설정하거나 읽고, IP 주소, 웹 비콘 및 기타 식별자를 사용하여 광고 제공·측정, 설정에 따른 맞춤 광고 및 부정 트래픽 방지 등의 목적으로 데이터를 수집하거나 처리할 수 있습니다.</p>
 <p>Google의 데이터 사용과 광고 설정에 대한 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 파트너의 사이트 또는 앱을 사용할 때 Google에서 데이터를 사용하는 방식</a> 및 <a href="https://myadcenter.google.com/">내 광고 센터</a>를 참조하세요. 브라우저의 쿠키 설정도 변경할 수 있습니다.</p>
 <p>학습 사이트에서 관리자용 로그인 상태가 확인되면 광고 코드를 불러오지 않습니다. 지리 퀴즈 및 채점 결과 화면에는 광고를 배치하지 않습니다.</p>
 <h2>호스팅</h2>
 <p>이 사이트는 GitHub Pages에서 호스팅됩니다. GitHub는 보안 목적 등으로 방문자의 IP 주소와 서비스 이용 관련 정보를 처리할 수 있습니다. 자세한 내용은 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a>을 참조하세요.</p>
+<h2>문의 및 보안 인증</h2>
+<p>Contact me를 선택하면 봇과 스팸을 방지하기 위해 Cloudflare Turnstile을 사용합니다. 보안 인증 과정에서 Cloudflare가 IP 주소와 브라우저 및 기기 관련 정보 등을 처리할 수 있습니다. 인증 결과를 확인한 후에만 메일 앱으로 연결되며, 작성한 메일은 이용자의 메일 앱을 통해 전송됩니다. 자세한 내용은 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 개인정보처리방침</a>을 참조하세요.</p>
 <h2>외부 링크</h2>
 <p>여행 학습 페이지의 외부 링크를 통해 이동한 사이트는 해당 사이트의 개인정보처리방침이 적용됩니다.</p>
 </main>
-<footer class="footer">학습 노트</footer>
+<footer class="site-footer"><nav aria-label="사이트 하단 메뉴"><a href="/contact/">Contact me</a><span aria-hidden="true">·</span><a href="/privacy/">개인정보처리방침</a><span aria-hidden="true">·</span><span class="site-copyright">© 2026 sunwoos.pe.kr</span></nav></footer>
 </body>
 </html>

@@ -21,3 +21,6 @@ Keep the original daily card arrays and their order unchanged. For every new or 
 {"day":1,"en":{"prolong":{"example":"The prolonged retreat of mountain slopes can produce a pediplain.","translation":"산지 사면의 장기간 후퇴는 페디플레인을 형성할 수 있다."}},"es":{"la casa":"집"}}
 ```
 For all English cards, supply one accurate geography-related example sentence using the target word (or its inflected form) and its Korean translation. When the word came from that DAY's geography quiz, preferably paraphrase the relevant stem as a declarative explanatory sentence; otherwise use an original geography-related example. For all Spanish cards, give the Korean gloss matching the existing English gloss. Do not modify the original card order, original formats, existing meanings, or progress IDs merely to add these details.
+
+## Contact
+All site pages share the footer linking to /contact/ and /privacy/. Turnstile uses the public site key in contact/contact.js; the study-contact Worker validates the token via Siteverify (success, hostname and action) and only then returns the contact address. Configure TURNSTILE_SECRET and CONTACT_EMAIL as production Secrets in Cloudflare. Never commit the actual email address or secret key to this repository. No email is sent by the site itself; the authenticated visitor opens their own mail app. Keep the separate study-sync Worker unchanged.
