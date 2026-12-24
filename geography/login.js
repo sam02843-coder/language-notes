@@ -36,7 +36,7 @@
     password.value = "";
     if(passwordValue) window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
-    script.src = "quiz.js?v=2";
+    script.src = "quiz.js?v=3";
     script.onerror = () => {
       quiz.innerHTML = '<p class="muted" role="alert">퀴즈를 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.</p>';
     };
