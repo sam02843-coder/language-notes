@@ -46,3 +46,56 @@
   .menu-detail { font-size:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .menu-card { transition:none; } }
+ 
+/* Main-menu pictograms: compact translation tiles and a globe wordmark. */
+.portal-menu .menu-icon-language {
+  letter-spacing:0;
+}
+.translation-icon {
+  position:relative; display:block; width:46px; height:44px;
+}
+.translation-tile {
+  position:absolute; display:grid; place-items:center; box-sizing:border-box;
+  width:29px; height:29px; border:2px solid #fff; border-radius:6px;
+  background:var(--menu-logo); color:#fff; line-height:1; letter-spacing:0;
+  font-weight:750;
+}
+.translation-latin {
+  left:0; top:0; font-family:Arial,"Helvetica Neue",sans-serif; font-size:19px;
+}
+.translation-han {
+  right:0; bottom:0; background:#fff; color:var(--menu-logo);
+  font-family:"PingFang TC","Hiragino Sans","Noto Sans CJK TC","Apple SD Gothic Neo",sans-serif;
+  font-size:16px; box-shadow:0 0 0 2px var(--menu-logo);
+}
+.portal-menu .menu-icon-geography {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+}
+.globe-icon {
+  display:block; width:35px; height:35px; box-sizing:border-box; position:relative;
+  border:2px solid #fff; border-radius:50%; color:#fff;
+}
+.globe-icon::before {
+  content:""; position:absolute; inset:0 8px; border-left:1.8px solid #fff;
+  border-right:1.8px solid #fff; border-radius:50%;
+}
+.globe-icon::after {
+  content:""; position:absolute; left:1px; right:1px; top:50%; height:12px;
+  transform:translateY(-50%); border-top:1.8px solid #fff; border-bottom:1.8px solid #fff;
+  border-radius:40%;
+}
+.geography-wordmark {
+  display:block; font:700 11px/1 Gulim,"Apple SD Gothic Neo",Arial,sans-serif;
+  letter-spacing:-.22px; white-space:nowrap;
+}
+@media(max-width:480px) {
+  .translation-icon { width:40px; height:39px; }
+  .translation-tile { width:26px; height:26px; border-radius:5px; }
+  .translation-latin { font-size:17px; }
+  .translation-han { font-size:14px; }
+  .portal-menu .menu-icon-geography { gap:4px; }
+  .globe-icon { width:30px; height:30px; }
+  .globe-icon::before { inset:0 6px; }
+  .globe-icon::after { height:10px; }
+  .geography-wordmark { font-size:10px; }
+}
