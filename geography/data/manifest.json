@@ -9,14 +9,16 @@
       "sourceDay": 43,
       "date": "2026-12-23",
       "status": "completed",
-      "file": "day-001.json"
+      "file": "day-001.json",
+      "resultFile": "day-001-result.enc.json"
     },
     {
       "day": 2,
       "sourceDay": 44,
       "date": "2026-12-24",
       "status": "completed",
-      "file": "day-002.json"
+      "file": "day-002.json",
+      "resultFile": "day-002-result.enc.json"
     }
   ]
 }
