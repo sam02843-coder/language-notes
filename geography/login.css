@@ -1,0 +1,28 @@
+/* Lightweight login screen — same green palette as the geography module. */
+[hidden] { display:none !important; }
+.geo-header-actions { display:flex; align-items:center; gap:8px; }
+.geo-logout { background:transparent; font:inherit; cursor:pointer; }
+.geo-login { max-width:550px; width:100%; display:flex; align-items:flex-start; justify-content:center; padding-top:62px; }
+.geo-login-card { width:100%; background:#fff; border:1px solid var(--line); border-radius:22px; padding:32px 30px 25px; box-shadow:0 5px 22px #21331f0b; }
+.geo-login-heading { display:flex; align-items:center; gap:15px; margin-bottom:27px; }
+.geo-login-heading .menu-icon { flex-basis:65px; width:65px; height:65px; background:#78a849; border-radius:12px; }
+.geo-login-heading h1 { font-size:clamp(24px,5vw,29px); letter-spacing:-.9px; word-break:keep-all; }
+.geo-login-heading p { margin-top:4px; font-size:14px; color:var(--muted); }
+.geo-login-fields { display:grid; gap:15px; }
+.geo-login-label { display:grid; gap:6px; color:var(--ink); font-size:14px; font-weight:700; }
+.geo-login-label input { width:100%; min-height:49px; border:1px solid #d4dace; background:#fbfcfa; color:var(--ink); font:inherit; font-size:16px; line-height:1.4; padding:12px 13px; border-radius:10px; }
+.geo-login-label input:focus { background:white; border-color:#78a849; }
+.geo-login-remember { margin-top:17px; display:flex; align-items:center; gap:9px; width:fit-content; font-size:14px; color:#4c5b47; cursor:pointer; min-height:28px; }
+.geo-login-remember input { width:19px; height:19px; accent-color:#426b2a; margin:0; }
+.geo-login-submit { width:100%; margin-top:12px; }
+.geo-login-message { font-size:13px; font-weight:650; color:#a23d32; min-height:0; margin-top:9px; }
+.geo-login-message:empty { display:none; }
+.geo-login-contact { text-align:center; margin-top:22px; font-size:12px; line-height:1.6; color:var(--muted); word-break:keep-all; }
+@media(max-width:480px) {
+  .geo-login { padding-top:34px; }
+  .geo-login-card { padding:24px 19px 22px; border-radius:18px; }
+  .geo-login-heading { gap:12px; margin-bottom:23px; }
+  .geo-login-heading .menu-icon { width:57px; height:57px; flex-basis:57px; font-size:9px; }
+  .geo-login-heading h1 { font-size:22px; }
+  .geo-login-heading p { font-size:13px; }
+}

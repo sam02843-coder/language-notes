@@ -11,16 +11,46 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../portal.css">
 <link rel="stylesheet" href="quiz.css">
-<script src="quiz.js" defer></script>
+<link rel="stylesheet" href="login.css?v=1">
+<script src="login.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand portal-brand" href="../" aria-label="학습 노트 홈"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>학습 노트</span></a>
-    <a class="portal-back" href="../">메인 메뉴</a>
+    <div class="geo-header-actions">
+      <button type="button" class="portal-back geo-logout" id="geo-logout" hidden>로그아웃</button>
+      <a class="portal-back" href="../">메인 메뉴</a>
+    </div>
   </div>
 </header>
-<main id="quiz-app" tabindex="-1" aria-live="off"><p class="muted">퀴즈를 불러오는 중…</p></main>
-<footer class="quiz-footer">한국 시간 기준 자정 전까지 답안을 제출하면 다음날 오전 8시에 새로운 회차가 생성됩니다</footer>
+<main id="geo-login" class="geo-login">
+  <section class="geo-login-card" aria-labelledby="geo-login-title">
+    <div class="quiz-intro geo-login-heading">
+      <span class="menu-icon menu-icon-geography" aria-hidden="true">Geography</span>
+      <div>
+        <h1 id="geo-login-title">일일 영어 독해 지리 퀴즈</h1>
+        <p>로그인</p>
+      </div>
+    </div>
+    <form id="geo-login-form">
+      <div class="geo-login-fields">
+        <label for="geo-username" class="geo-login-label">Username
+          <input id="geo-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username" required>
+        </label>
+        <label for="geo-password" class="geo-login-label">Password
+          <input id="geo-password" type="password" autocomplete="current-password" placeholder="Password" required>
+        </label>
+      </div>
+      <label class="geo-login-remember"><input id="geo-remember" type="checkbox"> 로그인 정보 저장</label>
+      <p id="geo-login-message" class="geo-login-message" role="alert" aria-live="assertive"></p>
+      <button id="geo-login-submit" type="submit" disabled class="quiz-button primary geo-login-submit">로그인</button>
+    </form>
+    <p class="geo-login-contact">접근 권한이 필요하다면 관리자에게 연락하세요</p>
+    <noscript><p class="geo-login-message">로그인하려면 JavaScript를 활성화해 주세요.</p></noscript>
+  </section>
+</main>
+<main id="quiz-app" tabindex="-1" aria-live="off" hidden><p class="muted">퀴즈를 불러오는 중…</p></main>
+<footer class="quiz-footer" hidden>한국 시간 기준 자정 전까지 답안을 제출하면 다음날 오전 8시에 새로운 회차가 생성됩니다</footer>
 </body>
 </html>
