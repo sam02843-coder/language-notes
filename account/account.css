@@ -46,3 +46,6 @@
 .stats-note{margin-top:10px}
 @media(max-width:480px){.account-main h1{margin-bottom:20px}.profile-card{padding:18px}.account-stats summary,.reset-row{padding:15px;min-height:57px;font-size:15px}.stats-body{padding:0 15px 15px}.reset-status{font-size:11px}.account-main h1,.account-section-heading{font-size:18px}.stats-metric strong{font-size:19px}}
 @media(max-width:360px){.reset-row{gap:5px;font-size:14px}.reset-status{font-size:10px}}
+
+a.reset-row {display:flex;text-decoration:none;color:inherit;}
+.member-form{padding:16px;display:grid;gap:12px}.member-form[hidden]{display:none}.member-form input,.member-form select{font:inherit;padding:10px;border:1px solid var(--line,#ddd);border-radius:8px;min-width:0}.member-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #ddd}.member-list-row:last-child{border:0}.member-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.member-actions button,.member-actions select{font:inherit;padding:6px 10px;border:1px solid #ddd;border-radius:7px;background:white;color:inherit}.member-form label{display:grid;gap:5px}.member-form button{justify-self:start}.member-form p{margin:0}.member-invite{overflow-wrap:anywhere}

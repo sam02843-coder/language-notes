@@ -34,9 +34,11 @@
     footer.hidden = false;
     auth.refresh();
     password.value = "";
-    if(passwordValue) window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
+    const role=auth.currentUser()?.role;
+    if(role==="basic"){quiz.innerHTML='<section class="submit-panel"><p role="alert">권한이 없습니다. 계정을 업그레이드하거나 관리자에게 문의하세요</p><a href="/contact/">Contact me</a></section>';return;}
+    if(passwordValue&&role==="admin") window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
-    script.src = "quiz.js?v=3";
+    script.src = role==="standard"?"member-quiz.js?v=2":"quiz.js?v=members2";
     script.onerror = () => {
       quiz.innerHTML = '<p class="muted" role="alert">퀴즈를 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.</p>';
     };
@@ -62,8 +64,9 @@
     submit.disabled = true;
     submit.textContent = "확인 중…";
     try {
+      if(username.value.trim().toLowerCase()!==USERNAME){try{await window.StudyMembers.login(username.value.trim(),password.value,remember.checked);}catch(e){message.textContent=e.status===401?"Username 또는 Password가 올바르지 않습니다.":"로그인할 수 없습니다. 잠시 후 다시 시도해 주세요.";password.value="";return;}password.value="";if(returnTo)location.replace(returnTo.href);else location.reload();return;}
       const valid = await passwordMatches(password.value);
-      if (username.value.trim() !== USERNAME || !valid) {
+      if (username.value.trim().toLowerCase() !== USERNAME || !valid) {
         message.textContent = "Username 또는 Password가 올바르지 않습니다.";
         password.value = "";
         password.focus();

@@ -18,6 +18,8 @@ window.StudySync=(()=>{
  const empty=()=>({reset:"",cards:{},attempts:{}});
  let keys=null,states=new Map(),remote=new Map(),lastStamp=0,status="잠금 해제 필요",timer=null,running=false,again=false,localError=false,initialized=false,epoch=0;
  const persistence=new Map();
+ const member=()=>window.StudyMembers?.user();
+ const cache=()=>CACHE+(member()?member().id+":":"");
  const owner=()=>enabled&&window.StudyAuth?.isLoggedIn();
  const ready=()=>owner()&&!!keys;
  const emit=()=>window.dispatchEvent(new CustomEvent("study-sync-status"));
@@ -108,20 +110,21 @@ window.StudySync=(()=>{
    if(!ready()||generation!==epoch)return;
    const value=await encrypt(deck,s,0);
    if(generation!==epoch||!ready())return;
-   localStorage.setItem(CACHE+deck,JSON.stringify(value));
+   localStorage.setItem(cache()+deck,JSON.stringify(value));
   }).catch(()=>{localError=true;emit();});
   persistence.set(deck,task);
  }
  async function loadLocal(){
   const pairs=[];
   try{
-   for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(CACHE)){const deck=key.slice(CACHE.length);if(deckRE.test(deck))pairs.push([deck,localStorage.getItem(key)]);}}
+   for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(cache())){const deck=key.slice(cache().length);if(deckRE.test(deck))pairs.push([deck,localStorage.getItem(key)]);}}
   }catch{localError=true;}
   for(const [deck,value] of pairs)try{
    const s=await decrypt(deck,JSON.parse(value),0);observe(s);states.set(deck,merge(deck,states.get(deck)||empty(),s));
   }catch{localError=true;}
  }
  async function request(method,payload){
+  if(member()){try{return await window.StudyMembers.api("/v2/progress",method,payload);}catch(e){if(e.status===409)return null;throw e;}}
   const path="/v1/progress",body=payload?JSON.stringify(payload):"",headers=await K.signedHeaders(keys.auth,method,path,body);
   const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
   try{
@@ -179,11 +182,12 @@ window.StudySync=(()=>{
  }
  async function initialize(){
   if(!owner()||initialized)return;
-  initialized=true;keys=keys||await getCredentials();
+  initialized=true;keys=keys||(member()?await window.StudyMembers.progressKey():await getCredentials());
   if(!keys){setStatus("기록 잠금 해제 필요");return;}
   await loadLocal();await syncNow();
  }
  async function unlock(password){
+  if(member()){keys=await window.StudyMembers.reauth(password);states=new Map();remote=new Map();initialized=false;await initialize();changed();return ready();}
   if(!owner()||!await window.GeoCrypto.verifyLoginPassword(password))throw Error("비밀번호가 올바르지 않습니다.");
   let remember=false;try{remember=localStorage.getItem("geo-quiz-screen-lock:v1")==="unlocked";}catch{}
   await prepare(password,remember);states=new Map();remote=new Map();initialized=false;await initialize();changed();return ready();
@@ -226,7 +230,7 @@ window.StudySync=(()=>{
   await syncSettled();
   const decks=new Set([...states.keys(),...remote.keys(),...deckKeys]);
   // Include locally pending owner attempts even if no card was marked yet.
-  const localPending="language-attempt-pending:v1:owner:";
+  const localPending="language-attempt-pending:v1:"+(member()?member().id+":":"owner:");
   for(let i=0;i<localStorage.length;i++){
    const name=localStorage.key(i);if(name?.startsWith(localPending)&&deckRE.test(name.slice(localPending.length)))decks.add(name.slice(localPending.length));
   }
@@ -258,13 +262,14 @@ window.StudySync=(()=>{
  window.addEventListener("pageshow",()=>{if(ready())schedule(0);});
  window.addEventListener("storage",async event=>{
   if(event.key==="geo-quiz-screen-lock:v1"||event.key===null){if(!owner())lock();return;}
-  if(!ready()||!event.key?.startsWith(CACHE)||!event.newValue)return;
-  const deck=event.key.slice(CACHE.length);if(!deckRE.test(deck))return;
+  if(!ready()||!event.key?.startsWith(cache())||!event.newValue)return;
+  const deck=event.key.slice(cache().length);if(!deckRE.test(deck))return;
   try{const incoming=await decrypt(deck,JSON.parse(event.newValue),0),old=states.get(deck)||empty(),next=merge(deck,old,incoming);observe(next);
    if(!same(old,next)){states.set(deck,next);if(!same(incoming,next))persist(deck,next);changed();schedule();}
   }catch{}
  });
  setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},60000);
  async function flushLocal(){await Promise.allSettled([...persistence.values()]);}
- return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
+ async function adminRequest(path,method="GET",payload){if(member()||!owner())throw Error("권한이 없습니다.");keys=keys||await getCredentials();if(!keys?.auth)throw Error("비밀번호 확인이 필요합니다.");const body=payload===undefined?"":JSON.stringify(payload),headers=await K.signedHeaders(keys.auth,method,path,body),r=await fetch(endpoint+path,{method,headers,body:payload===undefined?undefined:body,cache:"no-store",credentials:"omit"});const data=await r.json();if(!r.ok){const e=Error(data.error||"연결 오류");e.status=r.status;throw e;}return data;}
+ return Object.freeze({adminRequest,enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();

@@ -4,6 +4,8 @@
  const user=window.StudyAuth?.currentUser();
  const loginUrl=new URL("../geography/?return=account",location.href);
  if(!user){location.replace(loginUrl.href);return;}
+ if(window.StudyMembers?.user()){window.StudyMemberAccount.start(user);return;}
+ $("admin-menu").hidden=false;
  const roleLabels=Object.freeze({admin:"관리자",standard:"Standard",basic:"Basic"});
  // Only the legacy owner is connected to the existing grade files and sync backend.
  // The future multi-user provider must supply its own account-scoped data adapter.
@@ -72,7 +74,7 @@
      if(!Array.isArray(manifest.days))throw Error("잘못된 퀴즈 목록");
      const days=manifest.days.filter(d=>Number.isSafeInteger(d.day)&&d.day>0&&d.status==="completed");
      if(days.some(d=>d.resultFile)&&!await window.GeoCrypto.ready()){
-       statsStatus.textContent="암호화된 성적을 확인하려면 비밀번호를 입력하세요.";
+       statsStatus.textContent="사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요";
        statsUnlock.hidden=false;return;
      }
      if(!stillOwner())return;
@@ -93,11 +95,11 @@
  statsUnlock.addEventListener("submit",async e=>{
    e.preventDefault();if(statsBusy||!stillOwner())return;
    const input=$("stats-password"),password=input.value,button=statsUnlock.querySelector("button");
-   input.value="";button.disabled=true;statsBusy=true;statsStatus.textContent="잠금 해제 중…";
+   input.value="";button.disabled=true;statsBusy=true;statsStatus.textContent="비밀번호 확인 중…";
    try{
      if(!await window.GeoCrypto.verifyLoginPassword(password)||!await window.GeoCrypto.unlock(password))throw Error();
      statsUnlock.hidden=true;
-   }catch{statsStatus.textContent="기존 로그인 비밀번호 또는 암호화 키를 확인해 주세요.";input.focus();return;}
+   }catch{statsStatus.textContent="비밀번호가 올바르지 않습니다. 다시 확인해주세요.";input.focus();return;}
    finally{statsBusy=false;button.disabled=false;}
    await loadStats();
  });
@@ -120,7 +122,7 @@
      if(!sync?.enabled)throw Error("학습 기록 동기화 서버가 연결되지 않았습니다.");
      await sync.initialize();
      if(!sync.ready()){
-       syncUnlock.hidden=false;feedback.textContent="기록을 잠금 해제한 뒤 초기화 버튼을 다시 선택하세요.";
+       syncUnlock.hidden=false;feedback.textContent="사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요";
        $("sync-password").focus();return;
      }
      syncUnlock.hidden=true;
@@ -137,7 +139,7 @@
  syncUnlock.addEventListener("submit",async e=>{
    e.preventDefault();if(resetBusy||!stillOwner())return;
    const input=$("sync-password"),button=syncUnlock.querySelector("button"),password=input.value;
-   input.value="";button.disabled=true;setBusy(true);feedback.textContent="잠금 해제 중…";
+   input.value="";button.disabled=true;setBusy(true);feedback.textContent="비밀번호 확인 중…";
    try{
      if(!await window.StudySync.unlock(password))throw Error("학습 기록을 잠금 해제하지 못했습니다.");
      syncUnlock.hidden=true;feedback.textContent="잠금 해제되었습니다. 초기화 버튼을 다시 선택하세요.";

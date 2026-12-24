@@ -82,15 +82,15 @@ async function showResult(d){
  mode="result";current=await loadJSON(d.file);let r=null;
  if(d.resultFile){
    if(!await GeoCrypto.ready()){
-     app.innerHTML=crumb+'<div class="quiz-heading"><div><h1>DAY '+d.day+' 채점 결과</h1><p>'+dateText(d.date)+'</p></div><span class="day-status">학습 완료</span></div><div class="submit-panel"><h2>채점 결과 잠금 해제</h2><p>기존 로그인 비밀번호로 복호화합니다. 로그인 상태를 기억하더라도 비밀번호나 복호화 키를 저장하지 않습니다.</p><form id="result-unlock" class="geo-login-fields"><label class="geo-login-label">기존 로그인 비밀번호<input id="result-password" type="password" autocomplete="current-password" required></label><button class="quiz-button primary" id="result-unlock-button" type="submit">결과 열기</button><p id="result-unlock-message" role="status"></p></form></div>';
+     app.innerHTML=crumb+'<div class="quiz-heading"><div><h1>DAY '+d.day+' 채점 결과</h1><p>'+dateText(d.date)+'</p></div><span class="day-status">학습 완료</span></div><div class="submit-panel"><h2>비밀번호 확인</h2><p>사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요</p><form id="result-unlock" class="geo-login-fields"><label class="geo-login-label">Password<input id="result-password" type="password" autocomplete="current-password" required></label><button class="quiz-button primary" id="result-unlock-button" type="submit">결과 열기</button><p id="result-unlock-message" role="status"></p></form></div>';
      $("#result-unlock").addEventListener("submit",async e=>{
        e.preventDefault();const input=$("#result-password"),button=$("#result-unlock-button"),message=$("#result-unlock-message");
-       if(button.disabled)return;const password=input.value;input.value="";button.disabled=true;message.textContent="복호화 키 확인 중…";
+       if(button.disabled)return;const password=input.value;input.value="";button.disabled=true;message.textContent="비밀번호 확인 중…";
        try{if(!await GeoCrypto.verifyLoginPassword(password)||!await GeoCrypto.unlock(password))throw Error("잠금 해제 실패");await showResult(d);}
-       catch(err){message.textContent="잠금을 해제할 수 없습니다. 기존 로그인 비밀번호와 암호화 키 설정을 확인하세요.";button.disabled=false;input.focus();}
+       catch(err){message.textContent="비밀번호가 올바르지 않습니다. 다시 확인해주세요.";button.disabled=false;input.focus();}
      });jump();return;
    }
-   try{r=validateGrade(d,await GeoCrypto.readResult(d));GeoCrypto.rememberGrade(d.day,r);}
+   try{r=validateGrade(d,await GeoCrypto.readResult(d));GeoCrypto.rememberGrade(d.day,r);window.StudySync?.adminRequest('/v2/admin/answer-key','POST',{day:d.day,answers:r.rows.map(x=>({ko:x.correctKo,en:x.correctEn}))}).catch(()=>{});}
    catch(err){console.error(err);app.innerHTML=crumb+'<div class="submit-panel"><h2>암호화 결과를 열 수 없습니다</h2><p>배포 상태, 결과 파일 또는 키가 일치하는지 확인해야 합니다. 잠시 후 새로고침해 주세요.</p><div class="quiz-actions">'+chatLink("기존 채점 채팅 보기")+'<a class="quiz-button" href="#day-'+d.day+'/retry">다시 풀기</a></div></div>';jump();return;}
  }else{try{const local=localGrade(d.day);if(local)r=validateGrade(d,local);}catch(err){console.error(err);}}
  const qs=current.sections.flatMap(s=>s.qs);

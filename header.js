@@ -3,22 +3,23 @@
   // Shared client-side display lock; never store a password or decryption key.
   const STATE_KEY = "geo-quiz-screen-lock:v1", STATE_VALUE = "unlocked";
   const base = new URL(".", document.currentScript.src);
-  const routes = Object.freeze({home:"", language:"language/", geography:"geography/", travel:"travel/", privacy:"privacy/", contact:"contact/", account:"account/", "grade-setup":"geography/grade-setup.html"});
+  const routes = Object.freeze({home:"", language:"language/", geography:"geography/", travel:"travel/", privacy:"privacy/", contact:"contact/", account:"account/",admin:"account/admin/", "grade-setup":"geography/grade-setup.html"});
   const auth = document.querySelector("[data-site-auth]");
   const returnKey = auth?.dataset.return || "home";
   const isLoggedIn = () => {
+    if(window.StudyMembers?.user())return true;
     try { if (localStorage.getItem(STATE_KEY) === STATE_VALUE) return true; } catch {}
     try { return sessionStorage.getItem(STATE_KEY) === STATE_VALUE; } catch { return false; }
   };
   // Transitional identity adapter: the existing display lock represents only the legacy owner.
   // A future multi-user server session must replace this adapter; it does not authorize API requests.
   const legacyOwner = Object.freeze({id:"legacy-owner", username:"sanu", role:"admin"});
-  const currentUser = () => isLoggedIn() ? legacyOwner : null;
+  const currentUser = () => window.StudyMembers?.user() || (isLoggedIn() ? legacyOwner : null);
   const secondary = auth?.parentElement?.querySelector("a.header-action:not([data-site-auth])");
   const secondaryOriginal = secondary ? {href:secondary.href,text:secondary.textContent} : null;
   let accountLink = null;
   function refreshAccountLink(logged) {
-    if (!auth || returnKey === "account") return;
+    if (!auth || ["account","admin"].includes(returnKey)) return;
     if (secondary) {
       secondary.href = logged ? new URL("account/",base).href : secondaryOriginal.href;
       secondary.textContent = logged ? "내 정보" : secondaryOriginal.text;
@@ -71,7 +72,7 @@
       event.preventDefault();
       if(loggingOut)return;loggingOut=true;
       window.GeoCrypto?.lock();
-      await clearSyncKeys();
+      if(window.StudyMembers?.user()){await window.StudySync?.flushLocal();window.StudySync?.lock();await window.StudyMembers.logout();}else await clearSyncKeys();
       clear();
       location.reload();
     }else if(returnKey==="geography"){
@@ -79,8 +80,8 @@
       if(input){event.preventDefault();input.scrollIntoView({block:"center"});input.focus({preventScroll:true});}
     }
   });
-  window.addEventListener("storage",event=>{if(event.key===STATE_KEY || event.key===null)refresh();});
+  window.addEventListener("storage",event=>{if(event.key==="study-member-v2"){location.reload();return;}if(event.key===STATE_KEY || event.key===null)refresh();});
   window.addEventListener("pageshow",refresh);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
-  refresh();
+  refresh();window.StudyMembers?.verify();
 })();

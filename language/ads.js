@@ -11,6 +11,7 @@
   let googleLoaded = false;
 
   function ownerOrUnknown() {
+    if(window.StudyMembers?.user())return true;
     try {
       return localStorage.getItem(STATE_KEY) === STATE_VALUE ||
         sessionStorage.getItem(STATE_KEY) === STATE_VALUE;
@@ -61,7 +62,7 @@
     }
   }
   window.addEventListener("storage", (event) => {
-    if (event.key === STATE_KEY || event.key === null) checkOwner();
+    if (event.key === STATE_KEY || event.key === "study-member-v2" || event.key === null) checkOwner();
   });
   window.addEventListener("pageshow", checkOwner);
   document.addEventListener("visibilitychange", () => {

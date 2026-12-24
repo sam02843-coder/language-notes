@@ -73,7 +73,7 @@ function writeKnown(key,set){if(ownerSync())return;try{localStorage.setItem(key,
 // the mastery action submits the accumulated batch to the encrypted server.
 const attemptMemory=new Map(),pendingMemory=new Map(),pendingStorageErrors=new Set();
 const attemptStorageKey=key=>"language-attempt-total:v1:"+key;
-const pendingStorageKey=key=>"language-attempt-pending:v1:"+(ownerSync()?"owner:":"guest:")+key;
+const pendingStorageKey=key=>"language-attempt-pending:v1:"+(ownerSync()?(window.StudyMembers?.user()?.id||"owner")+":":"guest:")+key;
 function validAttemptCount(n){return Number.isSafeInteger(n)&&n>=0&&n<=1000000?n:0;}
 function savedAttempts(key){
  if(ownerSync())return StudySync.attempts(key);
@@ -102,7 +102,7 @@ function compactSyncText(status){
  if(status.includes("기기 저장 오류"))return "기기 저장 오류";
  if(status==="동기화 완료")return "학습 기록 동기화됨";
  if(status==="동기화 중…"||status==="저장 중…"||status.includes("병합 중"))return "동기화 중...";
- if(status.includes("잠금 해제")&&!StudySync.ready())return "기록 잠금 해제 필요";
+ if(status.includes("잠금 해제")&&!StudySync.ready())return "비밀번호 확인 필요";
  if(status.includes("실패"))return "동기화 오류";
  return "동기화 대기";
 }
@@ -113,7 +113,7 @@ function studySyncText(status){
 function setCompactSyncButton(button,status){
  const text=compactSyncText(status);
  button.textContent=text+" ↻";
- const action=StudySync.ready()?"지금 학습 기록 동기화":"기록 잠금 해제";
+ const action=StudySync.ready()?"지금 학습 기록 동기화":"비밀번호 확인";
  button.setAttribute("aria-label",text+" · "+action);
  button.title=status+" · "+action;
 }
@@ -137,7 +137,7 @@ function compactSyncRow(){
 }
 function syncExtra(){
  if(!StudySync.ready()){
-  const form=$("form","sync-unlock"),label=$("label","","기존 로그인 비밀번호");
+  const form=$("form","sync-unlock"),label=$("label","","Password");form.append($("p","","사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요"));
   const password=$("input");password.type="password";password.required=true;password.autocomplete="current-password";password.id="sync-unlock-password";label.htmlFor=password.id;
   const submit=$("button","outline","잠금 해제");submit.type="submit";
   const msg=$("p","help");msg.setAttribute("role","alert");
