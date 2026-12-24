@@ -107,3 +107,14 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .language-ad .ad-label { color:var(--muted); font-size:11px; text-align:center; margin-bottom:12px; }
 .footer a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:480px){.language-ad{padding:16px 16px 0;margin:24px auto 14px;}}
+
+/* Owner-only encrypted progress sync */
+.sync-panel{background:#fff;border:1px solid #dfe2dc;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.sync-panel>strong{font-weight:750;font-size:1rem;color:#284f49}
+.sync-status{font-size:.86rem;color:#63766e;margin:.35rem 0;line-height:1.45}
+.sync-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sync-controls .outline,.sync-unlock .outline{font-size:.84rem;padding:8px 12px;min-height:36px}
+.sync-unlock{display:grid;gap:8px;margin-top:10px}
+.sync-unlock label{font-size:.85rem;font-weight:650}
+.sync-unlock input{width:100%;font:inherit;border:1px solid #d4d9d4;border-radius:8px;padding:10px}
+.study-sync-status{margin-top:-4px;margin-bottom:8px}

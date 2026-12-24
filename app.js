@@ -53,15 +53,59 @@ function showError(e){
  root.replaceChildren($("p","help",e?.message||"단어 목록을 불러올 수 없습니다."),btn("새로고침","outline",()=>location.reload()),btn("목록으로","outline",()=>DAYS.length?renderHome():location.reload()));
 }
 const progressKey=(day,lang,dir="normal")=>`language-notes-v1:${day}:${lang}:${dir}`;
-function readKnown(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?new Set(v):new Set()}catch{return new Set()}}
-function writeKnown(key,set){try{localStorage.setItem(key,JSON.stringify([...set]))}catch{}}
+const ownerSync=()=>window.StudySync?.owner()===true;
+function readKnown(key){if(ownerSync())return StudySync.known(key);try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?new Set(v):new Set()}catch{return new Set()}}
+function writeKnown(key,set){if(ownerSync())return;try{localStorage.setItem(key,JSON.stringify([...set]))}catch{}}
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
-let expanded=new Set(), session=null;
+let expanded=new Set(), session=null, studyUIReady=false;
+function syncPanel(){
+ const box=$("section","sync-panel");
+ append(box,$("strong","","학습 기록 동기화"),$("p","sync-status",StudySync.status()));
+ box.querySelector(".sync-status").setAttribute("role","status");
+ if(!StudySync.ready()){
+  const form=$("form","sync-unlock"),label=$("label","","기존 로그인 비밀번호");
+  const password=$("input");password.type="password";password.required=true;password.autocomplete="current-password";password.id="sync-unlock-password";label.htmlFor=password.id;
+  const submit=$("button","outline","잠금 해제");submit.type="submit";
+  const msg=$("p","help");msg.setAttribute("role","alert");
+  append(form,label,password,submit,msg);form.addEventListener("submit",async e=>{
+   e.preventDefault();submit.disabled=true;msg.textContent="기록을 불러오는 중…";
+   const value=password.value;password.value="";
+   try{await StudySync.unlock(value);renderHome();}
+   catch(e){msg.textContent=e?.message||"잠금 해제 실패";submit.disabled=false;}
+  });box.append(form);
+ }else{
+  const controls=$("div","sync-controls");controls.append(btn("동기화","outline",()=>StudySync.syncNow()));
+  if(StudySync.hasLocal())controls.append(btn("기존 기기 기록 가져오기","outline",()=>{
+   if(confirm("이 기기에 남아 있는 비로그인 학습 기록을 로그인 기록에 추가할까요?"))StudySync.importLocal();
+  }));
+  box.append(controls);
+ }
+ return box;
+}
+window.addEventListener("study-sync-status",()=>{for(const el of document.querySelectorAll(".sync-status"))el.textContent=StudySync.status();});
+window.addEventListener("study-sync-progress",()=>{
+ if(!studyUIReady||!ownerSync()||!StudySync.ready())return;
+ if(!session){const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
+ if(session.mode!=="daily")return;
+ const s=session,known=readKnown(s.key);
+ if(known.size===s.known.size&&[...known].every(id=>s.known.has(id)))return;
+ const oldFirst=s.queue[0]?.id;
+ s.known=known;s.queue=s.queue.filter(c=>!known.has(c.id));
+ const queued=new Set(s.queue.map(c=>c.id));
+ s.queue.push(...shuffle(s.pool.filter(c=>!known.has(c.id)&&!queued.has(c.id))));
+ if(oldFirst!==s.queue[0]?.id)s.flipped=false;
+ renderStudy();
+});
+const initialOwner=ownerSync();
+window.addEventListener("storage",event=>{if(event.key==="geo-quiz-screen-lock:v1"&&initialOwner!==ownerSync())location.reload();});
+window.addEventListener("pageshow",()=>{if(initialOwner!==ownerSync())location.reload();});
+
 function renderHome(){
  window.languageStudyAd?.remove();
  navigation++;session=null;root.replaceChildren();
  const intro=$("div","intro");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
  const total=$("div","total");append(total,$("strong","",String(totalCards())),$("span","","장 누적"));append(intro,heading,total);root.append(intro);
+ if(ownerSync())root.append(syncPanel());
  const random=btn("","random-button",startRandom);const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
  const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","","모든 DAY · 모든 언어에서 무작위 추출"));
  append(random,glyph,randomText,$("span","count",Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
@@ -77,13 +121,14 @@ function renderHome(){
    const completed=cards.filter(c=>known.has(c.id)).length;
    const b=btn("",`deck-button deck-${lang}`,()=>startDay(d.day,lang));const label=$("div");append(label,$("span","deck-title",info.name),$("span","deck-meta",lang==="ja"?`한자 ${cards.filter(c=>c.type==="kanji").length}장 · 일본어 ${cards.filter(c=>c.type==="ja").length}장`:`${cards.length}장 · ${info.sub}`));
    append(b,$("span","book",info.book),label,$("span","deck-status",completed===cards.length&&cards.length>0?"완료 ✓":`${completed}/${cards.length}`));
-   b.disabled=!cards.length;decks.append(b);
+   b.disabled=!cards.length||(ownerSync()&&!StudySync.ready());decks.append(b);
   }
   detail.append(decks);list.append(detail);
  });root.append(list);
  window.scrollTo(0,0);
 }
 async function startDay(day,lang,dir="normal"){
+ if(ownerSync()&&!StudySync.ready()){renderHome();return;}
  const ticket=++navigation;showLoading();
  try{
   const pool=await hydrate(cardRefs(DAYS.find(d=>d.day===day),lang));if(ticket!==navigation)return;
@@ -101,12 +146,13 @@ async function startRandom(){
 function resetSession(){
  if(!session)return;
  if(session.mode==="random"){startRandom();return}
+ if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.reset(session.key);}
  session.known=new Set();writeKnown(session.key,session.known);session.queue=shuffle(session.pool);session.flipped=false;session.attempts=0;renderStudy();
 }
 function answer(known){
  const s=session;if(!s||!s.flipped||!s.queue.length)return;
  const c=s.queue.shift();s.attempts++;
- if(known){s.known.add(c.id);if(s.mode==="daily")writeKnown(s.key,s.known)}
+ if(known){s.known.add(c.id);if(s.mode==="daily"){if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.mark(s.key,c.id);}else writeKnown(s.key,s.known);}}
  else s.queue.push(c);
  s.flipped=false;renderStudy();
 }
@@ -148,6 +194,7 @@ function renderStudy(scroll=false){
  const layout=$("section","study deck-"+s.lang);
  const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome),$("span","header-sub",s.mode==="daily"?"DAY "+s.day+" · "+dateLabel(DAYS.find(d=>d.day===s.day).date):"무작위 복습"));layout.append(top);
  const heading=$("div","study-heading");append(heading,$("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short),$("p","",s.mode==="random"?"이번 10장만 학습하며 암기 기록은 저장하지 않습니다.":s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다."));layout.append(heading);
+ if(s.mode==="daily"&&ownerSync()){const status=$("p","sync-status study-sync-status",StudySync.status());status.setAttribute("role","status");layout.append(status);}
  const total=s.pool.length,done=total-s.queue.length;
  const progress=$("div","progress-row");const count=$("span");append(count,$("strong","",String(done)),document.createTextNode(" / "+total+"장 암기"));append(progress,count,$("span","",s.queue.length+"장 남음"));
  const track=$("div","progress-track");track.setAttribute("role","progressbar");track.setAttribute("aria-label","암기 진행률");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(total));track.setAttribute("aria-valuenow",String(done));const fill=$("div","progress-fill");fill.style.width=(total?done/total*100:0)+"%";track.append(fill);append(layout,progress,track);
@@ -174,6 +221,6 @@ function renderStudy(scroll=false){
 document.getElementById("home-link").addEventListener("click",event=>{event.preventDefault();renderHome();});
 document.addEventListener("keydown",e=>{if(!session||!session.queue.length||e.target.tagName==="BUTTON"||e.repeat)return;if(e.code==="Space"){e.preventDefault();flip();}else if(e.key==="1"&&session.flipped){answer(false)}else if(e.key==="2"&&session.flipped){answer(true)}});
 (async()=>{
- try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);renderHome();}
+ try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);if(ownerSync())await StudySync.initialize();studyUIReady=true;renderHome();}
  catch(e){showError(e);}
 })();

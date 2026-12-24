@@ -69,6 +69,7 @@
         password.focus();
         return;
       }
+      if(window.StudySync?.enabled){try{await window.StudySync.prepare(password.value,remember.checked);}catch{ /* Existing login stays usable; language sync can be unlocked again. */ }}
       const stored = auth.save(remember.checked);
       if (returnTo) {
         if (!stored) {

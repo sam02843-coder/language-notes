@@ -37,10 +37,19 @@
     return new URL(routes[key],base);
   }
   window.StudyAuth = Object.freeze({isLoggedIn,save,clear,refresh,returnTarget});
-  auth?.addEventListener("click",event=>{
+  let loggingOut=false;
+  async function clearSyncKeys(){
+    try{await window.StudySync?.flushLocal();}catch{}
+    window.StudySync?.lock();
+    try{sessionStorage.removeItem("study-sync-session-v1");}catch{}
+    try{await new Promise(resolve=>{const request=indexedDB.deleteDatabase("study-sync-keys-v1");request.onsuccess=request.onerror=request.onblocked=resolve;setTimeout(resolve,1200);});}catch{}
+  }
+  auth?.addEventListener("click",async event=>{
     if(isLoggedIn()){
       event.preventDefault();
+      if(loggingOut)return;loggingOut=true;
       window.GeoCrypto?.lock();
+      await clearSyncKeys();
       clear();
       location.reload();
     }else if(returnKey==="geography"){
