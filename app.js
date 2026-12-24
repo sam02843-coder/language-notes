@@ -58,10 +58,34 @@ function readKnown(key){if(ownerSync())return StudySync.known(key);try{const v=J
 function writeKnown(key,set){if(ownerSync())return;try{localStorage.setItem(key,JSON.stringify([...set]))}catch{}}
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
 let expanded=new Set(), session=null, studyUIReady=false;
-function syncPanel(){
- const box=$("section","sync-panel");
- append(box,$("strong","","학습 기록 동기화"),$("p","sync-status",StudySync.status()));
- box.querySelector(".sync-status").setAttribute("role","status");
+function compactSyncText(status){
+ if(status.includes("기기 저장 오류"))return "기기 저장 오류";
+ if(status==="동기화 완료")return "학습 기록 동기화됨";
+ if(status==="동기화 중…"||status==="저장 중…"||status.includes("병합 중"))return "동기화 중...";
+ if(status.includes("잠금 해제")&&!StudySync.ready())return "기록 잠금 해제 필요";
+ if(status.includes("실패"))return "동기화 오류";
+ return "동기화 대기";
+}
+function updateSyncStatus(){
+ const status=StudySync.status();
+ for(const el of document.querySelectorAll(".sync-status")){
+  el.textContent=el.classList.contains("compact-sync-label")?compactSyncText(status):status;
+  if(el.classList.contains("compact-sync-label"))el.title=status;
+ }
+}
+function compactSyncRow(){
+ const row=$("div","compact-sync");
+ const status=$("span","sync-status compact-sync-label",compactSyncText(StudySync.status()));
+ status.setAttribute("role","status");status.title=StudySync.status();
+ const refresh=btn("↻","sync-refresh",()=>{
+  if(StudySync.ready())StudySync.syncNow();
+  else document.getElementById("sync-unlock-password")?.focus();
+ });
+ refresh.setAttribute("aria-label",StudySync.ready()?"지금 학습 기록 동기화":"기록 잠금 해제");
+ refresh.title=refresh.getAttribute("aria-label");
+ append(row,status,refresh);return row;
+}
+function syncExtra(){
  if(!StudySync.ready()){
   const form=$("form","sync-unlock"),label=$("label","","기존 로그인 비밀번호");
   const password=$("input");password.type="password";password.required=true;password.autocomplete="current-password";password.id="sync-unlock-password";label.htmlFor=password.id;
@@ -72,17 +96,17 @@ function syncPanel(){
    const value=password.value;password.value="";
    try{await StudySync.unlock(value);renderHome();}
    catch(e){msg.textContent=e?.message||"잠금 해제 실패";submit.disabled=false;}
-  });box.append(form);
- }else{
-  const controls=$("div","sync-controls");controls.append(btn("동기화","outline",()=>StudySync.syncNow()));
-  if(StudySync.hasLocal())controls.append(btn("기존 기기 기록 가져오기","outline",()=>{
-   if(confirm("이 기기에 남아 있는 비로그인 학습 기록을 로그인 기록에 추가할까요?"))StudySync.importLocal();
-  }));
-  box.append(controls);
+  });return form;
  }
- return box;
+ if(StudySync.hasLocal()){
+  const wrap=$("div","sync-import");
+  wrap.append(btn("기존 기기 기록 가져오기","sync-import-link",()=>{
+   if(confirm("이 기기에 남아 있는 비로그인 학습 기록을 로그인 기록에 추가할까요?"))StudySync.importLocal();
+  }));return wrap;
+ }
+ return null;
 }
-window.addEventListener("study-sync-status",()=>{for(const el of document.querySelectorAll(".sync-status"))el.textContent=StudySync.status();});
+window.addEventListener("study-sync-status",updateSyncStatus);
 window.addEventListener("study-sync-progress",()=>{
  if(!studyUIReady||!ownerSync()||!StudySync.ready())return;
  if(!session){const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
@@ -104,8 +128,10 @@ function renderHome(){
  window.languageStudyAd?.remove();
  navigation++;session=null;root.replaceChildren();
  const intro=$("div","intro");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
- const total=$("div","total");append(total,$("strong","",String(totalCards())),$("span","","장 누적"));append(intro,heading,total);root.append(intro);
- if(ownerSync())root.append(syncPanel());
+ const total=$("div","total"),count=$("div","total-count");append(count,$("strong","",String(totalCards())),$("span","","장 누적"));
+ if(ownerSync()){intro.classList.add("intro-synced");total.append(compactSyncRow());}
+ total.append(count);append(intro,heading,total);root.append(intro);
+ if(ownerSync()){const extra=syncExtra();if(extra)root.append(extra);}
  const random=btn("","random-button",startRandom);const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
  const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","","모든 DAY · 모든 언어에서 무작위 추출"));
  append(random,glyph,randomText,$("span","count",Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);

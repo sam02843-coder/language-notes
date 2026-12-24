@@ -108,13 +108,29 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .footer a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:480px){.language-ad{padding:16px 16px 0;margin:24px auto 14px;}}
 
-/* Owner-only encrypted progress sync */
-.sync-panel{background:#fff;border:1px solid #dfe2dc;border-radius:12px;padding:14px 16px;margin:0 0 16px}
-.sync-panel>strong{font-weight:750;font-size:1rem;color:#284f49}
+/* Owner-only progress status: align both lines with the right edge of the card count. */
+.total{text-align:right}
+.total-count{white-space:nowrap}
+.compact-sync{display:flex;align-items:center;justify-content:flex-end;gap:3px;color:#284f49;font-size:inherit;font-weight:750;line-height:1.35;white-space:nowrap;margin-bottom:2px}
+.compact-sync .compact-sync-label{color:inherit;font-size:inherit;font-weight:inherit;margin:0;line-height:inherit}
+.sync-refresh{display:inline-flex;align-items:center;justify-content:flex-end;position:relative;min-width:22px;min-height:24px;margin:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font-family:-apple-system,BlinkMacSystemFont,"Apple Symbols","Segoe UI Symbol",sans-serif;font-size:1.2em;font-weight:600;line-height:1}
+.sync-refresh::before{content:"";position:absolute;inset:-8px -4px -8px -8px}
+.sync-refresh:hover{color:var(--teal)}
 .sync-status{font-size:.86rem;color:#63766e;margin:.35rem 0;line-height:1.45}
-.sync-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.sync-controls .outline,.sync-unlock .outline{font-size:.84rem;padding:8px 12px;min-height:36px}
-.sync-unlock{display:grid;gap:8px;margin-top:10px}
+.sync-unlock{display:grid;gap:8px;max-width:340px;margin:-8px 0 16px auto}
 .sync-unlock label{font-size:.85rem;font-weight:650}
 .sync-unlock input{width:100%;font:inherit;border:1px solid #d4d9d4;border-radius:8px;padding:10px}
+.sync-unlock .outline{font-size:.84rem;padding:8px 12px;min-height:36px}
+.sync-unlock .help:empty{display:none}
+.sync-import{text-align:right;margin:-12px 0 12px}
+.sync-import-link{background:transparent;border:0;padding:4px 0;color:#284f49;font-size:.82rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .study-sync-status{margin-top:-4px;margin-bottom:8px}
+@media(max-width:480px){
+ .intro.intro-synced{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:5px 12px}
+ .intro-synced>div:first-child{display:contents}
+ .intro-synced h1{grid-column:1/-1;grid-row:1}
+ .intro-synced p{grid-column:1;grid-row:2;margin-top:0}
+ .intro-synced .total{grid-column:2;grid-row:2;padding:0}
+ .compact-sync{gap:2px;margin-bottom:2px}
+ .sync-refresh{min-width:19px;min-height:22px}
+}
