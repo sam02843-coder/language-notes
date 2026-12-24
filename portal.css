@@ -1,0 +1,48 @@
+/* Shared portal navigation; study-card styles remain unchanged in style.css. */
+.portal-brand { color:inherit; text-decoration:none; }
+.portal-main { padding-top:36px; }
+.portal-main h1 { margin:0 0 23px; font-size:29px; font-weight:850; letter-spacing:-1.1px; line-height:1.22; }
+.portal-menu { display:grid; gap:14px; }
+.menu-card {
+  display:flex; align-items:center; gap:17px; width:100%; min-height:110px;
+  padding:17px 20px; border:1px solid transparent; border-radius:16px;
+  color:var(--menu-ink); background:var(--menu-tint); text-align:left; text-decoration:none;
+  font:inherit; transition:border-color .18s, box-shadow .18s;
+}
+.menu-card:not(:disabled):hover { border-color:var(--menu-ink); box-shadow:0 2px 6px #242e2c0a; }
+.menu-card:focus-visible,.portal-brand:focus-visible,.portal-back:focus-visible { outline:3px solid #42a39b; outline-offset:4px; }
+.menu-card:disabled { opacity:.62; cursor:default; }
+.menu-language { --menu-tint:#e1eff7; --menu-logo:#5ba8d5; --menu-ink:#2e7099; }
+.menu-geography { --menu-tint:#e8f1d6; --menu-logo:#78a849; --menu-ink:#4d7229; }
+.menu-geomorphology { --menu-tint:#f0e6d5; --menu-logo:#af854d; --menu-ink:#765a38; }
+.menu-travel { --menu-tint:#e0eafb; --menu-logo:#427fc8; --menu-ink:#2d609c; }
+.menu-icon {
+  width:73px; height:73px; flex:0 0 73px; border-radius:13px; background:var(--menu-logo);
+  color:#fff; display:grid; place-items:center; text-align:center; overflow:hidden;
+  font-family:Gulim,"Apple SD Gothic Neo","맑은 고딕",Arial,sans-serif;
+  font-weight:700; line-height:1;
+}
+.menu-icon-language { font-size:30px; letter-spacing:-1.1px; }
+.menu-icon-geography { font-size:11px; letter-spacing:-.18px; }
+.menu-icon-geomorphology { font-size:20px; letter-spacing:-.8px; }
+.plane-icon { width:41px; height:41px; background:white; transform:rotate(35deg); clip-path:polygon(50% 0%,56% 9%,57% 35%,96% 59%,96% 68%,57% 57%,57% 79%,71% 91%,71% 98%,50% 91%,29% 98%,29% 91%,43% 79%,43% 57%,4% 68%,4% 59%,43% 35%,44% 9%); }
+.menu-copy { min-width:0; flex:1; display:grid; gap:5px; }
+.menu-title { font-size:21px; line-height:1.35; font-weight:800; letter-spacing:-.55px; overflow-wrap:normal; word-break:keep-all; }
+.menu-detail { font-size:14px; line-height:1.4; opacity:.86; }
+.menu-arrow { width:10px; height:10px; flex:0 0 10px; transform:rotate(-45deg); border-right:2px solid currentColor; border-bottom:2px solid currentColor; margin:0 5px 0 3px; }
+.portal-back { color:var(--muted); font-size:13px; font-weight:650; text-decoration:none; white-space:nowrap; border:1px solid var(--line); padding:6px 10px; border-radius:8px; }
+.portal-back:hover { color:var(--ink); border-color:var(--muted); }
+@media(max-width:480px) {
+  .portal-main { padding-top:27px; }
+  .portal-main h1 { font-size:26px; margin-bottom:20px; }
+  .portal-menu { gap:12px; }
+  .menu-card { gap:13px; min-height:96px; border-radius:14px; padding:13px 14px; }
+  .menu-icon { width:63px; height:63px; flex-basis:63px; border-radius:11px; }
+  .menu-icon-language { font-size:27px; }
+  .menu-icon-geography { font-size:10px; }
+  .menu-icon-geomorphology { font-size:18px; }
+  .plane-icon { width:36px; height:36px; }
+  .menu-title { font-size:17px; }
+  .menu-detail { font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .menu-card { transition:none; } }

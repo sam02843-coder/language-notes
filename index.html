@@ -4,25 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f2">
-<meta name="description" content="날짜별 영어, 한자·일본어, 스페인어 플래시카드와 무작위 복습">
-<title>언어 노트</title>
+<meta name="description" content="언어 노트, 일일 지리 퀴즈와 여행 외국어 표현">
+<title>학습 노트</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="portal.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <button class="brand" id="home-link" aria-label="언어 노트 홈">
+    <a class="brand portal-brand" href="./" aria-label="학습 노트 홈">
       <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>언어 노트</span>
-    </button>
-    <span class="header-sub">Language notes</span>
+      <span>학습 노트</span>
+    </a>
   </div>
 </header>
-<main id="app" tabindex="-1"><p role="status">학습 목록 불러오는 중…</p></main>
-<footer class="footer">언어 노트 <span>·</span> 매일 한 페이지</footer>
+<main class="portal-main">
+  <h1>학습 메뉴</h1>
+  <nav class="portal-menu" aria-label="학습 메뉴">
+    <a class="menu-card menu-language" href="./language/">
+      <span class="menu-icon menu-icon-language" aria-hidden="true">L文</span>
+      <span class="menu-copy">
+        <span class="menu-title">언어 노트</span>
+        <span class="menu-detail">영어 · 한자 및 일본어 · 스페인어</span>
+      </span>
+      <span class="menu-arrow" aria-hidden="true"></span>
+    </a>
+    <button class="menu-card menu-geography" type="button" disabled>
+      <span class="menu-icon menu-icon-geography" aria-hidden="true">Geography</span>
+      <span class="menu-copy">
+        <span class="menu-title">일일 영어 독해 지리 퀴즈</span>
+        <span class="menu-detail">준비 중</span>
+      </span>
+    </button>
+    <button class="menu-card menu-geomorphology" type="button" disabled>
+      <span class="menu-icon menu-icon-geomorphology" aria-hidden="true">地形學</span>
+      <span class="menu-copy">
+        <span class="menu-title">일일 지형학 퀴즈</span>
+        <span class="menu-detail">준비 중</span>
+      </span>
+    </button>
+    <button class="menu-card menu-travel" type="button" disabled>
+      <span class="menu-icon" aria-hidden="true"><span class="plane-icon"></span></span>
+      <span class="menu-copy">
+        <span class="menu-title">간단한 여행 외국어 표현</span>
+        <span class="menu-detail">준비 중</span>
+      </span>
+    </button>
+  </nav>
+</main>
 </body>
 </html>
