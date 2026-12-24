@@ -1,0 +1,117 @@
+{
+  "day": 1,
+  "en": {
+    "prolong": {
+      "example": "The prolonged retreat of mountain slopes in an arid environment can produce an extensive pediplain.",
+      "translation": "건조 환경에서 산지 사면이 장기간 후퇴하면 광범위한 페디플레인이 형성될 수 있다."
+    },
+    "retreat": {
+      "example": "Mountain slopes retreat as erosion continues, and the footslope surfaces gradually expand.",
+      "translation": "침식이 계속됨에 따라 산지 사면이 후퇴하고 산록의 완경사면이 점차 확대된다."
+    },
+    "arid": {
+      "example": "A pediplain can form when several pediments merge in an arid or semi-arid environment.",
+      "translation": "건조 또는 반건조 환경에서 여러 페디먼트가 합쳐지면 페디플레인이 형성될 수 있다."
+    },
+    "permanently": {
+      "example": "Repeated freezing of water in cracks within permanently frozen ground can form ice wedges.",
+      "translation": "영구적으로 동결된 지반의 균열 속에서 물이 반복적으로 얼면 얼음쐐기가 형성될 수 있다."
+    },
+    "velocity": {
+      "example": "A point bar develops on the inner side of a river bend, where flow velocity is generally lower.",
+      "translation": "하천 곡류부의 안쪽은 일반적으로 유속이 낮아 포인트 바가 발달한다."
+    },
+    "elongated": {
+      "example": "A tombolo is an elongated ridge of sediment that connects an island to the mainland.",
+      "translation": "육계사주는 섬과 육지를 연결하는 길쭉한 퇴적물의 능선이다."
+    },
+    "emission": {
+      "example": "When upward longwave emission exceeds downward longwave radiation, the ground experiences a net longwave radiative loss.",
+      "translation": "상향 장파복사 방출량이 하향 장파복사량을 초과하면 지표는 장파복사에 의한 순에너지 손실을 겪는다."
+    },
+    "unsaturated": {
+      "example": "An unsaturated parcel of air cools as it rises until it reaches the lifting condensation level.",
+      "translation": "불포화 공기 덩어리는 상승하면서 냉각되어 상승응결고도에 도달한다."
+    },
+    "parcel": {
+      "example": "The lifting condensation level is the altitude at which a rising air parcel first becomes saturated.",
+      "translation": "상승응결고도는 상승하는 공기 덩어리가 처음 포화 상태에 도달하는 고도이다."
+    },
+    "phenomenon": {
+      "example": "When a firm remains in an established industrial region despite more profitable alternatives, the phenomenon is called locational inertia.",
+      "translation": "더 수익성 높은 대안이 있는데도 기업이 기존 공업 지역에 남는 현상을 입지 관성이라고 한다."
+    },
+    "illustrate": {
+      "example": "A firm that stays in an established location because moving its facilities would be costly illustrates locational inertia.",
+      "translation": "시설을 이전하는 비용 때문에 기존 입지에 머무는 기업은 입지 관성의 사례를 보여 준다."
+    },
+    "merge": {
+      "example": "Pediments can gradually merge into one extensive, nearly level erosion surface called a pediplain.",
+      "translation": "페디먼트들이 점차 합쳐져 페디플레인이라는 광범위하고 거의 평탄한 침식면을 이룰 수 있다."
+    },
+    "thermal": {
+      "example": "Repeated thermal contraction of permafrost can open cracks that later fill with ice.",
+      "translation": "영구동토의 반복적인 열수축으로 균열이 열리고 이후 그 틈이 얼음으로 채워질 수 있다."
+    },
+    "contraction": {
+      "example": "Severe winter cooling causes contraction of frozen ground, helping ice wedges develop over successive years.",
+      "translation": "겨울철 극심한 냉각은 동결 지반의 수축을 일으켜 여러 해에 걸쳐 얼음쐐기가 발달하는 데 기여한다."
+    },
+    "vertically": {
+      "example": "Ice wedges are usually widest near the ground surface and taper vertically downward.",
+      "translation": "얼음쐐기는 일반적으로 지표 가까이에서 가장 넓고 수직 방향으로 아래로 갈수록 가늘어진다."
+    },
+    "taper": {
+      "example": "Ice wedges taper toward their lower ends as they extend deeper into the frozen ground.",
+      "translation": "얼음쐐기는 동결 지반 깊숙이 뻗으면서 아래쪽 끝으로 갈수록 가늘어진다."
+    },
+    "scatter": {
+      "example": "Leapfrog development scatters new construction across the countryside, leaving undeveloped land between built-up areas.",
+      "translation": "도약형 개발은 농촌 지역 곳곳에 신규 건축물을 분산시키고 개발된 지역 사이에 미개발지를 남긴다."
+    },
+    "distinct": {
+      "example": "The multiple nuclei model identifies several distinct centers of activity within a city.",
+      "translation": "다핵심 모형은 도시 내부에서 뚜렷이 구별되는 여러 활동 중심지를 설정한다."
+    },
+    "initially": {
+      "example": "In the demographic transition model, improvements in sanitation and medical care initially reduce mortality while fertility remains high.",
+      "translation": "인구변천 모형에서 위생과 의료의 개선은 출산율이 높은 상태에서 초기에 사망률을 낮춘다."
+    },
+    "eventually": {
+      "example": "As fertility eventually declines in demographic transition, the rate of natural population increase falls.",
+      "translation": "인구변천 과정에서 결국 출산율이 감소하면 인구의 자연 증가율도 낮아진다."
+    },
+    "exceed": {
+      "example": "At night, the upward emission of longwave radiation from the ground can exceed the downward radiation received from the atmosphere.",
+      "translation": "밤에는 지표의 상향 장파복사 방출량이 대기로부터 받는 하향 복사량을 초과할 수 있다."
+    },
+    "compatible": {
+      "example": "In the multiple nuclei model, each urban center attracts land uses that are compatible with its functions.",
+      "translation": "다핵심 모형에서 각 도시 중심지는 그 기능과 양립할 수 있는 토지 이용을 끌어들인다."
+    }
+  },
+  "es": {
+    "la casa": "집",
+    "la habitación": "방",
+    "la escuela": "학교",
+    "la calle": "거리 · 길",
+    "la ciudad": "도시",
+    "el país": "나라 · 국가",
+    "la estación": "역 · 정거장",
+    "el aeropuerto": "공항",
+    "el tren": "기차",
+    "el autobús": "버스",
+    "el coche": "자동차",
+    "el hotel": "호텔",
+    "la tienda": "가게 · 상점",
+    "la puerta": "문",
+    "la ventana": "창문",
+    "la mesa": "탁자 · 식탁",
+    "la silla": "의자",
+    "el libro": "책",
+    "el cuaderno": "공책 · 노트",
+    "el bolígrafo": "볼펜",
+    "el teléfono": "전화기",
+    "el trabajo": "일 · 직장"
+  }
+}

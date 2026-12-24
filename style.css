@@ -179,3 +179,15 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
  .vocab-meaning{font-size:13px}
  .vocab-reading{font-size:11px}
 }
+
+/* Optional bilingual list enrichment; flashcards remain unchanged. */
+.vocab-korean{color:var(--muted)}
+.vocab-example{display:flex;flex-direction:column;gap:4px;margin-top:5px;padding-left:9px;border-left:2px solid #dce2d9}
+.vocab-example-en{color:var(--ink);font-size:13px;line-height:1.5}
+.vocab-example-ko{color:var(--muted);font-size:12px;line-height:1.5}
+.vocab-missing{padding:9px 16px;font-size:12px;color:var(--muted);background:#fafaf8;border-bottom:1px solid var(--line)}
+@media(max-width:480px){
+ .vocab-example-en{font-size:12px}
+ .vocab-example-ko{font-size:11px}
+ .vocab-missing{padding:8px 12px}
+}

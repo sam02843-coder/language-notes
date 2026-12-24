@@ -13,7 +13,7 @@ const TYPES=["en","kanji","ja","es"];
 const LANG_TYPES={en:["en"],ja:["kanji","ja"],es:["es"]};
 const SIZES={en:2,kanji:5,ja:3,es:2};
 let DAYS=[];
-const dayCache=new Map();
+const dayCache=new Map(),detailCache=new Map();
 const descriptor=(day,type,i)=>({id:`${day}-${type}-${i}`,day,type,lang:type==="kanji"?"ja":type,index:i});
 const cardRefs=(d,lang)=> (lang?LANG_TYPES[lang]:TYPES).flatMap(type=>Array.from({length:d.counts[type]},(_,i)=>descriptor(d.day,type,i)));
 const allRefs=()=>DAYS.flatMap(d=>cardRefs(d));
@@ -38,6 +38,19 @@ async function getDay(day){
  })();
  dayCache.set(day,task);try{return await task}catch(e){dayCache.delete(day);throw e;}
 }
+async function getWordDetails(day){
+ if(detailCache.has(day))return detailCache.get(day);
+ const task=(async()=>{
+  try{
+   const r=await fetch("./data/details/day-"+String(day).padStart(3,"0")+".json",{cache:"no-cache"});
+   if(!r.ok)return {en:{},es:{}};
+   const data=await r.json();
+   if(data.day!==day||!data.en||!data.es||typeof data.en!=="object"||typeof data.es!=="object")return {en:{},es:{}};
+   return {en:data.en,es:data.es};
+  }catch{return {en:{},es:{}};}
+ })();
+ detailCache.set(day,task);return task;
+}
 async function hydrate(refs){
  const dayNums=[...new Set(refs.map(r=>r.day))];
  const records=new Map(await Promise.all(dayNums.map(async day=>[day,await getDay(day)])));
@@ -56,6 +69,33 @@ const progressKey=(day,lang,dir="normal")=>`language-notes-v1:${day}:${lang}:${d
 const ownerSync=()=>window.StudySync?.owner()===true;
 function readKnown(key){if(ownerSync())return StudySync.known(key);try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?new Set(v):new Set()}catch{return new Set()}}
 function writeKnown(key,set){if(ownerSync())return;try{localStorage.setItem(key,JSON.stringify([...set]))}catch{}}
+// Failed attempts stay on this device until the next mastered card; only
+// the mastery action submits the accumulated batch to the encrypted server.
+const attemptMemory=new Map(),pendingMemory=new Map(),pendingStorageErrors=new Set();
+const attemptStorageKey=key=>"language-attempt-total:v1:"+key;
+const pendingStorageKey=key=>"language-attempt-pending:v1:"+(ownerSync()?"owner:":"guest:")+key;
+function validAttemptCount(n){return Number.isSafeInteger(n)&&n>=0&&n<=1000000?n:0;}
+function savedAttempts(key){
+ if(ownerSync())return StudySync.attempts(key);
+ try{return validAttemptCount(Number(localStorage.getItem(attemptStorageKey(key))||attemptMemory.get(key)||0));}
+ catch{return attemptMemory.get(key)||0;}
+}
+function saveGuestAttempts(key,count){
+ attemptMemory.set(key,count);try{localStorage.setItem(attemptStorageKey(key),String(count));}catch{}
+}
+function pendingEpoch(key){return ownerSync()?StudySync.resetStamp(key):"";}
+function pendingAttempts(key){
+ const storageKey=pendingStorageKey(key),epoch=pendingEpoch(key);
+ let entry=pendingMemory.get(storageKey);
+ try{if(!pendingStorageErrors.has(storageKey)){const raw=localStorage.getItem(storageKey);if(raw!==null)entry=JSON.parse(raw);else entry=null;}}catch{}
+ return entry?.epoch===epoch?validAttemptCount(entry.count):0;
+}
+function setPendingAttempts(key,count){
+ const storageKey=pendingStorageKey(key),entry={epoch:pendingEpoch(key),count};
+ pendingMemory.set(storageKey,entry);
+ try{if(count)localStorage.setItem(storageKey,JSON.stringify(entry));else localStorage.removeItem(storageKey);pendingStorageErrors.delete(storageKey);}catch{pendingStorageErrors.add(storageKey);}
+}
+function attemptTotal(key){return savedAttempts(key)+pendingAttempts(key);}
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
 let expanded=new Set(), session=null, studyUIReady=false;
 function compactSyncText(status){
@@ -118,8 +158,9 @@ function syncExtra(){
 }
 window.addEventListener("study-sync-status",updateSyncStatus);
 function reconcileStudyKnown(s){
- const known=readKnown(s.key);
- if(known.size===s.known.size&&[...known].every(id=>s.known.has(id)))return false;
+ const known=readKnown(s.key),totalAttempts=attemptTotal(s.key),attemptsChanged=totalAttempts!==s.attempts;
+ s.attempts=totalAttempts;
+ if(known.size===s.known.size&&[...known].every(id=>s.known.has(id)))return attemptsChanged;
  const oldFirst=s.queue[0]?.id;
  s.known=known;s.queue=s.queue.filter(c=>!known.has(c.id));
  const queued=new Set(s.queue.map(c=>c.id));
@@ -173,9 +214,9 @@ async function startDay(day,lang,dir="normal"){
  if(ownerSync()&&!StudySync.ready()){renderHome();return;}
  const ticket=++navigation;showLoading();
  try{
-  const pool=await hydrate(cardRefs(DAYS.find(d=>d.day===day),lang));if(ticket!==navigation)return;
+  const [pool,details]=await Promise.all([hydrate(cardRefs(DAYS.find(d=>d.day===day),lang)),lang==="ja"?Promise.resolve({en:{},es:{}}):getWordDetails(day)]);if(ticket!==navigation)return;
   const key=progressKey(day,lang,dir),known=readKnown(key);
-  session={mode:"daily",view:"cards",day,lang,dir,pool,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:0,flipped:false};renderStudy(true);
+  session={mode:"daily",view:"cards",day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false};renderStudy(true);
  }catch(e){if(ticket===navigation)showError(e);}
 }
 async function startRandom(){
@@ -188,14 +229,28 @@ async function startRandom(){
 function resetSession(){
  if(!session)return;
  if(session.mode==="random"){startRandom();return}
- if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.reset(session.key);}
+ if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.reset(session.key);}else saveGuestAttempts(session.key,0);
+ setPendingAttempts(session.key,0);
  session.known=new Set();writeKnown(session.key,session.known);session.queue=shuffle(session.pool);session.flipped=false;session.attempts=0;renderStudy();
 }
 function answer(known){
- const s=session;if(!s||!s.flipped||!s.queue.length)return;
- const c=s.queue.shift();s.attempts++;
- if(known){s.known.add(c.id);if(s.mode==="daily"){if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.mark(s.key,c.id);}else writeKnown(s.key,s.known);}}
- else s.queue.push(c);
+ const s=session;if(!s||!s.flipped||!s.queue.length||s.view==="list")return;
+ if(s.mode==="daily"&&ownerSync()&&!StudySync.ready()){renderHome();return;}
+ const c=s.queue.shift();
+ if(s.mode==="daily"){
+  const delta=pendingAttempts(s.key)+1;
+  setPendingAttempts(s.key,delta);
+  if(known){
+   s.known.add(c.id);
+   if(ownerSync())StudySync.mark(s.key,c.id,delta);
+   else{writeKnown(s.key,s.known);saveGuestAttempts(s.key,savedAttempts(s.key)+delta);}
+   setPendingAttempts(s.key,0);
+  }else s.queue.push(c);
+  s.attempts=attemptTotal(s.key);
+ }else{
+  s.attempts++;
+  if(known)s.known.add(c.id);else s.queue.push(c);
+ }
  s.flipped=false;renderStudy();
 }
 function flip(){if(session&&session.queue.length){session.flipped=!session.flipped;renderFlash();}}
@@ -271,7 +326,7 @@ function setVocabularyKnown(s,card,dir,value){
   updateVocabularyList(s);alert("암기 기록을 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.");
  }
 }
-function vocabularyText(card){
+function vocabularyText(card,details){
  const [a,b,c,d,e]=card.data,box=$("div","vocab-text");
  let word=a,meaning=b,lang=card.type==="en"?"en":card.type==="es"?"es":"ja";
  if(card.type==="kanji"||card.type==="ja"){
@@ -279,7 +334,19 @@ function vocabularyText(card){
   meaning=c;
  }
  const term=$("strong","vocab-word",word);term.lang=lang;
- const detail=$("span","vocab-meaning",meaning);detail.lang=card.type==="es"?"en":"ko";append(box,term,detail);
+ const detail=$("span","vocab-meaning",meaning);detail.lang=card.type==="es"?"en":"ko";
+ if(card.type==="es"){
+  const korean=details?.es?.[a];
+  if(typeof korean==="string"&&korean){const gloss=$("span","vocab-korean",korean);gloss.lang="ko";append(detail,document.createTextNode(" · "),gloss);}
+ }
+ append(box,term,detail);
+ if(card.type==="en"){
+  const entry=details?.en?.[a];
+  if(typeof entry?.example==="string"&&typeof entry?.translation==="string"){
+   const example=$("div","vocab-example"),en=$("span","vocab-example-en",entry.example),ko=$("span","vocab-example-ko",entry.translation);
+   en.lang="en";ko.lang="ko";append(example,en,ko);box.append(example);
+  }
+ }
  if(card.type==="kanji"){
   const readings=$("span","vocab-reading");
   if(d){const value=$("span","",d);value.lang="ja";append(readings,document.createTextNode("훈독 "),value);}
@@ -289,7 +356,7 @@ function vocabularyText(card){
  return box;
 }
 function vocabularyRow(s,card,knownByDir){
- const row=$("div","vocab-row");row.append(vocabularyText(card));
+ const row=$("div","vocab-row");row.append(vocabularyText(card,s.details));
  for(const dir of listDirections(s)){
   const cell=$("label","vocab-check"),input=$("input");input.type="checkbox";input.checked=knownByDir.get(dir).has(card.id);
   input.dataset.vocabId=card.id;input.dataset.vocabDir=dir;
@@ -302,7 +369,7 @@ function vocabularyRow(s,card,knownByDir){
 function renderVocabularyList(s){
  const list=$("section","vocab-list"+(s.lang==="es"?" vocab-list-es":""));list.setAttribute("aria-label","단어 목록");
  const knownByDir=new Map(listDirections(s).map(dir=>[dir,readKnown(progressKey(s.day,s.lang,dir))]));
- const header=$("div","vocab-row vocab-header");header.append($("span","","단어 · 뜻"));
+ const header=$("div","vocab-row vocab-header");header.append($("span","",s.lang==="en"?"단어 · 뜻 · 예문":"단어 · 뜻"));
  for(const dir of listDirections(s)){
   const col=$("div","vocab-col-heading");
   col.append($("span","",s.lang==="es"?directionLabel(dir):"암기 완료"));
@@ -313,6 +380,8 @@ function renderVocabularyList(s){
   header.append(col);
  }
  list.append(header);
+ const missing=s.lang==="en"?s.pool.some(c=>!s.details?.en?.[c.data[0]]):s.lang==="es"?s.pool.some(c=>!s.details?.es?.[c.data[0]]):false;
+ if(missing)list.append($("p","vocab-missing",s.lang==="en"?"일부 카드의 예문 및 해석은 준비 중입니다.":"일부 카드의 한국어 뜻은 준비 중입니다."));
  if(s.lang==="ja"){
   for(const [type,title] of [["kanji","한자"],["ja","일본어 어휘"]]){
    const cards=s.pool.filter(c=>c.type===type);if(!cards.length)continue;
@@ -371,7 +440,7 @@ function renderStudy(scroll=false){
  }else{
   const doneBox=$("div","done");append(doneBox,$("div","done-icon","✓"),$("h2","","암기 완료!"),$("p","",`${total}장을 모두 암기했어요.`));
   if(s.mode==="random")doneBox.append($("p","","이번 복습 내용은 저장되지 않습니다."));
-  const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?"새 카드 10장":"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions);layout.append(doneBox);
+  const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?"새 카드 10장":"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions,$("p","total-attempts",`총 ${s.attempts}회 시도`));layout.append(doneBox);
  }
  root.append(layout);
  if(s.queue.length){

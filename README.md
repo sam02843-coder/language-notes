@@ -1,5 +1,5 @@
 # Study Notes
-Static portal and public learning cards, with private local-browser progress. No WordPress or PHP needed.
+Static portal and public learning cards, with local guest progress and encrypted owner progress synchronization. No WordPress or PHP needed.
 
 ## Routes
 - `/`: study menu (`index.html`, `portal.css`). Language Notes and Daily English Geography Quiz are enabled.
@@ -14,3 +14,10 @@ GitHub Pages: Settings > Pages > Deploy from a branch > main, /(root). For the c
 Use data/day-NNN.json (day number, date YYYY-MM-DD, en, kanji, ja, es).
 Card arrays: en=[English,Korean], kanji=[shinjitai,kyujitai or empty,Korean hun/eum,kun in hiragana,on in katakana], ja=[kana,kanji form,Korean], es=[Spanish,English].
 Add or update a daily file, and update the date's matching entry in data/manifest.json with accurate counts in the same commit. Append new cards to existing decks (do not reorder existing cards) so the progress IDs stay stable. Never publish secrets or private material in this public repository.
+
+### Vocabulary list enrichment
+Keep the original daily card arrays and their order unchanged. For every new or revised DAY, also publish `data/details/day-NNN.json` in the same commit (optional for old files, required for complete bilingual lists). Match each key exactly to the first field of its card in `data/day-NNN.json`.
+```json
+{"day":1,"en":{"prolong":{"example":"The prolonged retreat of mountain slopes can produce a pediplain.","translation":"산지 사면의 장기간 후퇴는 페디플레인을 형성할 수 있다."}},"es":{"la casa":"집"}}
+```
+For all English cards, supply one accurate geography-related example sentence using the target word (or its inflected form) and its Korean translation. When the word came from that DAY's geography quiz, preferably paraphrase the relevant stem as a declarative explanatory sentence; otherwise use an original geography-related example. For all Spanish cards, give the Korean gloss matching the existing English gloss. Do not modify the original card order, original formats, existing meanings, or progress IDs merely to add these details.

@@ -1,0 +1,117 @@
+{
+  "day": 2,
+  "en": {
+    "resistant": {
+      "example": "An inselberg can remain above an erosion surface because its rock is more resistant to weathering and erosion.",
+      "translation": "인셀베르크는 암석이 풍화와 침식에 더 강한 저항성을 지니기 때문에 침식면 위에 남을 수 있다."
+    },
+    "predominantly": {
+      "example": "Loess is a wind-deposited sediment composed predominantly of silt-sized particles.",
+      "translation": "뢰스는 주로 실트 크기의 입자로 구성된 풍성 퇴적물이다."
+    },
+    "emit": {
+      "example": "The ground emits infrared energy even at night.",
+      "translation": "지표는 밤에도 적외선 에너지를 방출한다."
+    },
+    "infrared": {
+      "example": "When the ground emits more infrared energy than it receives from the atmosphere, it experiences a net longwave radiative loss.",
+      "translation": "지표가 대기로부터 받는 것보다 더 많은 적외선 에너지를 방출하면 장파복사에 의한 순에너지 손실이 발생한다."
+    },
+    "spectrum": {
+      "example": "The ground loses energy when its outgoing radiation in the longwave spectrum exceeds incoming longwave radiation.",
+      "translation": "장파 스펙트럼에서 지표의 방출 복사량이 입사 장파복사량을 초과하면 지표는 에너지를 잃는다."
+    },
+    "precipitation": {
+      "example": "Moist air rising over a mountain range loses moisture through precipitation, and descending air can produce a warm, dry foehn wind.",
+      "translation": "산맥을 넘어 상승하는 습윤 공기는 강수로 수분을 잃고, 하강하는 공기는 따뜻하고 건조한 푄을 일으킬 수 있다."
+    },
+    "altitude": {
+      "example": "A temperature inversion occurs when air temperature increases with altitude instead of decreasing.",
+      "translation": "기온 역전은 고도가 증가함에 따라 기온이 낮아지지 않고 오히려 높아질 때 발생한다."
+    },
+    "vapor": {
+      "example": "When water vapor condenses into liquid water, latent heat is released into the surrounding air.",
+      "translation": "수증기가 액체 상태의 물로 응결하면 주변 공기로 잠열이 방출된다."
+    },
+    "absorb": {
+      "example": "Water absorbs latent heat during evaporation and releases it when the vapor condenses.",
+      "translation": "물은 증발할 때 잠열을 흡수하고 수증기가 응결할 때 그 열을 방출한다."
+    },
+    "subsidiary": {
+      "example": "Offshoring occurs when a company transfers operations abroad, whether through its own subsidiary or an independent contractor.",
+      "translation": "기업이 자체 자회사나 독립 계약업체를 통해 사업 활동을 해외로 이전하는 것을 오프쇼어링이라고 한다."
+    },
+    "statistical": {
+      "example": "The location quotient is a statistical indicator used to measure the relative specialization of a regional industry.",
+      "translation": "입지계수는 지역 산업의 상대적인 특화 정도를 측정하는 통계 지표이다."
+    },
+    "concentration": {
+      "example": "The location quotient measures relative industrial concentration by comparing local and national employment shares.",
+      "translation": "입지계수는 지역과 전국의 산업별 고용 비중을 비교해 상대적인 산업 집중도를 측정한다."
+    },
+    "establishment": {
+      "example": "A central business district contains a large number of retail establishments, offices and specialized services.",
+      "translation": "중심업무지구에는 많은 소매업체, 사무실 및 전문 서비스 시설이 밀집한다."
+    },
+    "period": {
+      "example": "The infant mortality rate counts deaths before the first birthday per 1,000 live births in a given period.",
+      "translation": "영아 사망률은 일정 기간의 출생아 1,000명당 첫돌 전에 사망한 영아의 수를 나타낸다."
+    },
+    "subsequently": {
+      "example": "In demographic transition, mortality declines first and fertility subsequently falls, slowing population growth.",
+      "translation": "인구변천 과정에서 사망률이 먼저 낮아지고 이후 출산율이 감소하면서 인구 증가 속도가 둔화된다."
+    },
+    "describe": {
+      "example": "Burgess's concentric zone model describes urban land use as a series of rings extending outward from the city center.",
+      "translation": "버제스의 동심원 모형은 도시 토지 이용을 도심에서 바깥쪽으로 확장되는 일련의 고리 형태로 설명한다."
+    },
+    "associated": {
+      "example": "A sense of place involves emotional attachments and personal meanings associated with a particular geographical location.",
+      "translation": "장소감은 특정 지리적 장소와 관련된 정서적 애착 및 개인적 의미를 포함한다."
+    },
+    "accumulate": {
+      "example": "Loess forms when fine wind-transported sediment accumulates over extensive areas.",
+      "translation": "바람에 의해 운반된 미세한 퇴적물이 광범위한 지역에 축적되면 뢰스가 형성된다."
+    },
+    "concentric": {
+      "example": "Burgess's concentric zone model represents the internal structure of a city through successive rings.",
+      "translation": "버제스의 동심원 모형은 연속적인 고리를 통해 도시 내부 구조를 나타낸다."
+    },
+    "infant": {
+      "example": "The infant mortality rate is the number of deaths of infants under one year of age per 1,000 live births.",
+      "translation": "영아 사망률은 출생아 1,000명당 만 1세 미만 영아의 사망자 수이다."
+    },
+    "hierarchical": {
+      "example": "In hierarchical diffusion, an innovation spreads from major cities or influential individuals to smaller settlements or less influential groups.",
+      "translation": "계층적 확산에서는 혁신이 대도시나 영향력 있는 개인에서 소규모 정주지나 영향력이 작은 집단으로 퍼진다."
+    },
+    "residual": {
+      "example": "An inselberg is a residual landform that remains above an erosion surface because of its relatively resistant rock.",
+      "translation": "인셀베르크는 상대적으로 저항성이 강한 암석으로 인해 침식면 위에 남아 있는 잔류 지형이다."
+    }
+  },
+  "es": {
+    "ser": "~이다(정체성 · 본질)",
+    "estar": "~이다 · ~에 있다(상태 · 위치)",
+    "tener": "갖다 · 소유하다",
+    "hacer": "하다 · 만들다",
+    "ir": "가다",
+    "venir": "오다",
+    "comer": "먹다",
+    "beber": "마시다",
+    "hablar": "말하다",
+    "escuchar": "듣다",
+    "leer": "읽다",
+    "escribir": "쓰다",
+    "ver": "보다 · 시청하다",
+    "querer": "원하다 · 사랑하다",
+    "poder": "~할 수 있다",
+    "vivir": "살다",
+    "trabajar": "일하다",
+    "estudiar": "공부하다",
+    "comprar": "사다 · 구매하다",
+    "abrir": "열다",
+    "cerrar": "닫다",
+    "dormir": "자다"
+  }
+}
