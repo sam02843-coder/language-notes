@@ -197,7 +197,7 @@ window.StudySync=(()=>{
    if(!same(old,next)){states.set(deck,next);if(!same(incoming,next))persist(deck,next);changed();schedule();}
   }catch{}
  });
- setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},15000);
+ setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},60000);
  async function flushLocal(){await Promise.allSettled([...persistence.values()]);}
  return Object.freeze({enabled,owner,ready,prepare,initialize,unlock,known,mark,reset,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();
