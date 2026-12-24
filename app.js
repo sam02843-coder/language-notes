@@ -70,26 +70,30 @@ function studySyncText(status){
  const text=compactSyncText(status);
  return (text==="학습 기록 동기화됨"?"동기화됨":text)+" ↻";
 }
+function setCompactSyncButton(button,status){
+ const text=compactSyncText(status);
+ button.textContent=text+" ↻";
+ const action=StudySync.ready()?"지금 학습 기록 동기화":"기록 잠금 해제";
+ button.setAttribute("aria-label",text+" · "+action);
+ button.title=status+" · "+action;
+}
 function updateSyncStatus(){
  const status=StudySync.status();
  for(const el of document.querySelectorAll(".sync-status")){
-  if(el.classList.contains("compact-sync-label"))el.textContent=compactSyncText(status);
-  else if(el.classList.contains("study-sync-status"))el.textContent=studySyncText(status);
+  if(el.classList.contains("compact-sync-label")){setCompactSyncButton(el,status);continue;}
+  if(el.classList.contains("study-sync-status"))el.textContent=studySyncText(status);
   else el.textContent=status;
   el.title=status;
  }
 }
 function compactSyncRow(){
- const row=$("div","compact-sync");
- const status=$("span","sync-status compact-sync-label",compactSyncText(StudySync.status()));
- status.setAttribute("role","status");status.title=StudySync.status();
- const refresh=btn("↻","sync-refresh",()=>{
+ const refresh=btn("","compact-sync sync-status compact-sync-label",()=>{
   if(StudySync.ready())StudySync.syncNow();
   else document.getElementById("sync-unlock-password")?.focus();
  });
- refresh.setAttribute("aria-label",StudySync.ready()?"지금 학습 기록 동기화":"기록 잠금 해제");
- refresh.title=refresh.getAttribute("aria-label");
- append(row,status,refresh);return row;
+ refresh.setAttribute("aria-live","polite");
+ setCompactSyncButton(refresh,StudySync.status());
+ return refresh;
 }
 function syncExtra(){
  if(!StudySync.ready()){

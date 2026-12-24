@@ -111,11 +111,9 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 /* Owner-only progress status: align both lines with the right edge of the card count. */
 .total{text-align:right}
 .total-count{white-space:nowrap}
-.compact-sync{display:flex;align-items:center;justify-content:flex-end;gap:1px;color:#284f49;font-size:inherit;font-weight:750;line-height:1.35;white-space:nowrap;margin-bottom:2px}
-.compact-sync .compact-sync-label{color:inherit;font-size:inherit;font-weight:inherit;margin:0;line-height:inherit}
-.sync-refresh{display:inline-flex;align-items:center;justify-content:flex-end;position:relative;min-width:22px;min-height:24px;margin:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font-family:-apple-system,BlinkMacSystemFont,"Apple Symbols","Segoe UI Symbol",sans-serif;font-size:1.2em;font-weight:600;line-height:1}
-.sync-refresh::before{content:"";position:absolute;inset:-8px -4px -8px -8px}
-.sync-refresh:hover{color:var(--teal)}
+.compact-sync.sync-status{display:block;position:relative;border:0;padding:0;border-radius:4px;background:transparent;color:#284f49;font-family:inherit;font-size:inherit;font-weight:750;line-height:1.35;text-align:right;white-space:nowrap;margin:0}
+.compact-sync::before{content:"";position:absolute;inset:-8px -4px}
+.compact-sync:hover{color:var(--teal)}
 .sync-status{font-size:.86rem;color:#63766e;margin:.35rem 0;line-height:1.45}
 .sync-unlock{display:grid;gap:8px;max-width:340px;margin:-8px 0 16px auto}
 .sync-unlock label{font-size:.85rem;font-weight:650}
@@ -133,12 +131,10 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .intro-language .total{grid-column:2;grid-row:1;align-self:center;padding:0}
 .intro-language.intro-synced p{grid-column:1}
 .intro-language>.compact-sync{grid-column:2;grid-row:2;align-self:center;justify-self:end;font-size:14px;margin:8px 0 0;min-height:20px}
-.intro-language .sync-refresh{min-height:20px}
 @media(max-width:480px){
  .intro.intro-language{column-gap:8px}
  .intro-language .total{align-self:start;padding-top:7px;padding-bottom:3px}
- .intro-language>.compact-sync{font-size:12px;gap:0;min-height:18px}
- .intro-language .sync-refresh{min-width:19px;min-height:18px}
+ .intro-language>.compact-sync{font-size:12px;min-height:18px}
 }
 @media(max-width:350px){
  .intro-language h1{font-size:26px}
