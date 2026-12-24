@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>채점 결과 암호화 설정</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portal.css"><link rel="stylesheet" href="quiz.css"><link rel="stylesheet" href="login.css?v=1">
+<script src="result-crypto.js?v=1" defer></script><script src="grade-setup.js?v=1" defer></script>
+</head><body>
+<header class="site-header"><div class="header-inner"><a class="brand portal-brand" href="../">학습 노트</a><a class="portal-back" href="./">퀴즈 목록</a></div></header>
+<main id="geo-login" class="geo-login"><section class="geo-login-card">
+<div class="quiz-intro geo-login-heading"><span class="menu-icon menu-icon-geography" aria-hidden="true">Geography</span><div><h1>채점 결과 암호화 설정</h1><p>최초 1회만 진행합니다.</p></div></div>
+<p>현재 지리 퀴즈 로그인 비밀번호를 입력하세요. 이 기기에서 공개키·개인키를 생성하고 개인키는 비밀번호로 암호화합니다. 비밀번호는 전송하거나 저장하지 않습니다.</p>
+<form id="key-setup-form" class="geo-login-fields">
+<label class="geo-login-label" for="setup-password">기존 비밀번호<input id="setup-password" type="password" autocomplete="current-password" required></label>
+<label class="geo-login-label" for="setup-confirm">비밀번호 확인<input id="setup-confirm" type="password" autocomplete="current-password" required></label>
+<button id="setup-submit" class="quiz-button primary" type="submit" disabled>암호화 키 만들기</button>
+</form>
+<p id="setup-status" role="status" class="geo-login-message" aria-live="polite">설정 상태 확인 중…</p>
+<div id="setup-download" hidden><p>생성된 파일은 공개키와 암호화된 개인키만 담고 있습니다. 파일을 다운로드해 기존 지리 퀴즈 채팅에 첨부하세요. 비밀번호는 보내지 마세요.</p><a id="setup-save" class="quiz-button primary" download="geo-result-keyring.json">설정 JSON 다운로드</a></div>
+<noscript>암호화 설정에는 JavaScript가 필요합니다.</noscript>
+</section></main></body></html>

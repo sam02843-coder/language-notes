@@ -40,7 +40,7 @@
       return false;
     }
   }
-  function unlock() {
+  function unlock(passwordValue = "") {
     if (unlocked) return;
     unlocked = true;
     login.hidden = true;
@@ -48,8 +48,9 @@
     footer.hidden = false;
     logout.hidden = false;
     password.value = "";
+    if(passwordValue) window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
-    script.src = "quiz.js";
+    script.src = "quiz.js?v=2";
     script.onerror = () => {
       quiz.innerHTML = '<p class="muted" role="alert">퀴즈를 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.</p>';
     };
@@ -83,7 +84,7 @@
         return;
       }
       saveState(remember.checked);
-      unlock();
+      unlock(password.value);
     } catch {
       message.textContent = "로그인할 수 없습니다. HTTPS 연결을 확인한 뒤 다시 시도해 주세요.";
     } finally {
@@ -93,6 +94,7 @@
     }
   });
   logout.addEventListener("click", () => {
+    window.GeoCrypto?.lock();
     clearState();
     location.reload();
   });
