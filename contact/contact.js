@@ -32,8 +32,8 @@
  function load(){
   if(loaded){render();return;}
   retry.hidden=true;status.textContent="보안 인증을 불러오는 중…";
-  const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;
-  script.onload=()=>{loaded=true;clearTimeout(timeout);window.turnstile.ready(render);};
+  const script=document.createElement("script");window.studyContactTurnstileReady=()=>{if(loaded)return;loaded=true;clearTimeout(timeout);try{render();}catch{fail("보안 인증을 시작하지 못했습니다. 다시 시도해 주세요.");}};
+  script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=studyContactTurnstileReady&render=explicit";script.async=true;
   script.onerror=()=>{script.remove();clearTimeout(timeout);fail("보안 인증을 불러올 수 없습니다. 다시 시도해 주세요.");};
   timeout=setTimeout(()=>{if(!loaded){script.remove();fail("보안 인증을 불러올 수 없습니다. 다시 시도해 주세요.");}},16000);
   document.head.append(script);
