@@ -1,3 +1,3 @@
 "use strict";
-// Set to the verified HTTPS workers.dev origin after Cloudflare setup.
-window.STUDY_SYNC_ENDPOINT="";
+// Production encrypted progress API. No private credentials in this file.
+window.STUDY_SYNC_ENDPOINT="https://study-sync.sam02843.workers.dev";
