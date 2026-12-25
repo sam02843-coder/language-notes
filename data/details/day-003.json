@@ -1,0 +1,28 @@
+{
+  "day": 3,
+  "en": {},
+  "es": {
+    "grande": "큰",
+    "pequeño/a": "작은",
+    "bueno/a": "좋은",
+    "malo/a": "나쁜",
+    "nuevo/a": "새로운",
+    "viejo/a": "오래된 · 나이 든",
+    "alto/a": "키가 큰 · 높은",
+    "bajo/a": "키가 작은 · 낮은",
+    "largo/a": "긴",
+    "corto/a": "짧은(길이 · 시간)",
+    "fácil": "쉬운",
+    "difícil": "어려운",
+    "rápido/a": "빠른",
+    "lento/a": "느린",
+    "caro/a": "비싼",
+    "barato/a": "저렴한",
+    "caliente": "뜨거운",
+    "frío/a": "차가운 · 추운",
+    "limpio/a": "깨끗한",
+    "sucio/a": "더러운",
+    "abierto/a": "열린 · 영업 중인",
+    "cerrado/a": "닫힌 · 영업하지 않는"
+  }
+}
