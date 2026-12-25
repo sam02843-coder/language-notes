@@ -40,9 +40,65 @@ function updateProgress(){
  let c=counts(),n=answers.length;$("#answered").textContent=c.total+"/"+n+"문항";$("#ko-en-count").textContent="한국어 "+c.ko+"/"+n+" · 영어 "+c.en+"/"+n;$("#method-count").textContent="자력 "+(n-c.refs)+" · 참고 "+c.refs;
  $("#progress-fill").style.width=(c.total/n*100)+"%";$("#progress-track").setAttribute("aria-valuenow",c.total);
 }
-function questionHtml(q,i){
+
+/* Admin-only vocabulary collection. Keep it separate from answers and grades. */
+const vocabWordRE=/^[A-Za-z]+(?:['’‑-][A-Za-z]+)*$/;
+const vocabKey=(day)=>"geo-quiz-v1:unknown-vocab:"+day;
+const canCollectVocab=()=>window.StudyAuth?.currentUser()?.role==="admin";
+const vocabNormalize=(word)=>word.toLowerCase().replace(/’/g,"'").replace(/‑/g,"-");
+function readVocab(day){
+ try{const stored=JSON.parse(localStorage.getItem(vocabKey(day))||"[]");return Array.isArray(stored)?[...new Set(stored.filter(w=>typeof w==="string"&&vocabWordRE.test(w)).map(vocabNormalize))]:[];}catch{return [];}
+}
+function writeVocab(day,words){try{localStorage.setItem(vocabKey(day),JSON.stringify(words));return true;}catch{return false;}}
+function passageHtml(text,collect){
+ if(!collect)return esc(text);
+ return text.split(/([A-Za-z]+(?:['’‑-][A-Za-z]+)*)/g).map((part,i)=>i%2?'<button type="button" class="vocab-word" data-vocab-word="'+esc(vocabNormalize(part))+'" aria-pressed="false">'+esc(part)+'</button>':esc(part)).join("");
+}
+function vocabPanelHtml(){
+ return '<section class="submit-panel vocab-panel" aria-labelledby="unknown-vocab-title"><div class="vocab-heading"><h2 id="unknown-vocab-title">모르는 어휘 목록</h2><span id="unknown-vocab-count"></span></div><p>지문에서 모르는 단어를 눌러 추가하세요. 이 회차의 목록은 이 기기에 자동 저장됩니다.</p><ul id="unknown-vocab-list" class="unknown-vocab-list"></ul><p id="unknown-vocab-empty">아직 추가한 단어가 없습니다.</p><div class="quiz-actions single"><button type="button" id="unknown-vocab-copy" class="quiz-button">모르는 어휘 목록 복사하기</button></div><p id="unknown-vocab-status" role="status" aria-live="polite"></p><textarea id="unknown-vocab-fallback" class="submit-copy" aria-label="복사용 어휘 목록" readonly hidden></textarea></section><dialog class="vocab-dialog" aria-labelledby="vocab-dialog-question"><p id="vocab-dialog-question"></p><div class="quiz-actions"><button type="button" class="quiz-button" id="vocab-no" autofocus>아니요</button><button type="button" class="quiz-button primary" id="vocab-yes">예</button></div></dialog>';
+}
+function attachVocab(day,form){
+ const panel=app.querySelector(".vocab-panel"),dialog=app.querySelector(".vocab-dialog"),list=panel.querySelector("#unknown-vocab-list"),copy=panel.querySelector("#unknown-vocab-copy"),feedback=panel.querySelector("#unknown-vocab-status"),fallback=panel.querySelector("#unknown-vocab-fallback");
+ let words=readVocab(day),pending=null,opener=null;
+ function paint(){
+  const selected=new Set(words);
+  form.querySelectorAll("[data-vocab-word]").forEach(b=>b.setAttribute("aria-pressed",String(selected.has(b.dataset.vocabWord))));
+  list.innerHTML=words.map(w=>'<li lang="en"><span>'+esc(w)+'</span><button type="button" class="vocab-remove" data-vocab-remove="'+esc(w)+'" aria-label="'+esc(w)+' 삭제">×</button></li>').join("");
+  panel.querySelector("#unknown-vocab-count").textContent=words.length+"개";
+  panel.querySelector("#unknown-vocab-empty").hidden=words.length>0;
+  copy.disabled=!words.length;fallback.hidden=true;fallback.value="";
+ }
+ function change(word,remove){
+  if(!canCollectVocab())return;
+  if(remove)words=words.filter(w=>w!==word);else if(!words.includes(word))words.push(word);
+  const saved=writeVocab(day,words);
+  paint();feedback.textContent=saved?(remove?"목록에서 삭제했습니다.":"목록에 추가했습니다."):"이 기기에 저장하지 못했습니다. 화면을 닫기 전에 목록을 복사해 주세요.";
+ }
+ form.addEventListener("click",e=>{
+  const button=e.target.closest("[data-vocab-word]");
+  if(!button||!canCollectVocab())return;
+  pending=button.dataset.vocabWord;opener=button;
+  const remove=words.includes(pending),question="‘"+button.textContent+"’"+(remove?"를 모르는 어휘 목록에서 삭제할까요?":"를 모르는 어휘 목록에 추가할까요?");
+  dialog.querySelector("#vocab-dialog-question").textContent=question;
+  if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}
+  else {if(window.confirm(question))change(pending,remove);pending=null;opener=null;}
+ });
+ dialog.querySelector("#vocab-no").addEventListener("click",()=>dialog.close());
+ dialog.querySelector("#vocab-yes").addEventListener("click",()=>{if(pending)change(pending,words.includes(pending));dialog.close();});
+ dialog.addEventListener("close",()=>{pending=null;opener?.focus({preventScroll:true});opener=null;});
+ list.addEventListener("click",e=>{const button=e.target.closest("[data-vocab-remove]");if(button&&canCollectVocab())change(button.dataset.vocabRemove,true);});
+ copy.addEventListener("click",async()=>{
+  if(!words.length||!canCollectVocab())return;
+  const message=words.join(", ");
+  try{await navigator.clipboard.writeText(message);feedback.textContent="모르는 어휘 목록을 복사했습니다.";}
+  catch{fallback.value=message;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent="자동 복사를 사용할 수 없습니다. 아래 목록을 직접 복사해 주세요.";}
+ });
+ paint();
+}
+
+function questionHtml(q,i,collect){
  let a=answers[i];
- return '<article class="question"><p class="question-text" lang="en"><span class="question-num">Q'+(i+1)+'.</span> '+esc(q)+'</p><div class="answer-grid"><label>한국어 전문용어 (3점)<input type="text" name="ko" autocomplete="off" data-index="'+i+'" data-field="ko" placeholder="한국어 답안" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input type="text" name="en" lang="en" autocapitalize="none" autocomplete="off" data-index="'+i+'" data-field="en" placeholder="English answer" value="'+esc(a.en)+'"></label></div><fieldset class="method-row"><legend>인출 방식</legend>'+["자력 인출","자료 참고"].map((m,k)=>'<input type="radio" id="method-'+i+'-'+k+'" name="method-'+i+'" data-index="'+i+'" data-field="method" value="'+m+'" '+(a.method===m?"checked":"")+'><label for="method-'+i+'-'+k+'">'+m+'</label>').join("")+'</fieldset></article>';
+ return '<article class="question"><p class="question-text" lang="en"><span class="question-num">Q'+(i+1)+'.</span> '+passageHtml(q,collect)+'</p><div class="answer-grid"><label>한국어 전문용어 (3점)<input type="text" name="ko" autocomplete="off" data-index="'+i+'" data-field="ko" placeholder="한국어 답안" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input type="text" name="en" lang="en" autocapitalize="none" autocomplete="off" data-index="'+i+'" data-field="en" placeholder="English answer" value="'+esc(a.en)+'"></label></div><fieldset class="method-row"><legend>인출 방식</legend>'+["자력 인출","자료 참고"].map((m,k)=>'<input type="radio" id="method-'+i+'-'+k+'" name="method-'+i+'" data-index="'+i+'" data-field="method" value="'+m+'" '+(a.method===m?"checked":"")+'><label for="method-'+i+'-'+k+'">'+m+'</label>').join("")+'</fieldset></article>';
 }
 const crumb='<nav class="quiz-crumb" aria-label="현재 위치"><a href="#" class="quiz-button" style="min-height:38px;padding:6px 12px">← 회차 목록</a></nav>';
 async function showQuiz(d,kind){
@@ -52,10 +108,12 @@ async function showQuiz(d,kind){
  const old=getDraft(d.day,kind==="retry"?"retry":"official");
  const draft=kind==="solve"?await QuizDraft.open("geography",d.day,old?.answers):null;if(location.hash!==startHash)return;
  answers=draft?draft.answers:Array.from({length:flat.length},(_,i)=>({...blank(),...(old?.answers?.[i]||{})}));
+ const collect=canCollectVocab();
  let i=0;
- app.innerHTML=crumb+(draft?QuizDraft.heading("DAY "+d.day,dateText(d.date),"학습 중","open"):'<div class="quiz-heading"><div><h1>DAY '+d.day+'</h1><p>'+dateText(d.date)+' · 다시 풀기</p></div><span class="day-status">복습 모드</span></div>')+'<p class="muted">한국어와 영어를 각각 입력하세요. 모르는 용어는 빈칸으로 두어도 됩니다.'+(kind==="retry"?" 복습 답안은 기존 성적에 영향을 주지 않습니다.":" 답안은 임시저장 버튼을 눌러 저장할 수 있습니다.")+'</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="answered"></strong></div><div id="progress-track" class="progress-track" role="progressbar" aria-label="작성 현황" aria-valuemin="0" aria-valuemax="20"><div id="progress-fill" class="progress-fill"></div></div><div class="progress-bottom"><span id="ko-en-count"></span><span id="method-count"></span></div></div><form id="quiz-form">'+current.sections.map(s=>'<section class="quiz-section"><h2 lang="en">'+esc(s.name)+'</h2><p class="section-detail">'+esc(s.sub)+'</p>'+s.qs.map(q=>questionHtml(q,i++)).join("")+'</section>').join("")+'<div class="submit-panel"><h2>'+(kind==="retry"?"복습 완료":"DAY "+d.day+" 답안 제출")+'</h2><p>'+ (kind==="retry"?"작성한 답안은 이 기기에 보관됩니다. 채점 결과에서 모범 답안을 확인할 수 있습니다.":"제출 버튼을 누르면 작성한 답안이 복사되고 기존 퀴즈 채팅이 열립니다. 채팅에 붙여넣고 전송해야 제출됩니다.")+'</p><div class="quiz-actions single"><button type="submit" class="quiz-button primary">'+(kind==="retry"?"복습 답안 저장 · 모범 답안 보기":"답안 제출 · ChatGPT 열기")+'</button></div>'+(kind==="retry"?"":'<div class="quiz-actions"><button type="button" id="copy-only" class="quiz-button">답안만 복사</button>'+chatLink("퀴즈 채팅 열기")+'</div><div id="submit-feedback" role="status" aria-live="polite"></div>')+'</div></form><p class="quiz-notice">'+esc(current.tip||"")+'</p>';
+ app.innerHTML=crumb+(draft?QuizDraft.heading("DAY "+d.day,dateText(d.date),"학습 중","open"):'<div class="quiz-heading"><div><h1>DAY '+d.day+'</h1><p>'+dateText(d.date)+' · 다시 풀기</p></div><span class="day-status">복습 모드</span></div>')+'<p class="muted">한국어와 영어를 각각 입력하세요. 모르는 용어는 빈칸으로 두어도 됩니다.'+(kind==="retry"?" 복습 답안은 기존 성적에 영향을 주지 않습니다.":" 답안은 임시저장 버튼을 눌러 저장할 수 있습니다.")+'</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="answered"></strong></div><div id="progress-track" class="progress-track" role="progressbar" aria-label="작성 현황" aria-valuemin="0" aria-valuemax="20"><div id="progress-fill" class="progress-fill"></div></div><div class="progress-bottom"><span id="ko-en-count"></span><span id="method-count"></span></div></div><form id="quiz-form">'+current.sections.map(s=>'<section class="quiz-section"><h2 lang="en">'+esc(s.name)+'</h2><p class="section-detail">'+esc(s.sub)+'</p>'+s.qs.map(q=>questionHtml(q,i++,collect)).join("")+'</section>').join("")+'<div class="submit-panel"><h2>'+(kind==="retry"?"복습 완료":"DAY "+d.day+" 답안 제출")+'</h2><p>'+ (kind==="retry"?"작성한 답안은 이 기기에 보관됩니다. 채점 결과에서 모범 답안을 확인할 수 있습니다.":"제출 버튼을 누르면 작성한 답안이 복사되고 기존 퀴즈 채팅이 열립니다. 채팅에 붙여넣고 전송해야 제출됩니다.")+'</p><div class="quiz-actions single"><button type="submit" class="quiz-button primary">'+(kind==="retry"?"복습 답안 저장 · 모범 답안 보기":"답안 제출 · ChatGPT 열기")+'</button></div>'+(kind==="retry"?"":'<div class="quiz-actions"><button type="button" id="copy-only" class="quiz-button">답안만 복사</button>'+chatLink("퀴즈 채팅 열기")+'</div><div id="submit-feedback" role="status" aria-live="polite"></div>')+'</div></form>'+(collect?vocabPanelHtml():"")+'<p class="quiz-notice">'+esc(current.tip||"")+'</p>';
  updateProgress();jump();
  const form=$("#quiz-form");
+ if(collect)attachVocab(d.day,form);
  draft?.attach($("#quiz-draft-save"),()=>answers,snapshot=>{const prev=getDraft(d.day,"official")||{};return setDraft(d.day,"official",{...prev,answers:snapshot,updatedAt:new Date().toISOString()});});
  form.addEventListener("input",e=>{const k=e.target.dataset.field,i=Number(e.target.dataset.index);if(!k||!answers[i]||!["ko","en","method"].includes(k))return;answers[i][k]=e.target.value;const saved=kind==="retry"?save():true;updateProgress();if(!saved&&$("#submit-feedback"))$("#submit-feedback").textContent="이 기기에서 임시 저장을 사용할 수 없습니다. 제출 전에 탭을 닫지 마세요.";});
  form.addEventListener("submit",e=>{e.preventDefault();if(kind==="retry"){save();route(d.day,"result");return;}prepare(true);});

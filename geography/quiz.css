@@ -84,3 +84,21 @@
 @media(max-width:480px){.quiz-draft-button{font-size:12px}.quiz-heading-with-draft p{font-size:14px}}
 
 .draft-load-note{font-size:12px;color:var(--muted);margin:0 0 10px;word-break:keep-all}
+
+/* Inline word selection and vocabulary list (admin geography quiz only). */
+.vocab-word{display:inline;appearance:none;-webkit-appearance:none;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;line-height:inherit;padding:0;margin:0;vertical-align:baseline;text-align:inherit;cursor:pointer}
+.vocab-word[aria-pressed="true"]{background:#e8f1d6;color:var(--geo-deep);text-decoration:underline;text-decoration-color:#779c55;text-underline-offset:3px}
+.vocab-word:focus-visible{outline:2px solid #779c55;outline-offset:2px}
+@media(hover:hover){.vocab-word:hover{background:#eff4e7}}
+.vocab-panel .vocab-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.vocab-heading h2{margin:0}
+#unknown-vocab-count{font-size:14px;font-weight:700;color:var(--geo-muted);white-space:nowrap}
+.unknown-vocab-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 8px;padding:0}
+.unknown-vocab-list:empty{margin:0}
+.unknown-vocab-list li{display:inline-flex;align-items:center;gap:6px;background:#eff4e7;color:var(--geo-deep);border:1px solid var(--geo-line);border-radius:9px;padding:3px 3px 3px 10px;font-size:15px;overflow-wrap:anywhere}
+.vocab-remove{border:0;border-radius:6px;background:transparent;color:var(--geo-deep);min-width:32px;min-height:32px;font-size:20px;line-height:1}
+.vocab-remove:hover{background:#dce8c9}
+#unknown-vocab-status:empty{display:none}
+.vocab-dialog{position:fixed;inset:0;margin:auto;width:min(90vw,380px);max-width:calc(100vw - 24px);border:1px solid var(--geo-line);border-radius:16px;padding:20px;background:white;color:var(--ink);box-shadow:0 12px 40px #0002;box-sizing:border-box}
+.vocab-dialog::backdrop{background:#0006}
+.vocab-dialog p{font-size:17px;font-weight:700;overflow-wrap:anywhere;word-break:keep-all}
