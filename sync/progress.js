@@ -271,5 +271,14 @@ window.StudySync=(()=>{
  setInterval(()=>{if(ready()&&!document.hidden)schedule(0);},60000);
  async function flushLocal(){await Promise.allSettled([...persistence.values()]);}
  async function adminRequest(path,method="GET",payload){if(member()||!owner())throw Error("권한이 없습니다.");keys=keys||await getCredentials();if(!keys?.auth)throw Error("비밀번호 확인이 필요합니다.");const body=payload===undefined?"":JSON.stringify(payload),headers=await K.signedHeaders(keys.auth,method,path,body),r=await fetch(endpoint+path,{method,headers,body:payload===undefined?undefined:body,cache:"no-store",credentials:"omit"});const data=await r.json();if(!r.ok){const e=Error(data.error||"연결 오류");e.status=r.status;throw e;}return data;}
- return Object.freeze({adminRequest,enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
+ async function draftCredentials(password){
+  const user=window.StudyAuth?.currentUser();
+  if(user?.role==="standard")return password===undefined?await window.StudyMembers.progressKey():await window.StudyMembers.reauth(password);
+  if(user?.role!=="admin")throw Error("권한이 없습니다.");
+  if(password===undefined)return keys?.auth?keys:await getCredentials();
+  if(!await window.GeoCrypto.verifyLoginPassword(password))throw Error("비밀번호가 올바르지 않습니다.");
+  let remember=false;try{remember=localStorage.getItem("geo-quiz-screen-lock:v1")==="unlocked";}catch{}
+  return await saveCredentials(await K.derive(password),remember);
+ }
+ return Object.freeze({draftCredentials,adminRequest,enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();

@@ -58,8 +58,8 @@ async function reset(kind){
  if(StudyMembers.user()?.id!==user.id)return;
  feedback.textContent="초기화 중…";
  if(language){const r=await fetch("../data/manifest.json",{cache:"no-store"});if(!r.ok)throw Error();const days=await r.json();await StudySync.resetAll(days.flatMap(d=>[["en","normal"],["ja","normal"],["es","normal"],["es","reverse"]].map(([l,dir])=>"language-notes-v1:"+d.day+":"+l+":"+dir)));completed.push("언어 노트");}
- if(geo){await api("/v2/geo/reset","POST",{});clearPrefix("member-geo:v2:"+user.id+":");completed.push("영어 지리 노트");}
- if(geom){await api("/v2/geomorph/reset","POST",{});clearPrefix("geomorphology:v1:"+user.id+":draft:");completed.push("지형학 노트");}
+ if(geo){await api("/v2/geo/reset","POST",{});clearPrefix("member-geo:v2:"+user.id+":");clearPrefix("quiz-draft-meta:v1:"+user.id+":geography:");completed.push("영어 지리 노트");}
+ if(geom){await api("/v2/geomorph/reset","POST",{});clearPrefix("geomorphology:v1:"+user.id+":draft:");clearPrefix("quiz-draft-meta:v1:"+user.id+":geomorphology:");completed.push("지형학 노트");}
  feedback.textContent="학습 기록 초기화 및 동기화 완료";
  }catch{feedback.textContent=completed.length?completed.join(", ")+" 초기화 완료. 나머지 기록은 초기화하지 못했습니다. 다시 시도해주세요.":"초기화 작업을 완료하지 못했습니다. 연결 상태를 확인하고 다시 시도해주세요.";}
  finally{if(completed.some(x=>x!=="언어 노트")){++statsVersion;$("stats-content").replaceChildren();await stats();}busy=false;}
