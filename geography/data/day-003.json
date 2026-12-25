@@ -1,0 +1,64 @@
+{
+  "day": 3,
+  "sourceDay": 45,
+  "date": "2026-12-25",
+  "sections": [
+    {
+      "name": "Geomorphology",
+      "sub": "지형학",
+      "qs": [
+        "As waves attack the foot of a rocky coastal cliff, the cliff retreats inland and leaves a gently sloping rock surface exposed at low tide. What is this surface called?",
+        "A river deposits coarse sediment where it emerges from a narrow mountain valley onto a broad plain, creating a fan-shaped accumulation. What is this landform called?",
+        "A glacier erodes a bowl-shaped hollow with steep backwalls near the head of a mountain valley. What is this hollow called?",
+        "In a limestone cave, mineral deposits grow upward from the floor as calcium-rich water drips from the ceiling. What is this feature called?"
+      ]
+    },
+    {
+      "name": "Climatology",
+      "sub": "기후학",
+      "qs": [
+        "What term denotes the difference between the longwave energy emitted by the ground and the downward longwave energy received from the atmosphere, expressed as a net loss from the ground?",
+        "Air descends within a high-pressure system and warms through compression without exchanging heat with its surroundings. What process is described?",
+        "The apparent deflection of moving air due to Earth's rotation is zero at the equator and increases toward the poles. What force is responsible?",
+        "A boundary advances as cold air displaces warmer air, forcing the warmer air upward. What type of atmospheric boundary is this?"
+      ]
+    },
+    {
+      "name": "Economic Geography",
+      "sub": "경제지리",
+      "qs": [
+        "A regional economy benefits from a strong presence of organizations, extensive interaction among them, shared norms and a common sense of purpose. What concept describes this institutional environment?",
+        "A company contracts an independent supplier to perform activities previously carried out internally, without necessarily moving them abroad. What practice is described?",
+        "A firm's present location choices are constrained by earlier decisions and accumulated investments, even when alternative development trajectories become available. What concept explains this historical dependence?",
+        "A company purchases or establishes productive assets abroad in order to exercise lasting influence over their management. What type of international investment is this?",
+        "A researcher finds that statistical relationships change when the same small spatial units are aggregated into different larger zones while the number of zones remains constant. What specific effect is illustrated?"
+      ]
+    },
+    {
+      "name": "Urban Geography",
+      "sub": "도시지리",
+      "qs": [
+        "Population shifts from large metropolitan areas to small towns and rural areas outside their commuting hinterlands. What process is described?",
+        "Housing and commercial development spread outward from a city in a low-density, land-consuming pattern. What general urban development process is described?",
+        "A residential district undergoes a gradual change in its dominant social group as one group moves into the area and another moves out. What process follows the initial entry of the new group?"
+      ]
+    },
+    {
+      "name": "Population Geography",
+      "sub": "인구지리",
+      "qs": [
+        "What measure expresses the number of live births in a year per 1,000 people in the total population?",
+        "A population continues to grow after fertility reaches replacement level because a large proportion of its members are entering reproductive ages. What demographic phenomenon explains this continued growth?"
+      ]
+    },
+    {
+      "name": "Cultural Geography",
+      "sub": "문화지리",
+      "qs": [
+        "A cultural innovation inspires a modified practice in another society, even though the original practice itself is not adopted. What type of diffusion is described?",
+        "A region is organized around a central node and defined by flows and interactions linking surrounding places to that node. What type of region is this?"
+      ]
+    }
+  ],
+  "tip": "Identify the main verb, qualifying expressions and the spatial scale before recalling the technical term."
+}
