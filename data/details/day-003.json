@@ -2,64 +2,92 @@
   "day": 3,
   "en": {
     "coarse": {
-      "example": "Rivers often deposit coarse sediment where their flow slows as they leave narrow mountain valleys.",
-      "translation": "하천은 좁은 산지 계곡을 벗어나 유속이 감소하는 곳에서 흔히 입자가 굵은 퇴적물을 쌓는다."
+      "example": "An alluvial fan forms where a river deposits coarse sediment as it emerges from a narrow mountain valley onto a broad plain.",
+      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오면서 입자가 굵은 퇴적물을 쌓는 곳에 형성된다."
     },
     "accumulation": {
-      "example": "Repeated floods can produce an accumulation of sediment near the mouth of a mountain valley.",
-      "translation": "반복적인 홍수는 산지 계곡 입구 부근에 퇴적물의 집적을 일으킬 수 있다."
+      "example": "An alluvial fan is a fan-shaped accumulation of sediment deposited where a river emerges from a narrow mountain valley onto a broad plain.",
+      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오는 곳에 퇴적물이 부채꼴로 집적된 지형이다."
     },
     "denote": {
-      "example": "The expression “net loss” denotes an excess of outgoing energy over incoming energy.",
-      "translation": "‘순손실’이라는 표현은 유출 에너지가 유입 에너지를 초과함을 의미한다."
+      "example": "Net terrestrial radiation denotes the difference between the longwave energy emitted by the ground and the downward longwave energy received from the atmosphere.",
+      "translation": "유효복사는 지표가 방출하는 장파복사 에너지와 대기로부터 받는 하향 장파복사 에너지의 차이를 나타낸다."
     },
     "descend": {
-      "example": "Air descends in a high-pressure system and warms as it is compressed.",
-      "translation": "고기압계에서 공기는 하강하며 압축되면서 따뜻해진다."
+      "example": "Adiabatic warming occurs when air descends within a high-pressure system and warms through compression without exchanging heat with its surroundings.",
+      "translation": "단열 가열은 고기압계 내에서 공기가 하강하며 주변과 열을 교환하지 않고 압축되어 기온이 상승할 때 발생한다."
     },
     "equator": {
-      "example": "The apparent deflection of moving air caused by Earth's rotation is zero at the equator.",
-      "translation": "지구 자전으로 인해 이동하는 공기가 겉보기로 편향되는 정도는 적도에서 0이다."
+      "example": "The Coriolis force causes an apparent deflection of moving air due to Earth's rotation; it is zero at the equator and increases in magnitude toward the poles.",
+      "translation": "코리올리 힘은 지구 자전으로 이동하는 공기에 겉보기 편향을 일으키며, 적도에서 0이고 극으로 갈수록 그 크기가 증가한다."
     },
     "institutional": {
-      "example": "An institutional environment that encourages cooperation can support regional economic development.",
-      "translation": "협력을 장려하는 제도적 환경은 지역 경제 발전을 뒷받침할 수 있다."
+      "example": "Institutional thickness describes an institutional environment in which a regional economy benefits from a strong presence of organizations, extensive cooperation and shared norms.",
+      "translation": "제도적 밀집은 다수의 조직, 활발한 협력 및 공유된 규범으로 인해 지역 경제가 이익을 얻는 제도적 환경을 설명하는 개념이다."
     },
     "interaction": {
-      "example": "Economic interactions among firms and institutions can promote the exchange of knowledge.",
-      "translation": "기업과 기관 간의 경제적 상호작용은 지식 교류를 촉진할 수 있다."
+      "example": "A functional region is organized around a central node and defined by flows and interactions linking surrounding places to that node.",
+      "translation": "기능 문화지역은 중심 결절점을 중심으로 조직되며, 주변 장소들과 그 결절점을 연결하는 흐름과 상호작용으로 규정된다."
     },
     "norm": {
-      "example": "Shared norms can make cooperation among regional organizations easier.",
-      "translation": "공유된 규범은 지역 내 기관들 간의 협력을 용이하게 할 수 있다."
+      "example": "Institutional thickness is characterized by a strong presence of organizations, extensive interaction among them, shared norms and a common sense of purpose.",
+      "translation": "제도적 밀집은 다수의 조직, 조직 간 활발한 상호작용, 공유된 규범 및 공통의 목적의식을 특징으로 한다."
     },
     "trajectory": {
-      "example": "Past investments can influence the future development trajectories of industrial regions.",
-      "translation": "과거의 투자는 산업 지역의 미래 발전 경로에 영향을 미칠 수 있다."
+      "example": "Path dependence occurs when a firm's present location choices are constrained by earlier decisions and accumulated investments, even when alternative development trajectories become available.",
+      "translation": "경로 의존성은 대안적 발전 경로가 나타나더라도 기업의 현재 입지 선택이 과거의 결정과 누적된 투자에 의해 제약되는 현상이다."
     },
     "asset": {
-      "example": "A firm's productive assets may include factories, equipment and infrastructure.",
-      "translation": "기업의 생산 자산에는 공장, 설비, 기반 시설 등이 포함될 수 있다."
+      "example": "Foreign direct investment occurs when a company purchases or establishes productive assets abroad in order to exercise lasting influence over their management.",
+      "translation": "해외 직접 투자는 기업이 생산 자산의 경영에 지속적인 영향력을 행사하기 위해 해외에서 해당 자산을 매입하거나 조성하는 투자이다."
     },
     "illustrate": {
-      "example": "These maps illustrate how statistical relationships can change when the boundaries of spatial units are altered.",
-      "translation": "이 지도들은 공간 단위의 경계가 바뀔 때 통계적 관계가 어떻게 달라질 수 있는지를 보여준다."
+      "example": "A change in statistical relationships when the same small spatial units are aggregated into different larger zones while the number of zones remains constant illustrates the zoning effect of the modifiable areal unit problem.",
+      "translation": "동일한 소규모 공간 단위를 서로 다른 대규모 구역으로 통합할 때 구역 수가 일정함에도 통계적 관계가 달라지는 현상은 가변적 공간 단위 문제의 구획 효과를 보여준다."
     },
     "hinterland": {
-      "example": "A city's commuting hinterland extends into surrounding settlements linked to it by daily travel.",
-      "translation": "도시의 통근 배후지는 일상적인 이동으로 도시와 연결된 주변 취락까지 뻗어 있다."
+      "example": "Counterurbanization refers to the movement of population from large metropolitan areas to small towns and rural areas outside their commuting hinterlands.",
+      "translation": "역도시화는 대도시권에서 그 통근 배후지 밖의 소도시와 농촌 지역으로 인구가 이동하는 현상을 의미한다."
     },
     "low-density": {
-      "example": "Low-density residential development often requires longer travel distances between destinations.",
-      "translation": "저밀도 주거지 개발은 흔히 목적지 사이의 이동 거리를 늘린다."
+      "example": "Urban sprawl is the outward spread of housing and commercial development from a city in a low-density, land-consuming pattern.",
+      "translation": "도시 스프롤은 주거 및 상업 개발이 도시로부터 저밀도이고 토지를 많이 소모하는 양상으로 외곽으로 확산되는 현상이다."
     },
     "land-consuming": {
-      "example": "Land-consuming development can convert farmland into built-up areas on the urban fringe.",
-      "translation": "토지를 많이 소모하는 개발은 도시 외곽의 농지를 시가지로 전환할 수 있다."
+      "example": "Urban sprawl occurs when housing and commercial development spread outward from a city in a low-density, land-consuming pattern.",
+      "translation": "도시 스프롤은 주거 및 상업 개발이 저밀도이고 토지를 많이 소모하는 양상으로 도시 외곽으로 확산될 때 나타난다."
     },
     "inspire": {
-      "example": "A cultural practice in one society may inspire a modified practice in another.",
-      "translation": "한 사회의 문화적 관행은 다른 사회에서 변형된 관행이 나타나도록 자극할 수 있다."
+      "example": "Stimulus diffusion occurs when a cultural innovation inspires a modified practice in another society, even though the original practice itself is not adopted.",
+      "translation": "자극 확산은 원래의 관행 자체가 수용되지 않더라도 한 문화적 혁신이 다른 사회에서 변형된 관행을 촉발할 때 발생한다."
+    },
+    "net loss": {
+      "example": "Net terrestrial radiation can be expressed as a net loss of longwave energy from the ground when emitted longwave radiation exceeds downward longwave radiation from the atmosphere.",
+      "translation": "유효복사는 지표가 방출하는 장파복사량이 대기의 하향 장파복사량을 초과할 때 지표의 장파복사 에너지 순손실로 나타낼 수 있다."
+    },
+    "stalagmite": {
+      "example": "A stalagmite is a mineral deposit that grows upward from the floor of a limestone cave as calcium-rich water drips from the ceiling.",
+      "translation": "석순은 석회암 동굴에서 칼슘이 풍부한 물이 천장에서 떨어지면서 바닥으로부터 위쪽으로 성장하는 광물 침전물이다."
+    },
+    "stalactite": {
+      "example": "A stalactite is a mineral deposit that grows downward from the ceiling of a limestone cave as mineral-rich water seeps through and deposits calcium carbonate.",
+      "translation": "종유석은 광물질이 풍부한 물이 석회암 동굴 천장으로 스며들어 탄산칼슘을 침전시키면서 천장에서 아래쪽으로 성장하는 광물 침전물이다."
+    },
+    "apex": {
+      "example": "The apex of an alluvial fan is the point near the mouth of a mountain valley from which the fan spreads outward onto the plain.",
+      "translation": "선상지의 선정은 산지 계곡이 끝나는 지점 부근에서 선상지가 평야 쪽으로 부채꼴로 펼쳐지기 시작하는 부분이다."
+    },
+    "headwall": {
+      "example": "The headwall of a cirque is the steep upper wall of a bowl-shaped hollow eroded by a glacier near the head of a mountain valley.",
+      "translation": "권곡의 후벽은 산지 계곡 상류부 부근에서 빙하 침식으로 형성된 그릇 모양의 와지 상단에 있는 급경사의 벽이다."
+    },
+    "descent": {
+      "example": "The descent of air within a high-pressure system produces adiabatic warming through compression without heat exchange with the surroundings.",
+      "translation": "고기압계에서 공기의 하강은 주변과 열을 교환하지 않는 압축 과정에 의해 단열 가열을 일으킨다."
+    },
+    "mitigate": {
+      "example": "Wetlands can mitigate flood risk by temporarily storing excess runoff and slowing the movement of water downstream.",
+      "translation": "습지는 과잉 유출수를 일시적으로 저장하고 하류로 흐르는 물의 속도를 늦춰 홍수 위험을 완화할 수 있다."
     }
   },
   "es": {
