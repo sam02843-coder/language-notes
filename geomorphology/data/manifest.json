@@ -8,8 +8,9 @@
       "day": 1,
       "sourceDay": 1,
       "date": "2026-12-25",
-      "status": "open",
-      "file": "day-001.json"
+      "status": "completed",
+      "file": "day-001.json",
+      "resultFile": "day-001-result.enc.json"
     }
   ]
 }
