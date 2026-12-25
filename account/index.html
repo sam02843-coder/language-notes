@@ -19,8 +19,8 @@
 <script src="../sync/config.js?v=2" defer></script>
 <script src="../sync/keys.js?v=1" defer></script>
 <script src="../sync/progress.js?v=members2" defer></script>
-<script src="member-account.js?v=2" defer></script>
-<script src="account.js?v=members2" defer></script>
+<script src="member-account.js?v=geomorph1" defer></script>
+<script src="account.js?v=geomorph1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -59,8 +59,8 @@
       <h2 class="account-section-heading" id="reset-heading">학습 기록 관리</h2>
       <div class="account-card reset-card">
         <button type="button" class="reset-row" data-reset="language"><span>언어 노트 학습 기록 초기화</span><span class="account-chevron" aria-hidden="true"></span></button>
-        <button type="button" class="reset-row" data-reset="geography" disabled><span>영어 지리 노트 학습 기록 초기화</span><span class="reset-status" id="geo-reset-status">관리자 성적 보존</span></button>
-        <button type="button" class="reset-row" data-reset="geomorphology" disabled><span>지형학 노트 학습 기록 초기화</span><span class="reset-status">준비 중</span></button>
+        <button type="button" class="reset-row" data-reset="geography" disabled><span>영어 지리 노트 학습 기록 초기화</span><span class="reset-status" id="geo-reset-status">관리자 성적 보존</span><span id="geo-reset-chevron" class="account-chevron" aria-hidden="true" hidden></span></button>
+        <button type="button" class="reset-row" data-reset="geomorphology" disabled><span>지형학 노트 학습 기록 초기화</span><span class="reset-status" id="geomorph-reset-status">관리자 성적 보존</span><span id="geomorph-reset-chevron" class="account-chevron" aria-hidden="true" hidden></span></button>
         <button type="button" class="reset-row reset-danger" data-reset="all"><span>모든 학습 기록 초기화</span><span class="account-chevron" aria-hidden="true"></span></button>
       </div>
       <p class="account-muted reset-note" id="reset-note">문의하실 내용이 있다면 <a href="/contact/">Contact me</a>를 통해 관리자에게 연락주세요.</p>

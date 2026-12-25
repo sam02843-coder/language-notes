@@ -300,7 +300,7 @@ async function memberApi(req,env,url){
    const result=p.expectedRevision===0?await db.prepare("INSERT OR IGNORE INTO member_progress_v2(member_id,deck,revision,iv,data) VALUES (?,?,1,?,?)").bind(m.id,p.deck,p.iv,p.data).run():await db.prepare("UPDATE member_progress_v2 SET revision=revision+1,iv=?,data=? WHERE member_id=? AND deck=? AND revision=?").bind(p.iv,p.data,m.id,p.deck,p.expectedRevision).run();
    return result.meta.changes===1?reply({revision:p.expectedRevision+1}):reply({error:"conflict"},409);
   }
-  if(path.startsWith("/v2/geomorph/"))return geomorphApi(db,m,path,method,p);
+  if(path.startsWith("/v2/geomorph/"))return await geomorphApi(db,m,path,method,p);
   if(path.startsWith("/v2/geo/")){
    if(m.role!=="standard")return reply({error:"forbidden"},403);
    if(path==="/v2/geo/list"&&method==="GET")return reply(await geoState(db,m.id));

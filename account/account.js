@@ -16,7 +16,7 @@
  const buttons=[...document.querySelectorAll("[data-reset]")];
  if(!legacyOwner){
    for(const b of buttons)b.disabled=true;
-   $("geo-reset-status").textContent="준비 중";
+   $("geo-reset-status").textContent="준비 중";$("geomorph-reset-status").textContent="준비 중";
    $("reset-note").textContent="회원별 학습 기록 저장 기능 연결 후 이용할 수 있습니다.";
  }
  const stillOwner=()=>legacyOwner&&window.StudyAuth?.currentUser()?.id===user.id;
@@ -126,7 +126,7 @@
        $("sync-password").focus();return;
      }
      syncUnlock.hidden=true;
-     const message=kind==="all"?"초기화 가능한 모든 학습 기록을 초기화할까요? 현재는 언어 노트만 해당하며 영어 지리 노트 성적은 보존됩니다.":"언어 노트의 모든 암기 기록과 시도 횟수를 모든 로그인 기기에서 초기화할까요?";
+     const message=kind==="all"?"초기화 가능한 모든 학습 기록을 초기화할까요? 현재는 언어 노트만 해당하며 영어 지리 노트와 지형학 노트 성적은 보존됩니다.":"언어 노트의 모든 암기 기록과 시도 횟수를 모든 로그인 기기에서 초기화할까요?";
      if(!window.confirm(message+"\n초기화한 기록은 복구할 수 없습니다. 비로그인 상태의 기록은 유지됩니다.")){feedback.textContent="";return;}
      if(!stillOwner())return;
      feedback.textContent="학습 기록 초기화 및 동기화 중…";
