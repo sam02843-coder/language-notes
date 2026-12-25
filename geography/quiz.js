@@ -32,7 +32,7 @@ function showHome(){
  app.innerHTML='<div class="quiz-intro"><div><h1>일일 영어 독해 지리 퀴즈</h1><p>20문항 · 한국어 60점 · 영어 40점</p></div></div><div class="quiz-notice">한국 시간 기준 자정 전까지 답안을 제출하면 다음날 오전 8시에 새로운 회차가 생성됩니다<small>퀴즈 채팅에서 답안을 전송하고 채점까지 완료해야 다음 회차가 게시됩니다. 기존 채팅의 DAY 번호와 사이트의 DAY 번호는 다릅니다.</small></div><div class="section-title"><h2>일일 퀴즈</h2><span>'+manifest.days.length+'회차</span></div><div class="quiz-day-list">'+[...manifest.days].sort((a,b)=>b.day-a.day).map(d=>{
  let [label,cls]=statusFor(d),complete=d.status==="completed",submitted=d.status==="submitted",saved=GeoCrypto.cachedGrade(d.day)||(!d.resultFile?localGrade(d.day):null);
  return '<article class="quiz-day '+(complete?"":"active")+'"><div class="day-top"><div><div class="day-number">DAY '+d.day+'</div><p class="day-date">'+dateText(d.date)+'</p></div><span class="day-status '+cls+'">'+label+'</span></div><div class="day-info">'+(complete&&Number.isFinite(saved?.score)?'<strong>'+saved.score+'/100점</strong><span> · </span>':"")+'<span>20문항 · 100점</span></div><div class="quiz-actions '+(complete?"":"single")+'">'+(complete?'<a class="quiz-button primary" href="#day-'+d.day+'/result">채점 결과 보기</a><a class="quiz-button" href="#day-'+d.day+'/retry">다시 풀기</a>':submitted?chatLink("채점 채팅 보기"):'<a class="quiz-button primary" href="#day-'+d.day+'/solve">'+(getDraft(d.day,"official")?.answers?.some(a=>a.ko||a.en)?"이어서 풀기":"퀴즈 풀기")+'</a>')+'</div></article>';
- }).join("")+'</div><div class="submit-panel"><p>암호화된 채점 결과는 로그인 비밀번호로 여러 기기에서 열 수 있습니다. 퀴즈 채팅 주소와 복습 답안은 이 기기에만 저장됩니다. 미제출 답안은 임시저장 버튼으로 기기 간 동기화할 수 있습니다.</p>'+(!manifest.days.some(d=>d.resultFile)?'<p><a class="quiz-button" href="grade-setup.html">최초 암호화 설정</a></p>':"")+'<button type="button" class="quiz-button" data-chat-settings>'+(chatUrl()?"연결된 퀴즈 채팅 변경":"기존 퀴즈 채팅 연결")+'</button></div>';jump();
+ }).join("")+'</div><div class="submit-panel"><p>암호화된 채점 결과는 로그인 비밀번호로 여러 기기에서 열 수 있습니다. 퀴즈 채팅 주소는 이 기기에만 저장됩니다. 미제출 답안 및 복습 기록은 임시저장 버튼으로 기기 간 동기화할 수 있습니다.</p>'+(!manifest.days.some(d=>d.resultFile)?'<p><a class="quiz-button" href="grade-setup.html">최초 암호화 설정</a></p>':"")+'<button type="button" class="quiz-button" data-chat-settings>'+(chatUrl()?"연결된 퀴즈 채팅 변경":"기존 퀴즈 채팅 연결")+'</button></div>';QuizReview.injectHome("geography",app);jump();
 }
 function counts(){return {total:answers.filter(a=>a.ko.trim()||a.en.trim()).length,ko:answers.filter(a=>a.ko.trim()).length,en:answers.filter(a=>a.en.trim()).length,refs:answers.filter(a=>a.method==="자료 참고").length}}
 function save(){const kind=mode==="retry"?"retry":"official",prev=getDraft(current.day,kind)||{};return setDraft(current.day,kind,{...prev,answers,updatedAt:new Date().toISOString()})}
@@ -55,11 +55,11 @@ function passageHtml(text,collect){
  return text.split(/([A-Za-z]+(?:['’‑-][A-Za-z]+)*)/g).map((part,i)=>i%2?'<button type="button" class="vocab-word" data-vocab-word="'+esc(vocabNormalize(part))+'" aria-pressed="false">'+esc(part)+'</button>':esc(part)).join("");
 }
 function vocabPanelHtml(){
- return '<section class="submit-panel vocab-panel" aria-labelledby="unknown-vocab-title"><div class="vocab-heading"><h2 id="unknown-vocab-title">모르는 어휘 목록</h2><span id="unknown-vocab-count"></span></div><p>지문에서 모르는 단어를 눌러 추가하세요. 이 회차의 목록은 이 기기에 자동 저장됩니다.</p><ul id="unknown-vocab-list" class="unknown-vocab-list"></ul><p id="unknown-vocab-empty">아직 추가한 단어가 없습니다.</p><div class="quiz-actions single"><button type="button" id="unknown-vocab-copy" class="quiz-button">모르는 어휘 목록 복사하기</button></div><p id="unknown-vocab-status" role="status" aria-live="polite"></p><textarea id="unknown-vocab-fallback" class="submit-copy" aria-label="복사용 어휘 목록" readonly hidden></textarea></section><dialog class="vocab-dialog" aria-labelledby="vocab-dialog-question"><p id="vocab-dialog-question"></p><div class="quiz-actions"><button type="button" class="quiz-button" id="vocab-no" autofocus>아니요</button><button type="button" class="quiz-button primary" id="vocab-yes">예</button></div></dialog>';
+ return '<section class="submit-panel vocab-panel" aria-labelledby="unknown-vocab-title"><div class="vocab-heading"><h2 id="unknown-vocab-title">모르는 어휘 목록</h2><span id="unknown-vocab-count"></span></div><p>지문에서 모르는 단어를 눌러 추가하세요. 이 회차의 목록은 암호화되어 서버에 자동 저장됩니다.</p><ul id="unknown-vocab-list" class="unknown-vocab-list"></ul><p id="unknown-vocab-empty">아직 추가한 단어가 없습니다.</p><div class="quiz-actions single"><button type="button" id="unknown-vocab-copy" class="quiz-button">모르는 어휘 목록 복사하기</button></div><p id="unknown-vocab-status" role="status" aria-live="polite"></p><textarea id="unknown-vocab-fallback" class="submit-copy" aria-label="복사용 어휘 목록" readonly hidden></textarea></section><dialog class="vocab-dialog" aria-labelledby="vocab-dialog-question"><p id="vocab-dialog-question"></p><div class="quiz-actions"><button type="button" class="quiz-button" id="vocab-no" autofocus>아니요</button><button type="button" class="quiz-button primary" id="vocab-yes">예</button></div></dialog>';
 }
 function attachVocab(day,form){
  const panel=app.querySelector(".vocab-panel"),dialog=app.querySelector(".vocab-dialog"),list=panel.querySelector("#unknown-vocab-list"),copy=panel.querySelector("#unknown-vocab-copy"),feedback=panel.querySelector("#unknown-vocab-status"),fallback=panel.querySelector("#unknown-vocab-fallback");
- let words=readVocab(day),pending=null,opener=null;
+ let words=readVocab(day),pending=null,opener=null,sync=null,syncBusy=true,legacy=false;
  function paint(){
   const selected=new Set(words);
   form.querySelectorAll("[data-vocab-word]").forEach(b=>b.setAttribute("aria-pressed",String(selected.has(b.dataset.vocabWord))));
@@ -68,15 +68,17 @@ function attachVocab(day,form){
   panel.querySelector("#unknown-vocab-empty").hidden=words.length>0;
   copy.disabled=!words.length;fallback.hidden=true;fallback.value="";
  }
- function change(word,remove){
-  if(!canCollectVocab())return;
-  if(remove)words=words.filter(w=>w!==word);else if(!words.includes(word))words.push(word);
-  const saved=writeVocab(day,words);
-  paint();feedback.textContent=saved?(remove?"목록에서 삭제했습니다.":"목록에 추가했습니다."):"이 기기에 저장하지 못했습니다. 화면을 닫기 전에 목록을 복사해 주세요.";
+ async function change(word,remove){
+  if(!canCollectVocab()||syncBusy)return;
+  syncBusy=true;feedback.textContent="동기화 중…";
+  try{if(sync)words=await sync.change(word,remove);else if(legacy){const next=remove?words.filter(w=>w!==word):[...new Set([...words,word])];if(!writeVocab(day,next))throw Error();words=next;}else throw Error();
+   if(panel.isConnected){paint();feedback.textContent=legacy?"서버 배포 대기 · 이 기기에 임시 저장했습니다.":(remove?"목록에서 삭제했습니다.":"목록에 추가했습니다.")+" 서버 동기화 완료.";}
+  }catch(e){feedback.textContent="동기화에 실패했습니다. 다시 시도해 주세요.";}
+  finally{syncBusy=false;}
  }
  form.addEventListener("click",e=>{
   const button=e.target.closest("[data-vocab-word]");
-  if(!button||!canCollectVocab())return;
+  if(!button||!canCollectVocab()||syncBusy)return;
   pending=button.dataset.vocabWord;opener=button;
   const remove=words.includes(pending),question="‘"+button.textContent+"’"+(remove?"를 모르는 어휘 목록에서 삭제할까요?":"를 모르는 어휘 목록에 추가할까요?");
   dialog.querySelector("#vocab-dialog-question").textContent=question;
@@ -93,7 +95,8 @@ function attachVocab(day,form){
   try{await navigator.clipboard.writeText(message);feedback.textContent="모르는 어휘 목록을 복사했습니다.";}
   catch{fallback.value=message;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent="자동 복사를 사용할 수 없습니다. 아래 목록을 직접 복사해 주세요.";}
  });
- paint();
+ paint();feedback.textContent="서버 목록 불러오는 중…";
+ QuizReview.vocab(day,words).then(value=>{if(!panel.isConnected)return;sync=value;words=value.words;if(value.migrated)try{localStorage.removeItem(vocabKey(day));}catch{}paint();feedback.textContent="서버 동기화 완료."}).catch(e=>{if(!panel.isConnected)return;legacy=e.status===404;feedback.textContent=legacy?"서버 배포 대기 · 이 기기에 임시 저장합니다.":"서버 목록을 불러오지 못했습니다. 회차를 다시 열어주세요.";}).finally(()=>{syncBusy=false;});
 }
 
 function questionHtml(q,i,collect){
@@ -164,10 +167,10 @@ async function showResult(d){
  app.innerHTML=crumb+'<div class="quiz-heading"><div><h1>DAY '+d.day+' 채점 결과</h1><p>'+dateText(d.date)+' · 기존 DAY '+d.sourceDay+'</p></div><span class="day-status">학습 완료</span></div><div class="score-card"><h2>확정 총점</h2><div class="score-total">'+esc(r.score)+'<small> / 100점</small></div><div class="score-grid"><div>한국어 전문용어<strong>'+esc(r.koScore)+' / 60</strong></div><div>영어 전문용어<strong>'+esc(r.enScore)+' / 40</strong></div></div><p class="score-meta">자력 인출 '+esc(r.self)+'문항 · 자료 참고 '+esc(r.reference)+'문항</p></div><p class="muted">'+esc(r.note||"")+'</p><div class="quiz-actions"><a class="quiz-button primary" href="#day-'+d.day+'/retry">다시 풀기</a>'+chatLink("기존 채점 채팅 보기")+'</div>'+current.sections.map(s=>{
  const rows=r.rows.slice(i,i+s.qs.length);const sum=rows.reduce((n,x)=>n+x.koScore+x.enScore,0);const start=i;i+=s.qs.length;
  return '<section class="quiz-section"><h2>'+esc(s.name)+'</h2><p class="section-detail">'+esc(s.sub)+' · '+sum+'/'+(rows.length*5)+'점</p>'+rows.map((x,j)=>'<details class="grade-item"><summary><span>Q'+x.number+'. '+esc(x.correctKo)+'</span><span>한 '+x.koScore+'/3 · 영 '+x.enScore+'/2</span></summary><div class="grade-body"><p class="question-text" lang="en">'+esc(qs[start+j])+'</p><div class="grade-answer"><span class="grade-label">모범 답안</span><strong>'+esc(x.correctKo)+'</strong><span lang="en">'+esc(x.correctEn)+'</span></div>'+((x.ko!==undefined||x.en!==undefined)?'<div><span class="grade-label">최초 제출 답안</span>'+esc(x.ko||"미응답")+' / '+esc(x.en||"미응답")+'</div>':'')+(retry?.[start+j]?'<div><span class="grade-label">다시 풀기 답안 (공식 성적에 미반영)</span>'+esc(retry[start+j].ko||"미응답")+' / '+esc(retry[start+j].en||"미응답")+'</div>':'')+'<div><span class="grade-label">핵심 독해</span>'+esc(x.clue||"")+'</div><div><span class="grade-label">해설</span>'+esc(x.explanation||"")+'</div>'+gradeImageHtml(x.image)+(x.material?'<div><span class="grade-label">단권화 자료</span>'+esc(x.material)+'</div>':'')+'</div></details>').join("")+'</section>';
- }).join("")+(r.reviewNote?'<div class="quiz-notice" style="white-space:pre-wrap">'+esc(r.reviewNote)+'</div>':'');jump();
+ }).join("")+(r.reviewNote?'<div class="quiz-notice" style="white-space:pre-wrap">'+esc(r.reviewNote)+'</div>':'');QuizReview.linkedResult("geography",d.day,app);jump();
 }
 async function render(){
- try{const m=location.hash.match(/^#day-(\d+)\/(solve|retry|result)$/);if(!m){showHome();return;}const d=manifest.days.find(x=>x.day===Number(m[1]));if(!d){showHome();return;}if(m[2]==="result"&&d.status==="completed")await showResult(d);else if(m[2]==="retry"&&d.status==="completed")await showQuiz(d,"retry");else if(m[2]==="solve"&&d.status==="open")await showQuiz(d,"solve");else showHome();}
+ try{if(location.hash==="#review-random"){mode="review";await QuizReview.showRandom("geography",app);return;}const m=location.hash.match(/^#day-(\d+)\/(solve|retry|result)$/);if(!m){showHome();return;}const d=manifest.days.find(x=>x.day===Number(m[1]));if(!d){showHome();return;}if(m[2]==="result"&&d.status==="completed")await showResult(d);else if(m[2]==="retry"&&d.status==="completed"){mode="retry";const handled=await QuizReview.showDaily("geography",d.day,app,{answers:getDraft(d.day,"retry")?.answers,clear:()=>localStorage.removeItem(draftPrefix+d.day+":retry"),decoratePrompt:q=>passageHtml(q,true),vocabPanel:vocabPanelHtml,attachVocab:form=>attachVocab(d.day,form)});if(!handled)await showQuiz(d,"retry");}else if(m[2]==="solve"&&d.status==="open")await showQuiz(d,"solve");else showHome();}
  catch(e){app.innerHTML=crumb+'<div class="quiz-notice" role="alert">퀴즈를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.</div>';console.error(e);}
 }
 (async()=>{try{manifest=await loadJSON("manifest.json");if(location.hash.startsWith("#connect=")){try{setChatUrl(decodeURIComponent(location.hash.slice(9)));}catch{}history.replaceState(null,"",location.pathname+location.search);}window.addEventListener("hashchange",render);await render();}catch(e){app.innerHTML='<div class="quiz-notice" role="alert">퀴즈 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';console.error(e);}})();

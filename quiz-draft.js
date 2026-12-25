@@ -98,5 +98,5 @@ window.QuizDraft=(()=>{
  function heading(title,date,badge,klass=""){
   return '<div class="quiz-heading quiz-heading-with-draft"><h1>'+title+'</h1><span class="day-status '+klass+'">'+badge+'</span><p>'+date+'</p><button type="button" class="quiz-draft-button" id="quiz-draft-save">'+label+'</button></div>';
  }
- return Object.freeze({open,heading});
+ return Object.freeze({open,heading,passwordDialog});
 })();
