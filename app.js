@@ -343,8 +343,16 @@ function vocabularyText(card,details){
  if(card.type==="en"){
   const entry=details?.en?.[a];
   if(typeof entry?.example==="string"&&typeof entry?.translation==="string"){
-   const example=$("div","vocab-example"),en=$("span","vocab-example-en",entry.example),ko=$("span","vocab-example-ko",entry.translation);
-   en.lang="en";ko.lang="ko";append(example,en,ko);box.append(example);
+   const example=$("div","vocab-example"),en=$("span","vocab-example-en",entry.example);
+   const ko=$("button","vocab-example-ko"),translation=$("span","vocab-example-ko-text",entry.translation);
+   en.lang="en";ko.lang="ko";ko.type="button";
+   ko.setAttribute("aria-expanded","false");ko.setAttribute("aria-label","한국어 예문 해석 보기");
+   ko.addEventListener("click",()=>{
+    const reveal=ko.getAttribute("aria-expanded")!=="true";
+    ko.setAttribute("aria-expanded",String(reveal));
+    ko.setAttribute("aria-label",reveal?entry.translation+" (다시 눌러 숨기기)":"한국어 예문 해석 보기");
+   });
+   ko.append(translation);append(example,en,ko);box.append(example);
   }
  }
  if(card.type==="kanji"){
