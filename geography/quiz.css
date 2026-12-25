@@ -102,3 +102,8 @@
 .vocab-dialog{position:fixed;inset:0;margin:auto;width:min(90vw,380px);max-width:calc(100vw - 24px);border:1px solid var(--geo-line);border-radius:16px;padding:20px;background:white;color:var(--ink);box-shadow:0 12px 40px #0002;box-sizing:border-box}
 .vocab-dialog::backdrop{background:#0006}
 .vocab-dialog p{font-size:17px;font-weight:700;overflow-wrap:anywhere;word-break:keep-all}
+
+/* Optional encrypted explanation diagram. Render only from decrypted grade rows. */
+.grade-diagram{margin:0;display:grid;gap:6px;max-width:100%;min-width:0}
+.grade-diagram img{display:block;width:100%;height:auto;max-width:640px;border:1px solid var(--geo-line);border-radius:10px;background:#f7faf4}
+.grade-diagram figcaption{font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
