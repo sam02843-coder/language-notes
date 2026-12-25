@@ -1,6 +1,67 @@
 {
   "day": 3,
-  "en": {},
+  "en": {
+    "coarse": {
+      "example": "Rivers often deposit coarse sediment where their flow slows as they leave narrow mountain valleys.",
+      "translation": "하천은 좁은 산지 계곡을 벗어나 유속이 감소하는 곳에서 흔히 입자가 굵은 퇴적물을 쌓는다."
+    },
+    "accumulation": {
+      "example": "Repeated floods can produce an accumulation of sediment near the mouth of a mountain valley.",
+      "translation": "반복적인 홍수는 산지 계곡 입구 부근에 퇴적물의 집적을 일으킬 수 있다."
+    },
+    "denote": {
+      "example": "The expression “net loss” denotes an excess of outgoing energy over incoming energy.",
+      "translation": "‘순손실’이라는 표현은 유출 에너지가 유입 에너지를 초과함을 의미한다."
+    },
+    "descend": {
+      "example": "Air descends in a high-pressure system and warms as it is compressed.",
+      "translation": "고기압계에서 공기는 하강하며 압축되면서 따뜻해진다."
+    },
+    "equator": {
+      "example": "The apparent deflection of moving air caused by Earth's rotation is zero at the equator.",
+      "translation": "지구 자전으로 인해 이동하는 공기가 겉보기로 편향되는 정도는 적도에서 0이다."
+    },
+    "institutional": {
+      "example": "An institutional environment that encourages cooperation can support regional economic development.",
+      "translation": "협력을 장려하는 제도적 환경은 지역 경제 발전을 뒷받침할 수 있다."
+    },
+    "interaction": {
+      "example": "Economic interactions among firms and institutions can promote the exchange of knowledge.",
+      "translation": "기업과 기관 간의 경제적 상호작용은 지식 교류를 촉진할 수 있다."
+    },
+    "norm": {
+      "example": "Shared norms can make cooperation among regional organizations easier.",
+      "translation": "공유된 규범은 지역 내 기관들 간의 협력을 용이하게 할 수 있다."
+    },
+    "trajectory": {
+      "example": "Past investments can influence the future development trajectories of industrial regions.",
+      "translation": "과거의 투자는 산업 지역의 미래 발전 경로에 영향을 미칠 수 있다."
+    },
+    "asset": {
+      "example": "A firm's productive assets may include factories, equipment and infrastructure.",
+      "translation": "기업의 생산 자산에는 공장, 설비, 기반 시설 등이 포함될 수 있다."
+    },
+    "illustrate": {
+      "example": "These maps illustrate how statistical relationships can change when the boundaries of spatial units are altered.",
+      "translation": "이 지도들은 공간 단위의 경계가 바뀔 때 통계적 관계가 어떻게 달라질 수 있는지를 보여준다."
+    },
+    "hinterland": {
+      "example": "A city's commuting hinterland extends into surrounding settlements linked to it by daily travel.",
+      "translation": "도시의 통근 배후지는 일상적인 이동으로 도시와 연결된 주변 취락까지 뻗어 있다."
+    },
+    "low-density": {
+      "example": "Low-density residential development often requires longer travel distances between destinations.",
+      "translation": "저밀도 주거지 개발은 흔히 목적지 사이의 이동 거리를 늘린다."
+    },
+    "land-consuming": {
+      "example": "Land-consuming development can convert farmland into built-up areas on the urban fringe.",
+      "translation": "토지를 많이 소모하는 개발은 도시 외곽의 농지를 시가지로 전환할 수 있다."
+    },
+    "inspire": {
+      "example": "A cultural practice in one society may inspire a modified practice in another.",
+      "translation": "한 사회의 문화적 관행은 다른 사회에서 변형된 관행이 나타나도록 자극할 수 있다."
+    }
+  },
   "es": {
     "grande": "큰",
     "pequeño/a": "작은",
