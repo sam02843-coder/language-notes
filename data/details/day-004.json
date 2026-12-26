@@ -74,5 +74,28 @@
       "translation": "문화경관은 사회와 자연환경의 상호작용을 반영하는 가시적인 취락 형태, 건물, 농경지 및 그 밖의 인간에 의한 환경 변형으로 구성된다."
     }
   },
-  "es": {}
+  "es": {
+    "el agua": "물 (여성명사)",
+    "la leche": "우유",
+    "el café": "커피",
+    "el té": "차",
+    "el pan": "빵",
+    "el arroz": "쌀 · 밥",
+    "la carne": "고기",
+    "el pescado": "생선 (식재료)",
+    "el pollo": "닭고기",
+    "el huevo": "달걀",
+    "la fruta": "과일",
+    "la verdura": "채소",
+    "la sopa": "수프 · 국",
+    "la ensalada": "샐러드",
+    "el queso": "치즈",
+    "el desayuno": "아침 식사",
+    "el almuerzo": "점심 식사",
+    "la cena": "저녁 식사",
+    "el restaurante": "식당",
+    "el menú": "메뉴",
+    "la cuenta": "계산서",
+    "el precio": "가격"
+  }
 }
