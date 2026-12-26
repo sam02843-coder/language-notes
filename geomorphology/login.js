@@ -26,7 +26,7 @@
     if(title){title.textContent="학습 노트";title.href="../";}
   }
   function saved() { return auth.isLoggedIn(); }
-  function unlock(passwordValue = "") {
+  function unlock() {
     if (unlocked) return;
     unlocked = true;
     login.hidden = true;
@@ -36,9 +36,8 @@
     password.value = "";
     const role=auth.currentUser()?.role;
     if(!["admin","standard"].includes(role)){quiz.innerHTML='<section class="submit-panel"><p role="alert">권한이 없습니다. 계정을 업그레이드하거나 관리자에게 문의하세요</p><div class="quiz-actions single"><a class="quiz-button primary" href="/">학습 홈으로 돌아가기</a></div></section>';return;}
-    if(passwordValue&&role==="admin") window.GeoCrypto?.unlock(passwordValue).catch(()=>{});
     const script = document.createElement("script");
-    script.src = "quiz.js?v=private1";
+    script.src = "quiz.js?v=grade-remember1";
     script.onerror = () => {
       quiz.innerHTML = '<p class="muted" role="alert">퀴즈를 불러올 수 없습니다. 새로고침 후 다시 시도해 주세요.</p>';
     };
@@ -74,6 +73,8 @@
       }
       if(window.StudySync?.enabled){try{await window.StudySync.prepare(password.value,remember.checked);}catch{ /* Existing login stays usable; language sync can be unlocked again. */ }}
       const stored = auth.save(remember.checked);
+      // Complete the key save before navigating to another page.
+      if(stored&&(!returnTo||remember.checked)){try{await window.GeoCrypto?.unlock(password.value);}catch{/* Grade access can be unlocked manually. */}}
       if (returnTo) {
         if (!stored) {
           message.textContent = "로그인 상태를 저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.";
@@ -84,7 +85,7 @@
         location.replace(returnTo.href);
         return;
       }
-      unlock(password.value);
+      unlock();
     } catch {
       message.textContent = "로그인할 수 없습니다. HTTPS 연결을 확인한 뒤 다시 시도해 주세요.";
     } finally {

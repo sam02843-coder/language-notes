@@ -1,7 +1,31 @@
 "use strict";
 (() => {
-  // Shared client-side display lock; never store a password or decryption key.
+  // Shared client-side display lock and remembered non-extractable grade key storage.
   const STATE_KEY = "geo-quiz-screen-lock:v1", STATE_VALUE = "unlocked";
+  const GRADE_SESSION = "study-owner-grade-session-v1";
+  // Store only non-extractable Web Crypto keys, never passwords, raw private keys or grades.
+  function gradeDB(mode, action) {
+    return new Promise((resolve,reject)=>{
+      const open=indexedDB.open("study-grade-keys-v1",1);
+      open.onupgradeneeded=()=>open.result.createObjectStore("keys");
+      open.onerror=()=>reject(open.error);
+      open.onblocked=()=>reject(Error("키 저장소를 열 수 없습니다."));
+      open.onsuccess=()=>{
+        const db=open.result;
+        try{
+          const tx=db.transaction("keys",mode),req=action(tx.objectStore("keys"));
+          tx.oncomplete=()=>{db.close();resolve(req.result);};
+          tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||req.error);};
+        }catch(e){db.close();reject(e);}
+      };
+    });
+  }
+  const gradeKeys=Object.freeze({
+    get:id=>gradeDB("readonly",s=>s.get(id)),
+    put:(id,value)=>gradeDB("readwrite",s=>s.put(value,id)),
+    remove:id=>gradeDB("readwrite",s=>s.delete(id))
+  });
+  window.StudyGradeKeys=gradeKeys;
   const base = new URL(".", document.currentScript.src);
   const routes = Object.freeze({home:"", language:"language/", geography:"geography/", travel:"travel/", privacy:"privacy/", contact:"contact/", account:"account/",admin:"account/admin/", "grade-setup":"geography/grade-setup.html"});
   const auth = document.querySelector("[data-site-auth]");
@@ -32,7 +56,18 @@
       }else if(!logged && accountLink){accountLink.remove();accountLink=null;}
     }
   }
+  function ownerGradeSession(create=false) {
+    if(currentUser()?.role!=="admin")return null;
+    try{
+      if(localStorage.getItem(STATE_KEY)!==STATE_VALUE)return null;
+      let id=localStorage.getItem(GRADE_SESSION);
+      if(!id&&create){id=crypto.randomUUID();localStorage.setItem(GRADE_SESSION,id);}
+      return id||null;
+    }catch{return null;}
+  }
   function clearRaw() {
+    window.GeoCrypto?.lock();
+    try { localStorage.removeItem(GRADE_SESSION); } catch {}
     try { localStorage.removeItem(STATE_KEY); } catch {}
     try { sessionStorage.removeItem(STATE_KEY); } catch {}
   }
@@ -50,16 +85,17 @@
     clearRaw();
     try { (persistent ? localStorage : sessionStorage).setItem(STATE_KEY, STATE_VALUE); }
     catch { if(persistent)try { sessionStorage.setItem(STATE_KEY, STATE_VALUE); }catch{} }
+    if(!persistent)gradeKeys.remove("owner").catch(()=>{});
     refresh();
     return isLoggedIn();
   }
-  function clear() { clearRaw(); refresh(); }
+  function clear() { clearRaw(); refresh(); return gradeKeys.remove("owner").catch(()=>{}); }
   function returnTarget() {
     const key = new URLSearchParams(location.search).get("return");
     if(!key || key === "geography" || !Object.prototype.hasOwnProperty.call(routes,key))return null;
     return new URL(routes[key],base);
   }
-  window.StudyAuth = Object.freeze({isLoggedIn,currentUser,save,clear,refresh,returnTarget});
+  window.StudyAuth = Object.freeze({isLoggedIn,currentUser,save,clear,refresh,returnTarget,ownerGradeSession});
   let loggingOut=false;
   async function clearSyncKeys(){
     try{await window.StudySync?.flushLocal();}catch{}
@@ -72,15 +108,22 @@
       event.preventDefault();
       if(loggingOut)return;loggingOut=true;
       window.GeoCrypto?.lock();
+      try{localStorage.removeItem(GRADE_SESSION);}catch{}
       if(window.StudyMembers?.user()){await window.StudySync?.flushLocal();window.StudySync?.lock();await window.StudyMembers.logout();}else await clearSyncKeys();
-      clear();
+      await clear();
       location.reload();
     }else if(returnKey==="geography"){
       const input=document.getElementById("geo-username");
       if(input){event.preventDefault();input.scrollIntoView({block:"center"});input.focus({preventScroll:true});}
     }
   });
-  window.addEventListener("storage",event=>{if(event.key==="study-member-v2"){location.reload();return;}if(event.key===STATE_KEY || event.key===null)refresh();});
+  window.addEventListener("storage",event=>{
+    if(event.key==="study-member-v2"){window.GeoCrypto?.lock();location.reload();return;}
+    if(event.key===GRADE_SESSION||event.key===STATE_KEY||event.key===null){
+      if(event.key===GRADE_SESSION||!isLoggedIn())window.GeoCrypto?.lock();
+      refresh();
+    }
+  });
   window.addEventListener("pageshow",refresh);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
   refresh();window.StudyMembers?.verify();

@@ -31,7 +31,10 @@ function showGrades(content,title,path,labels,grades){
 }
 async function stats(){
  if(!standard||!$("quiz-stats").open)return;
+ gradeKey=await StudyMembers.gradeKey();
+ if(StudyMembers.user()?.id!==user.id||!$("quiz-stats").open)return;
  if(!gradeKey){status.textContent="사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요";$("stats-unlock").hidden=false;return;}
+ $("stats-unlock").hidden=true;
  const v=++statsVersion,key=gradeKey;status.textContent="성적 확인 중…";
  const [geo,geom]=await Promise.allSettled([
  (async()=>{const d=await api("/v2/geo/results"),grades=[];for(const r of d.results){const g=await StudyMembers.decryptGrade(r,key);grades.push({day:g.day,first:g.koScore,second:g.enScore,score:g.score});}return grades;})(),

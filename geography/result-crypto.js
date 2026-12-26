@@ -1,10 +1,10 @@
 "use strict";
-// Public-key encrypted grade data. The login password and unwrapped key stay in memory only.
+// Public-key encrypted grade data. A remembered owner session may keep a non-extractable private CryptoKey in IndexedDB.
 window.GeoCrypto = (() => {
   const dataBase = new URL("data/", document.currentScript.src);
   const VERSION=1, ITERATIONS=1000000, enc=new TextEncoder(), dec=new TextDecoder();
   const loginSalt="197c041ee914c119c776a065537e92a4d7769b86e35fa47f", loginVerifier="d29f080270b5ed8212d72c0014a4363bfe7a06f7828a629ffaaade5f706d0690", loginIterations=600000;
-  let activeKey=null, activeId=null, inFlight=null, keyringPromise=null;
+  let activeKey=null, activeId=null, activeSession=null, inFlight=null, restoreFlight=null, keyringPromise=null, epoch=0;
   const grades=new Map();
   const fromHex=h=>Uint8Array.from(h.match(/.{2}/g),v=>parseInt(v,16));
   const b64=v=>{const a=new Uint8Array(v);let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s);};
@@ -66,13 +66,49 @@ window.GeoCrypto = (() => {
       return key;
     }finally{raw.fill(0);}
   }
+  const owner=()=>window.StudyAuth?.currentUser()?.role==="admin";
+  const savedSession=create=>window.StudyAuth?.ownerGradeSession(create)||null;
+  const validPrivateKey=k=>k?.type==="private"&&k.extractable===false&&k.algorithm?.name==="RSA-OAEP"&&k.algorithm.modulusLength===3072&&k.algorithm.hash?.name==="SHA-256"&&k.usages.includes("decrypt");
   async function unlock(password){
-    if(activeKey)return true;
+    if(!owner())return false;
+    if(activeKey&&(!activeSession||activeSession===savedSession()))return true;
     if(inFlight)return inFlight;
-    inFlight=(async()=>{const k=await getKeyring();if(!k)return false;activeKey=await unlockWithKeyring(k,password);activeId=k.keyId;return true;})();
-    try{return await inFlight;}finally{inFlight=null;}
+    const generation=epoch;
+    const task=(async()=>{
+      const k=await getKeyring();if(!k)return false;
+      const privateKey=await unlockWithKeyring(k,password);
+      if(generation!==epoch||!owner())return false;
+      const session=savedSession(true);
+      activeKey=privateKey;activeId=k.keyId;activeSession=session;
+      if(session){
+        try{await window.StudyGradeKeys?.put("owner",{session,keyId:k.keyId,privateKey});}catch{/* Memory-only fallback */}
+      }
+      return generation===epoch&&owner()&&(!session||session===savedSession());
+    })();
+    inFlight=task;
+    try{return await task;}finally{if(inFlight===task)inFlight=null;}
   }
-  async function ready(){if(inFlight){try{await inFlight;}catch{}}return !!activeKey;}
+  async function ready(){
+    if(!owner()){lock();return false;}
+    if(inFlight){try{await inFlight;}catch{}}
+    if(!owner())return false;
+    if(activeKey&&(!activeSession||activeSession===savedSession()))return true;
+    const session=savedSession();if(!session)return false;
+    if(restoreFlight)return restoreFlight;
+    const generation=epoch;
+    const task=(async()=>{
+      try{
+        const stored=await window.StudyGradeKeys?.get("owner");
+        if(stored?.session!==session||!validPrivateKey(stored.privateKey))return false;
+        const k=await getKeyring();
+        if(!k||stored.keyId!==k.keyId||generation!==epoch||!owner()||savedSession()!==session)return false;
+        activeKey=stored.privateKey;activeId=k.keyId;activeSession=session;
+        return true;
+      }catch{return false;}
+    })();
+    restoreFlight=task;
+    try{return await task;}finally{if(restoreFlight===task)restoreFlight=null;}
+  }
   async function decryptEnvelope(envelope,key,expectedId,day,sourceDay){
     if(envelope?.version!==VERSION||envelope.algorithm!=="RSA-OAEP-256+A256GCM"||envelope.keyId!==expectedId||envelope.day!==day||envelope.sourceDay!==sourceDay||unb64(envelope.iv).length!==12)throw Error("게시 결과의 형식 또는 회차가 일치하지 않습니다.");
     const raw=new Uint8Array(await crypto.subtle.decrypt({name:"RSA-OAEP"},key,unb64(envelope.wrappedKey)));
@@ -85,13 +121,15 @@ window.GeoCrypto = (() => {
   async function readResult(d){
     if(!await ready())throw Error("RESULT_LOCKED");
     if(!/^day-\d{3,}-result\.enc\.json$/.test(d.resultFile))throw Error("결과 파일 경로 오류");
+    const generation=epoch,key=activeKey,id=activeId;
     const res=await fetch(new URL(d.resultFile,dataBase),{cache:"no-store"});
     if(!res.ok)throw Error("암호화 채점 결과를 불러오지 못했습니다.");
-    const grade=await decryptEnvelope(await res.json(),activeKey,activeId,d.day,d.sourceDay);
+    const grade=await decryptEnvelope(await res.json(),key,id,d.day,d.sourceDay);
+    if(generation!==epoch||!owner()||(activeSession&&activeSession!==savedSession()))throw Error("RESULT_LOCKED");
     return grade;
   }
   function rememberGrade(day,result){grades.set(day,result);}
-  function cachedGrade(day){return grades.get(day)||null;}
-  function lock(){activeKey=null;activeId=null;grades.clear();}
+  function cachedGrade(day){return owner()&&(!activeSession||activeSession===savedSession())?grades.get(day)||null:null;}
+  function lock(){epoch++;activeKey=null;activeId=null;activeSession=null;inFlight=null;restoreFlight=null;grades.clear();}
   return {verifyLoginPassword,generateKeyring,validateKeyring,getKeyring,unlockWithKeyring,unlock,ready,decryptEnvelope,readResult,rememberGrade,cachedGrade,lock};
 })();
