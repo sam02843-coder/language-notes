@@ -42,53 +42,79 @@
  function make(tag,text,className){
    const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;
  }
- function showStats(results,failed){
+ function validGeomorphGrade(day,g){
+   return g&&g.day===day.day&&g.sourceDay===day.sourceDay&&Array.isArray(g.rows)&&g.rows.length===10&&g.rows.every((r,i)=>r.number===i+1&&Number.isInteger(r.score)&&r.score>=0&&r.score<=(i<8?8:18))&&g.fillScore===g.rows.slice(0,8).reduce((sum,r)=>sum+r.score,0)&&g.essayScore===g.rows.slice(8).reduce((sum,r)=>sum+r.score,0)&&g.score===g.fillScore+g.essayScore;
+ }
+ const statScopes=[
+   {title:"영어 지리 노트",path:"geography",labels:["한국어 / 60","영어 / 40"],keys:["koScore","enScore"],localPrefix:"geo-quiz-v1:result:",read:day=>window.GeoCrypto.readResult(day),valid:validGrade},
+   {title:"지형학 노트",path:"geomorphology",labels:["기입형 / 64","서술형 / 36"],keys:["fillScore","essayScore"],localPrefix:"geomorphology:v1:owner:result:",read:day=>window.GeoCrypto.readGeomorphResult(day),valid:validGeomorphGrade}
+ ];
+ function showStats(groups){
    statsContent.replaceChildren();
-   if(!results.length){
-     statsStatus.textContent=failed?"성적을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.":"아직 채점된 퀴즈가 없습니다.";
-     return;
+   const messages=[];
+   for(const {scope,results,failed,manifestError} of groups){
+     const section=make("h3",scope.title);
+     if(scope.path==="geomorphology")section.className="stats-note";
+     if(manifestError){statsContent.append(section,make("p","성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.","account-muted"));continue;}
+     if(!results.length){
+       statsContent.append(section,make("p",failed?"성적을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.":"아직 채점된 퀴즈가 없습니다.","account-muted"));
+       continue;
+     }
+     if(failed)messages.push(scope.title+": "+failed+"개 회차의 성적을 불러오지 못했습니다.");
+     const avg=results.reduce((sum,{grade})=>sum+grade.score,0)/results.length;
+     const metrics=make("div",undefined,"stats-grid");
+     for(const [label,value] of [["채점 완료",results.length+"회"],["평균 점수",Number(avg.toFixed(1))+"점"],["최고 점수",Math.max(...results.map(r=>r.grade.score))+"점"]]){
+       const item=make("div",undefined,"stats-metric");item.append(make("span",label),make("strong",value));metrics.append(item);
+     }
+     const table=make("table",undefined,"stats-table");table.setAttribute("aria-label",scope.title+" 회차별 성적");
+     const head=make("thead"),headerRow=make("tr");
+     for(const title of ["회차",...scope.labels,"총점 / 100"]){const cell=make("th",title);cell.scope="col";headerRow.append(cell);}
+     head.append(headerRow);const tbody=make("tbody");
+     for(const {day,grade} of results.sort((a,b)=>b.day.day-a.day.day)){
+       const row=make("tr"),cell=make("td"),link=make("a","DAY "+day.day);
+       link.href=new URL("../"+scope.path+"/#day-"+day.day+"/result",location.href).href;cell.append(link);
+       row.append(cell,...scope.keys.map(key=>make("td",grade[key])),make("td",grade.score));tbody.append(row);
+     }
+     table.append(head,tbody);
+     if(scope.path==="geography")statsContent.append(metrics,section,table);
+     else statsContent.append(section,metrics,table);
    }
-   statsStatus.textContent=failed?failed+"개 회차의 성적을 불러오지 못했습니다. 확인된 성적만 집계합니다.":"";
-   const avg=results.reduce((sum,{grade})=>sum+grade.score,0)/results.length;
-   const metrics=make("div",undefined,"stats-grid");
-   for(const [label,value] of [["채점 완료",results.length+"회"],["평균 점수",Number(avg.toFixed(1))+"점"],["최고 점수",Math.max(...results.map(r=>r.grade.score))+"점"]]){
-     const item=make("div",undefined,"stats-metric");item.append(make("span",label),make("strong",value));metrics.append(item);
-   }
-   const section=make("h3","영어 지리 노트");
-   const table=make("table",undefined,"stats-table");table.setAttribute("aria-label","영어 지리 노트 회차별 성적");
-   const head=make("thead"),headerRow=make("tr");
-   for(const title of ["회차","한국어 / 60","영어 / 40","총점 / 100"]){const cell=make("th",title);cell.scope="col";headerRow.append(cell);}
-   head.append(headerRow);const tbody=make("tbody");
-   for(const {day,grade} of results.sort((a,b)=>b.day.day-a.day.day)){
-     const row=make("tr"),cell=make("td"),link=make("a","DAY "+day.day);
-     link.href=new URL("../geography/#day-"+day.day+"/result",location.href).href;cell.append(link);row.append(cell,make("td",grade.koScore),make("td",grade.enScore),make("td",grade.score));tbody.append(row);
-   }
-   table.append(head,tbody);statsContent.append(metrics,section,table,make("p","지형학 노트 · 준비 중","account-muted stats-note"));statsContent.hidden=false;
+   statsStatus.textContent=messages.length?messages.join(" ")+" 확인된 성적만 집계합니다.":"";
+   statsContent.hidden=false;
  }
  async function loadStats(){
    if(statsBusy||statsLoaded||!$("quiz-stats").open)return;
    if(!stillOwner()){statsStatus.textContent="회원별 성적 통계 연결 후 이용할 수 있습니다.";return;}
    statsBusy=true;statsStatus.textContent="성적 목록 확인 중…";
    try{
-     const manifest=await json("../geography/data/manifest.json");
-     if(!Array.isArray(manifest.days))throw Error("잘못된 퀴즈 목록");
-     const days=manifest.days.filter(d=>Number.isSafeInteger(d.day)&&d.day>0&&d.status==="completed");
-     if(days.some(d=>d.resultFile)&&!await window.GeoCrypto.ready()){
+     const groups=await Promise.all(statScopes.map(async scope=>{
+       const group={scope,days:[],results:[],failed:0,manifestError:false};
+       try{
+         const manifest=await json("../"+scope.path+"/data/manifest.json");
+         if(!Array.isArray(manifest.days))throw Error("잘못된 퀴즈 목록");
+         group.days=manifest.days.filter(d=>Number.isSafeInteger(d.day)&&d.day>0&&d.status==="completed");
+       }catch{group.manifestError=true;}
+       return group;
+     }));
+     if(!stillOwner())return;
+     if(groups.some(group=>group.days.some(d=>d.resultFile))&&!await window.GeoCrypto.ready()){
+       if(!stillOwner())return;
        statsStatus.textContent="사용자 정보 보호를 위해 비밀번호를 한번 더 입력해주세요";
        statsUnlock.hidden=false;return;
      }
      if(!stillOwner())return;
      statsUnlock.hidden=true;statsStatus.textContent="성적 집계 중…";
-     const results=[];let failed=0;
-     for(const day of days){
-       if(!stillOwner())return;
-       try{
-         const grade=day.resultFile?await window.GeoCrypto.readResult(day):JSON.parse(localStorage.getItem("geo-quiz-v1:result:"+day.day)||"null");
-         if(validGrade(day,grade))results.push({day,grade});else failed++;
-       }catch{failed++;}
+     for(const group of groups){
+       for(const day of group.days){
+         if(!stillOwner())return;
+         try{
+           const grade=day.resultFile?await group.scope.read(day):JSON.parse(localStorage.getItem(group.scope.localPrefix+day.day)||"null");
+           if(group.scope.valid(day,grade))group.results.push({day,grade});else group.failed++;
+         }catch{group.failed++;}
+       }
      }
-     if(stillOwner()){showStats(results,failed);statsLoaded=failed===0;}
-   }catch{statsStatus.textContent="성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.";}
+     if(stillOwner()){showStats(groups);statsLoaded=groups.every(g=>!g.manifestError&&g.failed===0);}
+   }catch{if(stillOwner())statsStatus.textContent="성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.";}
    finally{statsBusy=false;}
  }
  $("quiz-stats").addEventListener("toggle",loadStats);

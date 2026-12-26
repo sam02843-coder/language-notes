@@ -10,7 +10,7 @@ window.GeoCrypto = (() => {
   const b64=v=>{const a=new Uint8Array(v);let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s);};
   const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const keyAAD=id=>enc.encode("geography-keyring-v1:"+id);
-  const resultAAD=(id,day,source)=>enc.encode("geography-result-v1:"+id+":"+day+":"+source);
+  const resultAAD=(id,day,source,scope="geography")=>enc.encode(scope+"-result-v1:"+id+":"+day+":"+source);
   const random=n=>crypto.getRandomValues(new Uint8Array(n));
   const fingerprint=async spki=>b64(await crypto.subtle.digest("SHA-256",spki)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   async function passwordKey(password,salt,iterations){
@@ -109,27 +109,30 @@ window.GeoCrypto = (() => {
     restoreFlight=task;
     try{return await task;}finally{if(restoreFlight===task)restoreFlight=null;}
   }
-  async function decryptEnvelope(envelope,key,expectedId,day,sourceDay){
+  async function decryptEnvelope(envelope,key,expectedId,day,sourceDay,scope="geography"){
+    if(scope!=="geography"&&scope!=="geomorphology")throw Error("결과 범위 오류");
     if(envelope?.version!==VERSION||envelope.algorithm!=="RSA-OAEP-256+A256GCM"||envelope.keyId!==expectedId||envelope.day!==day||envelope.sourceDay!==sourceDay||unb64(envelope.iv).length!==12)throw Error("게시 결과의 형식 또는 회차가 일치하지 않습니다.");
     const raw=new Uint8Array(await crypto.subtle.decrypt({name:"RSA-OAEP"},key,unb64(envelope.wrappedKey)));
     try{if(raw.length!==32)throw Error("암호화 키 길이 오류");
       const aes=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
-      const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(envelope.iv),additionalData:resultAAD(expectedId,day,sourceDay),tagLength:128},aes,unb64(envelope.ciphertext));
+      const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(envelope.iv),additionalData:resultAAD(expectedId,day,sourceDay,scope),tagLength:128},aes,unb64(envelope.ciphertext));
       return JSON.parse(dec.decode(plain));
     }finally{raw.fill(0);}
   }
-  async function readResult(d){
+  async function readResult(d,scope="geography"){
+    if(scope!=="geography"&&scope!=="geomorphology")throw Error("결과 범위 오류");
     if(!await ready())throw Error("RESULT_LOCKED");
     if(!/^day-\d{3,}-result\.enc\.json$/.test(d.resultFile))throw Error("결과 파일 경로 오류");
     const generation=epoch,key=activeKey,id=activeId;
-    const res=await fetch(new URL(d.resultFile,dataBase),{cache:"no-store"});
+    const resultBase=scope==="geomorphology"?new URL("../../geomorphology/data/",dataBase):dataBase;
+    const res=await fetch(new URL(d.resultFile,resultBase),{cache:"no-store"});
     if(!res.ok)throw Error("암호화 채점 결과를 불러오지 못했습니다.");
-    const grade=await decryptEnvelope(await res.json(),key,id,d.day,d.sourceDay);
+    const grade=await decryptEnvelope(await res.json(),key,id,d.day,d.sourceDay,scope);
     if(generation!==epoch||!owner()||(activeSession&&activeSession!==savedSession()))throw Error("RESULT_LOCKED");
     return grade;
   }
   function rememberGrade(day,result){grades.set(day,result);}
   function cachedGrade(day){return owner()&&(!activeSession||activeSession===savedSession())?grades.get(day)||null:null;}
   function lock(){epoch++;activeKey=null;activeId=null;activeSession=null;inFlight=null;restoreFlight=null;grades.clear();}
-  return {verifyLoginPassword,generateKeyring,validateKeyring,getKeyring,unlockWithKeyring,unlock,ready,decryptEnvelope,readResult,rememberGrade,cachedGrade,lock};
+  return {verifyLoginPassword,generateKeyring,validateKeyring,getKeyring,unlockWithKeyring,unlock,ready,decryptEnvelope,readResult,readGeomorphResult:d=>readResult(d,"geomorphology"),rememberGrade,cachedGrade,lock};
 })();
