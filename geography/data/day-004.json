@@ -1,0 +1,64 @@
+{
+  "day": 4,
+  "sourceDay": 46,
+  "date": "2026-12-26",
+  "sections": [
+    {
+      "name": "Geomorphology",
+      "sub": "지형학",
+      "qs": [
+        "At the outlet of a mountain valley, a stream loses transport capacity as its gradient decreases. Gravel and sand spread outward across the adjoining plain, depositing a broad, wedge-shaped surface. What landform is produced?",
+        "A sudden break in the longitudinal profile of a river creates a locally steep section, which may migrate upstream as erosion continues. What is this point called?",
+        "On a gently sloping surface in a cold environment, water-saturated soil slowly moves downslope over impermeable frozen ground during the thawing season. What mass movement process is described?",
+        "A large enclosed depression in a limestone region has steep margins and a broad, relatively flat floor. Streams may cross its floor and disappear into underground drainage channels. What landform is described?"
+      ]
+    },
+    {
+      "name": "Climatology",
+      "sub": "기후학",
+      "qs": [
+        "An unsaturated air parcel sinks into an environment of higher pressure. Its volume decreases and its temperature rises even though no heat is transferred between the parcel and its surroundings. What process accounts for its temperature increase?",
+        "Moist air is forced to ascend the windward slope of a mountain, where it cools, condenses and produces rain or snow. What type of precipitation is this?",
+        "Which atmospheric measure expresses the actual water vapor pressure as a percentage of the saturation vapor pressure at the same temperature?",
+        "After sunset, land cools more rapidly than the adjacent sea. A local wind therefore develops from the land toward the sea. What is this wind called?"
+      ]
+    },
+    {
+      "name": "Economic Geography",
+      "sub": "경제지리",
+      "qs": [
+        "Firms from many different industries benefit from locating in a large city because they share its extensive labor market, specialized business services and infrastructure, rather than relying on the concentration of their own industry alone. What type of external economy is described?",
+        "Two firms that manufacture similar goods at the same stage of production merge into a single company, expanding their market share without acquiring a supplier or distributor. What type of corporate integration is this?",
+        "A manufacturing industry can operate in many different locations because its products are lightweight, high in value and relatively inexpensive to transport, and it is not strongly tied to particular raw material sources. What type of industry is described?",
+        "In Weber's industrial location theory, what index is calculated by dividing the total weight of localized raw materials used in production by the weight of the finished product?",
+        "A region contains diverse industries whose distinct but overlapping technological and knowledge bases allow them to exchange ideas and learn from one another. What concept introduced by Frenken and colleagues describes the diversity of these cognitively connected industries?"
+      ]
+    },
+    {
+      "name": "Urban Geography",
+      "sub": "도시지리",
+      "qs": [
+        "Over time, a neighborhood's original dominant social group is gradually replaced by a newly arrived group. In urban ecology, what term refers specifically to this replacement process rather than the newcomers' initial entry?",
+        "Employment opportunities increasingly concentrate in suburban locations, while low-income workers remain in inner-city neighborhoods with inadequate access to these jobs. What hypothesis explains their employment disadvantages in terms of this geographical separation?",
+        "A planning authority designates a belt of protected open land around an existing built-up area to limit outward construction and preserve the separation between settlements. What planning instrument is described?"
+      ]
+    },
+    {
+      "name": "Population Geography",
+      "sub": "인구지리",
+      "qs": [
+        "What demographic measure is calculated by dividing the number of live births to women in a specified age group during a year by the number of women in that same age group, usually expressed per 1,000 women?",
+        "Which demographic rate expresses the difference between the number of immigrants and emigrants during a year per 1,000 people in the population?"
+      ]
+    },
+    {
+      "name": "Cultural Geography",
+      "sub": "문화지리",
+      "qs": [
+        "A market town attracts customers from surrounding villages. Its region is delineated using actual patterns of travel and service use, rather than a common characteristic shared uniformly across the territory. What type of region does this illustrate?",
+        "A landscape's visible settlement patterns, buildings, agricultural fields and other human modifications reflect the interaction of a society with its physical environment. What geographical term describes this human-shaped landscape?"
+      ]
+    }
+  ],
+  "tip": "Pay attention to contrasts, directions of movement, and what is being measured. Identify the specific process or concept before retrieving both technical terms."
+}
