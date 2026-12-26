@@ -42,7 +42,12 @@ window.QuizReview=(()=>{
  async function questions(scope,refs){
   const n=scope==="geography"?20:10;
   if(!Array.isArray(refs)||!refs.length||refs.some(r=>!validRef(r,scope)))throw Error("문항 형식 오류");
-  const files=[...new Set(refs.map(r=>r.file))],map=new Map(await Promise.all(files.map(async f=>{
+  if(scope==="geography"){
+    if(refs.some(r=>r.file!==GeoContent.filename(r.day)))throw Error("문항 식별자 오류");
+    const days=[...new Set(refs.map(r=>r.day))],byDay=new Map(await Promise.all(days.map(async day=>[day,await GeoContent.load(day)])));
+    return refs.map((r,i)=>{const q=byDay.get(r.day),prompt=q.sections.flatMap(s=>s.qs)[r.index];return {...r,prompt,number:i+1,type:"dual",points:5,privateFigure:GeoContent.figure(q,r.index+1)};});
+   }
+   const files=[...new Set(refs.map(r=>r.file))],map=new Map(await Promise.all(files.map(async f=>{
    const r=await fetch("data/"+f,{cache:"no-store"});if(!r.ok)throw Error("문항 파일 오류");const q=await r.json(),items=scope==="geography"?q.sections?.flatMap(s=>s.qs):q.questions;
    if(!Array.isArray(items)||items.length!==n)throw Error("문항 형식 오류");return [f,items];
   })));
@@ -54,7 +59,7 @@ window.QuizReview=(()=>{
  function methodHtml(i,a){return '<fieldset class="method-row"><legend>인출 방식</legend>'+["자력 인출","자료 참고"].map((m,j)=>'<input type="radio" id="rev-method-'+i+'-'+j+'" name="rev-method-'+i+'" data-i="'+i+'" data-k="method" value="'+m+'" '+(a.method===m?"checked":"")+'><label for="rev-method-'+i+'-'+j+'">'+m+'</label>').join("")+'</fieldset>';}
  function questionHtml(q,i,a,admin,decoratePrompt){
   const points=' <strong>('+q.points+'점)</strong>',lead='<article class="question"><p class="question-text"'+(q.type==="dual"?' lang="en"':'')+'><span class="question-num">Q'+(i+1)+'.</span> '+(decoratePrompt?decoratePrompt(q.prompt):esc(q.prompt))+points+'</p>';
-  const figure=q.image?'<figure class="geomorph-figure"><img src="data/'+esc(q.image)+'" alt="'+esc(q.caption||"서술형 자료")+'"><figcaption>'+esc(q.caption||"")+' · <a href="data/'+esc(q.image)+'" target="_blank" rel="noopener">그림 크게 보기</a></figcaption></figure>':"";
+  const figure=q.type==="dual"?(q.privateFigure||""):q.image?'<figure class="geomorph-figure"><img src="data/'+esc(q.image)+'" alt="'+esc(q.caption||"서술형 자료")+'"><figcaption>'+esc(q.caption||"")+' · <a href="data/'+esc(q.image)+'" target="_blank" rel="noopener">그림 크게 보기</a></figcaption></figure>':"";
   const field=q.type==="dual"?'<div class="answer-grid"><label>한국어 전문용어 (3점)<input maxlength="300" data-i="'+i+'" data-k="ko" autocomplete="off" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input maxlength="300" data-i="'+i+'" data-k="en" autocapitalize="none" autocomplete="off" value="'+esc(a.en)+'"></label></div>':q.type==="fill"?'<label>답안<input class="geomorph-answer" maxlength="300" data-i="'+i+'" data-k="answer" autocomplete="off" value="'+esc(a.answer)+'"></label>':'<label>답안<textarea class="geomorph-answer" maxlength="4000" data-i="'+i+'" data-k="answer">'+esc(a.answer)+'</textarea></label>';
   return lead+figure+field+(admin?methodHtml(i,a):"")+'</article>';
  }
