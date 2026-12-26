@@ -84,6 +84,10 @@
     "characteristic": {
       "example": "A functional region is delineated using actual patterns of travel and service use, rather than a common characteristic shared uniformly across the territory.",
       "translation": "기능 문화지역은 전역에 균일하게 나타나는 공통 특성이 아니라 실제 이동 및 서비스 이용 양상을 기준으로 경계를 설정한다."
+    },
+    "thaw": {
+      "example": "During the seasonal thaw, water-saturated soil slowly moves downslope over impermeable frozen ground, a process known as solifluction.",
+      "translation": "계절적 해빙기에 물로 포화된 토양이 불투수성의 동결 지반 위를 따라 사면 아래로 서서히 이동하는 현상을 솔리플럭션(포화토류)이라고 한다."
     }
   },
   "es": {
