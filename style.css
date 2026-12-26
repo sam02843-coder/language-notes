@@ -194,3 +194,40 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
  .vocab-example-ko{font-size:11px}
  .vocab-missing{padding:8px 12px}
 }
+
+/* Member-only random review settings, using the existing language-note palette. */
+.review-setup{max-width:560px}
+.review-setup h1{font-size:clamp(25px,4.5vw,34px);margin-bottom:22px}
+.review-number-label{display:block;font-size:15px;font-weight:750;margin-bottom:8px}
+.review-number{display:block;font:inherit;font-size:19px;font-weight:750;color:var(--ink);width:120px;max-width:100%;min-height:46px;padding:9px 13px;border:1px solid #bfc9c0;border-radius:10px;background:#fff;margin-bottom:20px}
+.review-choices{display:grid;gap:10px}
+.review-choice,.review-start{width:100%;min-height:48px;border:1px solid var(--teal-dark);border-radius:12px;padding:12px 16px;background:white;color:var(--teal-dark);font-weight:750;font-size:16px;text-align:center}
+.review-choice:hover,.review-choice-custom[aria-expanded="true"]{background:#e6f1eb}
+.review-choice-custom{display:flex;align-items:center;justify-content:center;position:relative;padding-inline:34px}
+.review-choice-custom::after{content:"";position:absolute;right:18px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.review-choice-custom[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.review-custom{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;background:#fff}
+.review-custom[hidden],.review-error[hidden]{display:none}
+.review-check{display:flex;align-items:center;gap:11px;min-height:44px;color:var(--ink);font-size:16px;cursor:pointer}
+.review-check input{width:21px;height:21px;margin:0;flex:none;accent-color:var(--teal);cursor:pointer}
+.review-custom fieldset{margin:0;padding:0;border:none;min-width:0}
+.review-custom legend{font-weight:750;font-size:15px;padding:0}
+.review-day-range{padding-top:10px!important;margin-top:15px!important;border-top:1px solid var(--line)!important}
+.review-range-value{display:block;font-weight:650;font-size:16px;margin-top:5px}
+.review-range{position:relative;height:44px;margin:4px 0 0;--range-start:0%;--range-end:100%}
+.review-range-track{position:absolute;top:50%;left:14px;right:14px;height:6px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(to right,#dce3dd var(--range-start),var(--teal) var(--range-start),var(--teal) var(--range-end),#dce3dd var(--range-end))}
+.review-range-input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:44px;margin:0;background:transparent;pointer-events:none;touch-action:pan-y;padding:0;outline:none}
+.review-range-input::-webkit-slider-runnable-track{height:6px;background:transparent;border:0}
+.review-range-input::-moz-range-track{height:6px;background:transparent;border:0}
+.review-range-input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-11px;width:28px;height:28px;border:0;border-radius:50%;background:var(--teal);box-shadow:0 1px 4px #242e2c40;pointer-events:auto;touch-action:none;cursor:grab}
+.review-range-input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--teal);box-shadow:0 1px 4px #242e2c40;pointer-events:auto;touch-action:none;cursor:grab}
+.review-range-input:focus-visible::-webkit-slider-thumb{outline:3px solid #42a39b;outline-offset:3px}
+.review-range-input:focus-visible::-moz-range-thumb{outline:3px solid #42a39b;outline-offset:3px}
+.review-range-input:disabled{opacity:.55}
+.review-range-bounds{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:0 2px;margin-bottom:17px}
+.review-language{padding-top:10px!important;margin-top:8px!important;border-top:1px solid var(--line)!important}
+.review-start{margin-top:14px;background:var(--teal-dark);color:#fff}
+.review-start:hover{background:#194b44}
+.review-error{color:#a62f29;border:1px solid #f0c7bf;background:#fff6f4;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.55}
+.review-number:focus-visible,.review-check input:focus-visible{outline:3px solid #42a39b;outline-offset:2px}
+@media(max-width:480px){.review-custom{padding:14px 16px 16px}}

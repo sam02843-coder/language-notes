@@ -97,7 +97,7 @@ function setPendingAttempts(key,count){
 }
 function attemptTotal(key){return savedAttempts(key)+pendingAttempts(key);}
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
-let expanded=new Set(), session=null, studyUIReady=false;
+let expanded=new Set(), session=null, studyUIReady=false, randomSetupOpen=false;
 function compactSyncText(status){
  if(status.includes("기기 저장 오류"))return "기기 저장 오류";
  if(status==="동기화 완료")return "학습 기록 동기화됨";
@@ -170,7 +170,7 @@ function reconcileStudyKnown(s){
 }
 window.addEventListener("study-sync-progress",()=>{
  if(!studyUIReady||!ownerSync()||!StudySync.ready())return;
- if(!session){const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
+ if(!session){if(randomSetupOpen)return;const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
  if(session.mode!=="daily")return;
  const s=session,updated=reconcileStudyKnown(s);
  if(s.view==="list"){updateVocabularyList(s);return;}
@@ -182,16 +182,17 @@ window.addEventListener("pageshow",()=>{if(initialOwner!==ownerSync())location.r
 
 function renderHome(){
  window.languageStudyAd?.remove();
- navigation++;session=null;root.replaceChildren();
+ navigation++;session=null;randomSetupOpen=false;root.replaceChildren();
  const intro=$("div","intro intro-language");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
  const total=$("div","total"),count=$("div","total-count");append(count,$("strong","",String(totalCards())),$("span","","장 누적"));
  total.append(count);append(intro,heading,total);
  if(ownerSync()){intro.classList.add("intro-synced");intro.append(compactSyncRow());}
  root.append(intro);
  if(ownerSync()){const extra=syncExtra();if(extra)root.append(extra);}
- const random=btn("","random-button",startRandom);const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
- const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","","모든 DAY · 모든 언어에서 무작위 추출"));
- append(random,glyph,randomText,$("span","count",Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
+ const member=reviewMemberId()!==null;
+ const random=btn("","random-button",()=>member?renderRandomSetup():startRandom());const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
+ const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","",member?"복습할 어휘 수 · 학습 범위 선택":"모든 DAY · 모든 언어에서 무작위 추출"));
+ append(random,glyph,randomText,$("span","count",member?"1~30장":Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
  const section=$("div","section-title");append(section,$("h2","","DAY 목록"),$("span","",DAYS.length+"일"));root.append(section);
  const list=$("div","day-list");
  [...DAYS].sort((a,b)=>b.day-a.day).forEach(d=>{
@@ -219,16 +220,113 @@ async function startDay(day,lang,dir="normal"){
   session={mode:"daily",view:"cards",day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false};renderStudy(true);
  }catch(e){if(ticket===navigation)showError(e);}
 }
-async function startRandom(){
- const ticket=++navigation;showLoading();
+// Member-only scope selection. Never use guest completion records for a member.
+const REVIEW_TYPES=[["en","영어"],["ja","일본어"],["kanji","한자"],["es","스페인어"]];
+function reviewMemberId(){return window.StudyAuth?.currentUser()?.id??null;}
+function reviewDefaults(){
+ return {count:10,fromDay:1,toDay:DAYS.at(-1).day,types:REVIEW_TYPES.map(([type])=>type),masteredOnly:false,mode:"all",memberId:reviewMemberId()};
+}
+function reviewRefs(config){
+ if(!config)return allRefs(); // Guest uses the original ten-card review.
+ if(reviewMemberId()===null||config.memberId!==reviewMemberId())throw Error("로그인이 필요합니다.");
+ if(!Number.isInteger(config.count)||config.count<1||config.count>30)throw Error("복습할 어휘 수는 1~30 사이의 정수로 입력해 주세요.");
+ let refs=allRefs().filter(r=>r.day>=config.fromDay&&r.day<=config.toDay&&config.types.includes(r.type));
+ if(config.masteredOnly){
+  if(!ownerSync()||!StudySync.ready())throw Error("학습 기록의 잠금을 해제한 뒤 다시 시도해 주세요.");
+  const known=new Map();
+  function completed(r,dir){
+   const key=progressKey(r.day,r.lang,dir);
+   if(!known.has(key))known.set(key,readKnown(key));
+   return known.get(key).has(r.id);
+  }
+  // Spanish has two independent completion checkboxes; either one qualifies the word.
+  refs=refs.filter(r=>completed(r,"normal")||(r.type==="es"&&completed(r,"reverse")));
+ }
+ if(refs.length<config.count)throw Error(`선택한 범위에는 어휘가 ${refs.length}개뿐입니다. 복습할 어휘 수를 줄이거나 범위를 넓혀 주세요.`);
+ return refs;
+}
+function renderRandomSetup(previous=null,errorText=""){
+ if(reviewMemberId()===null){renderHome();return;}
+ const config=previous?.memberId===reviewMemberId()?previous:reviewDefaults(),latest=DAYS.at(-1).day;
+ navigation++;session=null;randomSetupOpen=true;
+ window.languageStudyAd?.remove();root.replaceChildren();
+ const layout=$("section","study review-setup");
+ const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome));layout.append(top,$("h1","","무작위 복습"));
+ const numberLabel=$("label","review-number-label","복습할 어휘 수 (1~30)"),number=$("input","review-number");
+ number.type="number";number.id="review-count";number.min="1";number.max="30";number.step="1";number.inputMode="numeric";number.value=String(config.count);
+ numberLabel.htmlFor=number.id;append(layout,numberLabel,number);
+ const choices=$("div","review-choices"),custom=$("div","review-custom");
+ custom.id="review-custom";custom.hidden=config.mode!=="custom";
+ const error=$("p","review-error",errorText);error.setAttribute("role","alert");error.hidden=!errorText;
+ function showReviewError(message){error.textContent=message;error.hidden=!message;}
+ function checkbox(text,checked){
+  const label=$("label","review-check"),input=$("input");input.type="checkbox";input.checked=checked;
+  append(label,input,$("span","",text));return {label,input};
+ }
+ const mastered=checkbox("암기한 단어만",config.mode==="custom"&&config.masteredOnly);custom.append(mastered.label);
+ const dayRange=$("fieldset","review-day-range");dayRange.append($("legend","","DAY 범위"));
+ const rangeValue=$("output","review-range-value"),range=$("div","review-range");
+ const track=$("div","review-range-track");track.setAttribute("aria-hidden","true");
+ function slider(label,value){
+  const input=$("input","review-range-input");input.type="range";input.min="1";input.max=String(latest);input.step="1";input.value=String(value);
+  input.setAttribute("aria-label",label);input.disabled=latest===1;return input;
+ }
+ const lower=slider("시작 DAY",Math.min(latest,config.fromDay)),upper=slider("종료 DAY",Math.min(latest,config.toDay));
+ lower.id="review-from-day";upper.id="review-to-day";rangeValue.setAttribute("for",lower.id+" "+upper.id);
+ function updateRange(moved){
+  let from=Number(lower.value),to=Number(upper.value);
+  if(from>to){if(moved===lower){lower.value=String(to);from=to;}else{upper.value=String(from);to=from;}}
+  rangeValue.textContent=`DAY${from} – DAY${to}`;
+  lower.setAttribute("aria-valuetext","DAY"+from);upper.setAttribute("aria-valuetext","DAY"+to);
+  range.style.setProperty("--range-start",latest===1?"0%":(from-1)/(latest-1)*100+"%");
+  range.style.setProperty("--range-end",latest===1?"100%":(to-1)/(latest-1)*100+"%");
+  // At the same endpoint keep the movable thumb above the other one.
+  lower.style.zIndex=from===to&&to===latest?"3":"1";
+  upper.style.zIndex=from===to&&to===latest?"1":"2";
+ }
+ lower.addEventListener("input",()=>{updateRange(lower);showReviewError("");});
+ upper.addEventListener("input",()=>{updateRange(upper);showReviewError("");});
+ append(range,track,lower,upper);updateRange(lower);
+ const bounds=$("div","review-range-bounds");append(bounds,$("span","","DAY1"),$("span","","DAY"+latest));
+ append(dayRange,rangeValue,range,bounds);custom.append(dayRange);
+ const language=$("fieldset","review-language");language.append($("legend","","언어"));
+ const langChecks=REVIEW_TYPES.map(([type,label])=>({type,...checkbox(label,config.mode!=="custom"||config.types.includes(type))}));
+ langChecks.forEach(c=>{language.append(c.label);c.input.addEventListener("change",()=>showReviewError(""));});custom.append(language);
+ mastered.input.addEventListener("change",()=>showReviewError(""));number.addEventListener("input",()=>showReviewError(""));
+ function launch(mode){
+  const next={...reviewDefaults(),count:Number(number.value),mode,memberId:config.memberId};
+  if(mode==="mastered")next.masteredOnly=true;
+  if(mode==="custom"){next.masteredOnly=mastered.input.checked;next.fromDay=Number(lower.value);next.toDay=Number(upper.value);next.types=langChecks.filter(c=>c.input.checked).map(c=>c.type);}
+  startRandom(next,showReviewError);
+ }
+ append(choices,btn("전 범위 무작위 복습","review-choice",()=>launch("all")),btn("학습 완료한 어휘만 복습","review-choice",()=>launch("mastered")));
+ const customButton=btn("범위 직접 선택","review-choice review-choice-custom",()=>{
+  custom.hidden=!custom.hidden;customButton.setAttribute("aria-expanded",String(!custom.hidden));showReviewError("");
+ });
+ customButton.setAttribute("aria-controls",custom.id);customButton.setAttribute("aria-expanded",String(!custom.hidden));choices.append(customButton);
+ custom.append(btn("복습 시작","review-start",()=>launch("custom")));
+ append(layout,choices,custom,error);root.append(layout);window.scrollTo(0,0);
+}
+async function startRandom(config=null,showReviewError=null){
+ let refs;
+ try{refs=reviewRefs(config);}
+ catch(e){
+  if(showReviewError)showReviewError(e.message);
+  else if(reviewMemberId()!==null)renderRandomSetup(config,e.message);
+  else renderHome();
+  return;
+ }
+ const ticket=++navigation;session=null;randomSetupOpen=!!config;showLoading();
  try{
-  const pool=await hydrate(shuffle(allRefs()).slice(0,10));if(ticket!==navigation)return;
-  session={mode:"random",lang:"random",dir:"normal",pool,known:new Set(),queue:[...pool],attempts:0,flipped:false};renderStudy(true);
- }catch(e){if(ticket===navigation)showError(e);}
+  const pool=await hydrate(shuffle(refs).slice(0,config?.count??10));if(ticket!==navigation)return;
+  if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
+  randomSetupOpen=false;
+  session={mode:"random",lang:"random",dir:"normal",pool,known:new Set(),queue:[...pool],attempts:0,flipped:false,randomConfig:config};renderStudy(true);
+ }catch(e){if(ticket===navigation){randomSetupOpen=false;showError(e);}}
 }
 function resetSession(){
  if(!session)return;
- if(session.mode==="random"){startRandom();return}
+ if(session.mode==="random"){startRandom(session.randomConfig);return}
  if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.reset(session.key);}else saveGuestAttempts(session.key,0);
  setPendingAttempts(session.key,0);
  session.known=new Set();writeKnown(session.key,session.known);session.queue=shuffle(session.pool);session.flipped=false;session.attempts=0;renderStudy();
@@ -421,7 +519,7 @@ function renderStudy(scroll=false){
  const layout=$("section","study deck-"+s.lang);
  const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome),$("span","header-sub",s.mode==="daily"?"DAY "+s.day+" · "+dateLabel(DAYS.find(d=>d.day===s.day).date):"무작위 복습"));layout.append(top);
  const heading=$("div","study-heading");heading.append($("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short));
- const guidance=$("p","",s.mode==="random"?"이번 10장만 학습하며 암기 기록은 저장하지 않습니다.":s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다.");
+ const guidance=$("p","",s.mode==="random"?`이번 ${s.pool.length}장만 학습하며 암기 기록은 저장하지 않습니다.`:s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다.");
  if(s.mode==="daily"&&ownerSync()){
   const row=$("div","study-guidance"),status=$("span","sync-status study-sync-status",studySyncText(StudySync.status()));
   status.setAttribute("role","status");status.title=StudySync.status();append(row,guidance,status);heading.append(row);
@@ -448,7 +546,7 @@ function renderStudy(scroll=false){
  }else{
   const doneBox=$("div","done");append(doneBox,$("div","done-icon","✓"),$("h2","","암기 완료!"),$("p","",`${total}장을 모두 암기했어요.`));
   if(s.mode==="random")doneBox.append($("p","","이번 복습 내용은 저장되지 않습니다."));
-  const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?"새 카드 10장":"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions,$("p","total-attempts",`총 ${s.attempts}회 시도`));layout.append(doneBox);
+  const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?`새 카드 ${s.randomConfig?.count??10}장`:"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions,$("p","total-attempts",`총 ${s.attempts}회 시도`));layout.append(doneBox);
  }
  root.append(layout);
  if(s.queue.length){
