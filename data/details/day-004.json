@@ -80,6 +80,10 @@
     "authority": {
       "example": "A green belt is a planning instrument through which a planning authority designates protected open land around an existing built-up area to limit outward construction and preserve the separation between settlements.",
       "translation": "그린벨트(개발제한구역)는 계획 당국이 기존 시가지 주변의 개방 공간을 보호 구역으로 지정하여 외곽 개발을 제한하고 취락 간 분리를 유지하는 도시계획 수단이다."
+    },
+    "characteristic": {
+      "example": "A functional region is delineated using actual patterns of travel and service use, rather than a common characteristic shared uniformly across the territory.",
+      "translation": "기능 문화지역은 전역에 균일하게 나타나는 공통 특성이 아니라 실제 이동 및 서비스 이용 양상을 기준으로 경계를 설정한다."
     }
   },
   "es": {
