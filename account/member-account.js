@@ -10,15 +10,7 @@ for(const [kind,id] of [["geography","geo"],["geomorphology","geomorph"]]){
 if(!standard)$("quiz-stats").hidden=true;
 let gradeKey=null,busy=false,statsVersion=0;
 const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??"";return e;};
-const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
-async function decryptGeomorph(r,kind,key,day){
- if(r.day!==day||r.kind!==kind)throw Error("result mismatch");
- const raw=new Uint8Array(await crypto.subtle.decrypt({name:"RSA-OAEP"},key,unb64(r.wrapped)));
- try{const aes=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
- const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(r.iv),additionalData:new TextEncoder().encode("member-geomorph-v1:"+user.id+":"+day+":"+kind)},aes,unb64(r.data));
- return JSON.parse(new TextDecoder().decode(plain));
- }finally{raw.fill(0);}
-}
+const decryptGeomorph=(r,kind,key,day)=>StudyMembers.decryptGeomorphGrade(r,key,kind,day);
 function showGrades(content,title,path,labels,grades){
  const section=make("section"),heading=make("h3",title);section.append(heading);content.append(section);
  if(!grades.length){const empty=make("p","아직 채점된 퀴즈가 없습니다.");empty.className="account-muted";section.append(empty);return;}
