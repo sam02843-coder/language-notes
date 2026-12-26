@@ -16,14 +16,13 @@ window.QuizReview=(()=>{
   function assert(){if(!allowed(role())||identity(role())!==id||role().role!==u.role)throw Error("로그인 상태가 변경되었습니다.");}
   async function credentials(promptUser=false){assert();key=key||await StudySync.draftCredentials();if(!key?.encryption&&promptUser)key=await QuizDraft.passwordDialog();if(!key?.encryption)throw Error("비밀번호 확인이 필요합니다.");assert();return key;}
   async function request(url,method="GET",payload,promptUser=false){
-   assert();let data;
-   if(admin){
-    await credentials(promptUser);
-    const body=payload===undefined?"":JSON.stringify(payload),headers=await K.signedHeaders(key.auth,method,url,body);
-    const r=await fetch(STUDY_SYNC_ENDPOINT+url,{method,headers,body:payload===undefined?undefined:body,cache:"no-store",credentials:"omit"});
-    data=await r.json();if(!r.ok){const e=Error(data.error||"연결 오류");e.status=r.status;e.day=data.day;throw e;}
-   }else data=await StudyMembers.api(url,method,payload);
-   assert();return data;
+   assert();const body=payload===undefined?"":JSON.stringify(payload);
+   let headers;if(admin){await credentials(promptUser);headers=await K.signedHeaders(key.auth,method,url,body);}
+   else{headers={"Content-Type":"application/json",Authorization:"Bearer "+StudyMembers.session()?.token};}
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+   try{const r=await fetch(STUDY_SYNC_ENDPOINT+url,{method,headers,body:payload===undefined?undefined:body,cache:"no-store",credentials:"omit",signal:controller.signal});
+    const data=await r.json();if(!r.ok){const e=Error(data.error||"연결 오류");e.status=r.status;e.day=data.day;throw e;}assert();return data;
+   }finally{clearTimeout(timeout);}
   }
   async function cryptAAD(kind,generation,revision,data,encrypting,promptUser=true){
    await credentials(promptUser);const aad=enc.encode("study-quiz-review-v1\n"+id+"\n"+scope+"\n"+slot+"\n"+generation+"\n"+kind+"\n"+revision);
@@ -32,9 +31,9 @@ window.QuizReview=(()=>{
   }
   const read=(promptUser=false)=>request(path,"GET",undefined,promptUser);
   const decrypt=(kind,record,promptUser=true)=>record[kind]?cryptAAD(kind,record.generation,record[kind].revision,record[kind],false,promptUser):Promise.resolve(null);
-  async function write(kind,record,value){
-   const cipher=await cryptAAD(kind,record.generation,record.revision+1,value,true);
-   return (await request(path+"/"+kind,"PUT",{generation:record.generation,expectedRevision:record.revision,...cipher},true)).record;
+  async function write(kind,record,value,promptUser=true){
+   const cipher=await cryptAAD(kind,record.generation,record.revision+1,value,true,promptUser);
+   return (await request(path+"/"+kind,"PUT",{generation:record.generation,expectedRevision:record.revision,...cipher},promptUser)).record;
   }
   return {scope,slot,admin,id,prefix,path,read,write,decrypt,credentials,request,cryptAAD};
  }
@@ -67,16 +66,42 @@ window.QuizReview=(()=>{
   const c=context(scope,slot),hash=location.hash;let record;
   try{record=(await c.read(true)).record;}catch(e){if(e.status===404&&legacy)return false;throw e;}
   if(!record){location.hash="";return true;}
-  const qs=await questions(scope,record.refs),saved=await c.decrypt("draft",record);if(location.hash!==hash)return true;
-  let a=normal(scope,saved?.answers||(!record.result&&legacy?legacy.answers:null),qs.length,c.admin),busy=false;
+  const qs=await questions(scope,record.refs),saved=await c.decrypt("draft",record);await c.credentials(true);if(location.hash!==hash)return true;
+  // A failed network save leaves an encrypted, account- and generation-bound fallback on this device.
+  const localKey="quiz-review-local:v1:"+c.id+":"+scope+":"+slot+":"+record.generation;
+  const readLocal=()=>{try{return localStorage.getItem(localKey);}catch{return null;}};
+  function clearLocal(expected){try{if(readLocal()===expected)localStorage.removeItem(localKey);}catch{}}
+  let cached=readLocal(),recovered=null;
+  if(cached){try{const row=JSON.parse(cached);
+    if(row.generation===record.generation&&Number.isSafeInteger(row.revision)&&row.revision>=0){
+     const value=await c.cryptAAD("local-draft",row.generation,row.revision,row,false,false);
+     if(Array.isArray(value.answers)&&value.answers.length===qs.length){
+      const restored=normal(scope,value.answers,qs.length,c.admin),server=normal(scope,saved?.answers,qs.length,c.admin);
+      if(saved&&JSON.stringify(restored)===JSON.stringify(server))clearLocal(cached);
+      else if(row.revision===record.revision||confirm("이 기기의 복습 임시 답안과 서버 기록이 다릅니다. 기기에 저장된 답안을 이어서 풀까요?"))recovered=restored;
+      else clearLocal(cached);
+     }
+    }
+   }catch{/* A damaged local fallback cannot replace the server draft. */}}
+  if(location.hash!==hash)return true;
+  let a=normal(scope,recovered||saved?.answers||(!record.result&&legacy?legacy.answers:null),qs.length,c.admin),busy=false;
+  const initialDirty=!!recovered||(!saved&&!record.result&&Array.isArray(legacy?.answers));
   const random=slot==="random",title=random?"무작위 복습 퀴즈":"DAY "+slot.slice(6)+" 다시 풀기",total=scope==="geography"?qs.length*5:100;
-  app.innerHTML=crumb+QuizDraft.heading(title,qs.length+"문항 · "+total+"점","복습 모드")+'<p class="muted">복습 성적은 최초 성적과 별도로 암호화 저장됩니다. 답안 임시저장을 누르면 다른 기기에서 이어 풀 수 있습니다.</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="review-count"></strong></div><div class="progress-track"><div id="review-fill" class="progress-fill"></div></div></div><form id="review-form"><section class="quiz-section">'+qs.map((q,i)=>questionHtml(q,i,a[i],c.admin,legacy?.decoratePrompt)).join("")+'</section><div class="submit-panel"><button class="quiz-button primary" type="submit">복습 답안 제출</button><p id="review-status" role="status"></p></div></form>'+(legacy?.vocabPanel?.()||"");
+  app.innerHTML=crumb+QuizDraft.heading(title,qs.length+"문항 · "+total+"점","복습 모드")+'<p class="muted">복습 성적은 최초 성적과 별도로 암호화 저장됩니다. 답안은 60초마다, 회차 목록으로 돌아갈 때 자동 임시저장됩니다.</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="review-count"></strong></div><div class="progress-track"><div id="review-fill" class="progress-fill"></div></div></div><form id="review-form"><section class="quiz-section">'+qs.map((q,i)=>questionHtml(q,i,a[i],c.admin,legacy?.decoratePrompt)).join("")+'</section><div class="submit-panel"><button class="quiz-button primary" type="submit">복습 답안 제출</button><p id="review-status" role="status"></p></div></form>'+(legacy?.vocabPanel?.()||"");
   const form=app.querySelector("#review-form"),save=app.querySelector("#quiz-draft-save"),status=app.querySelector("#review-status"),submit=form.querySelector('button[type="submit"]');
   legacy?.attachVocab?.(form);
   const progress=()=>{const n=a.filter(x=>x.answer?.trim()||x.ko?.trim()||x.en?.trim()).length;app.querySelector("#review-count").textContent=n+"/"+qs.length+"문항";app.querySelector("#review-fill").style.width=(100*n/qs.length)+"%";};
   const setBusy=value=>{busy=value;save.disabled=value;submit.disabled=value;};
   const clearLegacy=()=>{try{legacy?.clear?.();}catch{}};
-  const persist=async()=>{record=await c.write("draft",record,{answers:a});clearLegacy();};
+  const persist=async(snapshot,manual=false)=>{
+   let localSaved=false,stored=null;const previousLocal=readLocal();
+   try{
+    const cipher=await c.cryptAAD("local-draft",record.generation,record.revision,{answers:snapshot},true,manual);
+    stored=JSON.stringify({generation:record.generation,revision:record.revision,...cipher});localStorage.setItem(localKey,stored);localSaved=true;
+   }catch{/* Try the encrypted server save even if device storage is unavailable. */}
+   try{record=await c.write("draft",record,{answers:snapshot},manual);clearLegacy();clearLocal(stored||previousLocal);return {safe:true,synced:true};}
+   catch(e){return {safe:localSaved,synced:false,message:(localSaved?"이 기기에 암호화된 복습 답안을 저장했습니다. ":"복습 답안을 저장하지 못했습니다. ")+errMsg(e)};}
+  };
   const grade=async()=>{
    const attempted=new Set();
    for(;;){try{return (await c.request(c.path+"/grade","POST",{generation:record.generation,expectedRevision:record.revision,answers:a},true)).rows;}
@@ -93,18 +118,18 @@ window.QuizReview=(()=>{
    const minimal=rows.map((r,i)=>qs[i].type==="dual"?{day:r.day,index:r.index,ko:r.ko,en:r.en,koScore:r.koScore,enScore:r.enScore,...(c.admin?{method:a[i].method}:{})}:{day:r.day,index:r.index,answer:r.answer,score:r.score===null?criteria[i].reduce((n,x)=>n+x,0):r.score,...(r.score===null?{criteria:criteria[i]}:{}),...(c.admin?{method:a[i].method}:{})});
    const score=minimal.reduce((n,r)=>n+(r.score??(r.koScore+r.enScore)),0);
    record=await c.write("result",record,{rows:minimal,score,total,completedAt:new Date().toISOString()});
-   clearLegacy();
+   autosave.finish();clearLegacy();
    if(location.hash!==hash)return;
    if(random){alert("복습 채점 결과를 저장했습니다. "+score+" / "+total+"점");location.hash="";}else location.hash="day-"+slot.slice(6)+"/result";
   }
   function selfgrade(rows){
    const essay=rows.map((r,i)=>({r,i})).filter(x=>Array.isArray(x.r.rubric));
    form.innerHTML='<section class="submit-panel"><h2>서술형 자기 채점</h2><p>모범답안과 배점 기준을 확인해 점수를 선택하세요. 저장하면 복습 성적이 갱신됩니다.</p>'+essay.map(({r,i})=>'<details class="grade-item" open><summary>Q'+(i+1)+'. 서술형</summary><div class="grade-body"><div><span class="grade-label">작성 답안</span>'+esc(r.answer||"미응답")+'</div><div class="grade-answer"><span class="grade-label">모범 답안</span>'+esc(r.correct)+'</div>'+r.rubric.map((c,j)=>'<label class="geomorph-rubric">'+esc(c.label)+' ('+c.max+'점)<br><select required data-essay="'+i+'" data-criterion="'+j+'"><option value="">점수 선택</option>'+Array.from({length:c.max+1},(_,s)=>'<option value="'+s+'">'+s+'점</option>').join("")+'</select></label>').join("")+'</div></details>').join("")+'<button class="quiz-button primary" type="submit">자기 채점 결과 저장</button><p role="status" id="review-self-status"></p></section>';
-   save.hidden=true;form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector("button"),msg=form.querySelector("#review-self-status");if(b.disabled)return;b.disabled=true;msg.textContent="암호화 저장 중…";try{const scores={};for(const {i,r} of essay)scores[i]=r.rubric.map(()=>0);for(const el of form.querySelectorAll("select")){if(el.value==="")throw Error("점수를 선택해주세요.");scores[Number(el.dataset.essay)][Number(el.dataset.criterion)]=Number(el.value);}await finish(rows,scores);}catch(e){msg.textContent=errMsg(e);b.disabled=false;}};
+   autosave.finish();save.hidden=true;form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector("button"),msg=form.querySelector("#review-self-status");if(b.disabled)return;b.disabled=true;msg.textContent="암호화 저장 중…";try{const scores={};for(const {i,r} of essay)scores[i]=r.rubric.map(()=>0);for(const el of form.querySelectorAll("select")){if(el.value==="")throw Error("점수를 선택해주세요.");scores[Number(el.dataset.essay)][Number(el.dataset.criterion)]=Number(el.value);}await finish(rows,scores);}catch(e){msg.textContent=errMsg(e);b.disabled=false;}};
   }
   form.oninput=e=>{const i=Number(e.target.dataset.i),k=e.target.dataset.k;if(!a[i]||!Object.hasOwn(a[i],k))return;a[i][k]=e.target.value;progress();};
-  save.onclick=async()=>{if(busy)return;setBusy(true);save.textContent="저장 중… ↻";try{await persist();save.textContent="임시저장 완료 ↻";status.textContent="암호화된 답안을 서버에 저장했습니다.";}catch(e){save.textContent="답안 임시저장 ↻";status.textContent=errMsg(e);}finally{setBusy(false);}};
-  form.onsubmit=async e=>{e.preventDefault();if(busy||!confirm("복습 답안을 제출할까요? 기존 최초 성적은 변경되지 않습니다."))return;setBusy(true);status.textContent="채점 중…";try{await persist();const rows=await grade();if(rows.some(r=>r.score===null)){selfgrade(rows);return;}await finish(rows,{});}catch(e){status.textContent=errMsg(e);}finally{setBusy(false);}};
+  const autosave=QuizDraft.track({button:save,form,read:()=>a,persist,initialDirty});
+  form.onsubmit=async e=>{e.preventDefault();if(busy||!confirm("복습 답안을 제출할까요? 기존 최초 성적은 변경되지 않습니다."))return;setBusy(true);status.textContent="채점 중…";try{await autosave.pause();const saved=await persist(JSON.parse(JSON.stringify(a)),true);if(!saved.synced){status.textContent=saved.message;return;}const rows=await grade();if(rows.some(r=>r.score===null)){selfgrade(rows);return;}await finish(rows,{});}catch(e){status.textContent=errMsg(e);}finally{autosave.resume();setBusy(false);}};
   progress();window.scrollTo(0,0);return true;
  }
  function injectHome(scope,app){
