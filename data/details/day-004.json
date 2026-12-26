@@ -1,0 +1,78 @@
+{
+  "day": 4,
+  "en": {
+    "adjoining": {
+      "example": "An alluvial fan forms at the outlet of a mountain valley as gravel and sand spread outward across the adjoining plain when a stream loses transport capacity.",
+      "translation": "선상지는 산지 계곡의 출구에서 하천의 운반력이 감소하여 자갈과 모래가 인접한 평야로 부채꼴로 퍼져 쌓일 때 형성된다."
+    },
+    "gradient": {
+      "example": "An alluvial fan develops where a stream loses transport capacity as its gradient decreases at the outlet of a mountain valley, depositing sediment across the adjoining plain.",
+      "translation": "선상지는 산지 계곡의 출구에서 하천의 경사도가 감소해 운반력이 약해지고 인접한 평야에 퇴적물을 쌓을 때 형성된다."
+    },
+    "longitudinal": {
+      "example": "A knickpoint is a sudden break in the longitudinal profile of a river that creates a locally steep section and may migrate upstream as erosion continues.",
+      "translation": "천이점은 하천의 종단면에서 경사가 급변하여 국지적으로 급경사 구간이 나타나는 지점으로, 침식이 계속되면서 상류로 이동할 수 있다."
+    },
+    "impermeable": {
+      "example": "Solifluction, more specifically gelifluction in this setting, occurs when water-saturated soil slowly moves downslope over impermeable frozen ground during the thawing season.",
+      "translation": "토양유동(이 경우 구체적으로 젤리플럭션)은 융해기에 물로 포화된 토양이 불투수성 동결 지반 위를 따라 사면 아래로 천천히 이동하는 현상이다."
+    },
+    "margin": {
+      "example": "A polje is a large enclosed depression in a limestone region with steep margins and a broad, relatively flat floor, where streams may disappear into underground drainage channels.",
+      "translation": "폴리에는 석회암 지역에 발달하는 급경사의 가장자리와 넓고 비교적 평탄한 바닥을 갖는 대규모 폐쇄 와지로, 하천이 지하 배수로로 사라지기도 한다."
+    },
+    "unsaturated": {
+      "example": "Adiabatic warming occurs when an unsaturated air parcel sinks into an environment of higher pressure, decreasing in volume and rising in temperature without exchanging heat with its surroundings.",
+      "translation": "단열 가열은 불포화 공기 덩어리가 기압이 더 높은 환경으로 하강해 주변과 열을 교환하지 않으면서 부피가 감소하고 기온이 상승하는 과정이다."
+    },
+    "condense": {
+      "example": "Orographic precipitation occurs when moist air is forced to ascend the windward slope of a mountain, where it cools, condenses and produces rain or snow.",
+      "translation": "지형성 강수는 습윤 공기가 산지의 바람받이 사면을 강제로 상승하면서 냉각·응결하여 비나 눈을 내릴 때 발생한다."
+    },
+    "saturation": {
+      "example": "Relative humidity expresses the actual water vapor pressure as a percentage of the saturation vapor pressure at the same temperature.",
+      "translation": "상대습도는 실제 수증기압을 동일한 기온에서의 포화 수증기압에 대한 백분율로 나타낸 값이다."
+    },
+    "adjacent": {
+      "example": "A land breeze develops after sunset when land cools more rapidly than the adjacent sea, causing a local wind to blow from land toward sea.",
+      "translation": "육풍은 일몰 후 육지가 인접한 바다보다 빠르게 냉각되어 육지에서 바다 방향으로 국지적인 바람이 불 때 발생한다."
+    },
+    "infrastructure": {
+      "example": "Urbanization economies arise when firms from many different industries benefit from a large city's shared labor market, specialized business services and infrastructure rather than from the concentration of their own industry alone.",
+      "translation": "도시화 경제는 다양한 산업의 기업들이 동일 산업의 집적에만 의존하지 않고 대도시의 공동 노동시장, 전문 사업 서비스 및 기반 시설을 이용하여 이익을 얻는 외부 경제이다."
+    },
+    "distributor": {
+      "example": "Horizontal integration occurs when two firms producing similar goods at the same stage of production merge into a single company, rather than acquiring a supplier or distributor.",
+      "translation": "수평적 통합은 공급업체나 유통업체를 인수하는 대신 동일한 생산 단계에서 유사한 상품을 생산하는 두 기업이 하나의 기업으로 합병하는 것을 말한다."
+    },
+    "cognitively": {
+      "example": "Related variety refers to the diversity of cognitively connected industries whose distinct but overlapping technological and knowledge bases allow them to exchange ideas and learn from one another.",
+      "translation": "연관 다양성은 서로 구별되지만 중첩되는 기술 및 지식 기반을 통해 아이디어를 교환하고 상호 학습할 수 있는 인지적으로 연결된 산업들의 다양성을 의미한다."
+    },
+    "dominant": {
+      "example": "In urban ecology, succession refers to the gradual replacement of a neighborhood's original dominant social group by a newly arrived group, rather than the initial entry of the newcomers.",
+      "translation": "도시생태학에서 천이는 새로운 집단의 최초 진입이 아니라, 그 집단이 근린 지역의 기존 지배적 사회집단을 점진적으로 대체하는 과정을 의미한다."
+    },
+    "inadequate": {
+      "example": "The spatial mismatch hypothesis explains why low-income workers who remain in inner-city neighborhoods may face employment disadvantages when suburban jobs are increasingly concentrated in locations to which they have inadequate access.",
+      "translation": "공간적 불일치 가설은 일자리가 교외에 집중되지만 도심 지역에 남아 있는 저소득 노동자들이 해당 일자리에 대한 접근성이 불충분하여 고용상의 불이익을 겪는 이유를 설명한다."
+    },
+    "disadvantage": {
+      "example": "The spatial mismatch hypothesis attributes the employment disadvantages of low-income inner-city workers to their geographical separation from employment opportunities increasingly concentrated in suburban locations.",
+      "translation": "공간적 불일치 가설은 도심의 저소득 노동자들이 겪는 고용상의 불이익을 교외에 집중되는 취업 기회와 이들의 지리적 분리에서 비롯된 것으로 설명한다."
+    },
+    "designate": {
+      "example": "A green belt is a planning instrument through which a planning authority designates a belt of protected open land around an existing built-up area to limit outward construction and preserve separation between settlements.",
+      "translation": "그린벨트(개발제한구역)는 계획 당국이 기존 시가지 주변에 보호되는 개방 공간의 띠를 지정하여 외곽 개발을 제한하고 취락 사이의 분리를 유지하는 도시계획 수단이다."
+    },
+    "delineate": {
+      "example": "A functional region is delineated using actual patterns of travel and service use linking a central market town to surrounding villages, rather than a characteristic shared uniformly across the territory.",
+      "translation": "기능 문화지역은 전역에 균일하게 나타나는 공통 특성이 아니라 중심 시장 도시와 주변 마을을 연결하는 실제 이동 및 서비스 이용 양상을 기준으로 경계가 설정된다."
+    },
+    "agricultural": {
+      "example": "A cultural landscape consists of visible settlement patterns, buildings, agricultural fields and other human modifications that reflect the interaction of a society with its physical environment.",
+      "translation": "문화경관은 사회와 자연환경의 상호작용을 반영하는 가시적인 취락 형태, 건물, 농경지 및 그 밖의 인간에 의한 환경 변형으로 구성된다."
+    }
+  },
+  "es": {}
+}
