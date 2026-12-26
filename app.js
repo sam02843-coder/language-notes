@@ -318,10 +318,13 @@ async function startRandom(config=null,showReviewError=null){
  }
  const ticket=++navigation;session=null;randomSetupOpen=!!config;showLoading();
  try{
-  const pool=await hydrate(shuffle(refs).slice(0,config?.count??10));if(ticket!==navigation)return;
+  const selected=shuffle(refs).slice(0,config?.count??10);
+  const detailDays=config?[...new Set(selected.filter(c=>c.type==="en"||c.type==="es").map(c=>c.day))]:[];
+  const [pool,detailEntries]=await Promise.all([hydrate(selected),Promise.all(detailDays.map(async day=>[day,await getWordDetails(day)]))]);
+  if(ticket!==navigation)return;
   if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
   randomSetupOpen=false;
-  session={mode:"random",lang:"random",dir:"normal",pool,known:new Set(),queue:[...pool],attempts:0,flipped:false,randomConfig:config};renderStudy(true);
+  session={mode:"random",view:"cards",lang:"random",dir:"normal",pool,detailsByDay:new Map(detailEntries),known:new Set(),queue:[...pool],attempts:0,flipped:false,randomConfig:config};renderStudy(true);
  }catch(e){if(ticket===navigation){randomSetupOpen=false;showError(e);}}
 }
 function resetSession(){
@@ -497,8 +500,34 @@ function renderVocabularyList(s){
  }else for(const card of s.pool)list.append(vocabularyRow(s,card,knownByDir));
  return list;
 }
+function memberRandom(s){return s.mode==="random"&&!!s.randomConfig&&reviewMemberId()!==null&&s.randomConfig.memberId===reviewMemberId();}
+function setRandomVocabularyKnown(s,card,value){
+ if(session!==s||s.view!=="list"||!memberRandom(s))return;
+ if(value){s.known.add(card.id);s.queue=s.queue.filter(c=>c.id!==card.id);}
+ else{s.known.delete(card.id);if(!s.queue.some(c=>c.id===card.id))s.queue.push(card);}
+ s.flipped=false;updateStudyProgress(s);
+}
+function renderRandomVocabularyList(s){
+ const list=$("section","vocab-list");list.setAttribute("aria-label","무작위 복습 단어 목록");
+ const header=$("div","vocab-row vocab-header");append(header,$("span","","단어 · 뜻 · 예문"),$("span","vocab-col-heading","암기 완료"));list.append(header);
+ const labels={en:"영어",ja:"일본어",kanji:"한자",es:"스페인어"};
+ for(const card of s.pool){
+  const row=$("div","vocab-row"),content=vocabularyText(card,s.detailsByDay.get(card.day));
+  const origin=$("span","vocab-reading","DAY "+card.day+" · "+labels[card.type]);
+  content.prepend(origin);
+  const cell=$("label","vocab-check"),input=$("input");input.type="checkbox";input.checked=s.known.has(card.id);
+  input.setAttribute("aria-label","DAY "+card.day+" · "+card.data[0]+" · 이번 복습 암기 완료");
+  input.addEventListener("change",()=>setRandomVocabularyKnown(s,card,input.checked));
+  cell.append(input);append(row,content,cell);list.append(row);
+ }
+ return list;
+}
 function selectStudyView(s,view,dir=s.dir){
  if(session!==s)return;
+ if(s.mode==="random"){
+  if(!memberRandom(s)||s.view===view)return;
+  s.view=view;s.flipped=false;renderStudy();return;
+ }
  if(view==="cards"&&dir!==s.dir){startDay(s.day,s.lang,dir);return;}
  if(s.view===view)return;
  s.view=view;s.flipped=false;reconcileStudyKnown(s);renderStudy();
@@ -532,10 +561,10 @@ function renderStudy(scroll=false){
  if(s.lang==="es"&&s.view==="list")count.append($("small","progress-scope",directionLabel(s.dir)+" 기준"));
  append(progress,count,remaining);
  const track=$("div","progress-track");track.id="study-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","암기 진행률");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(total));track.setAttribute("aria-valuenow",String(done));const fill=$("div","progress-fill");fill.id="study-fill";fill.style.width=(total?done/total*100:0)+"%";track.append(fill);append(layout,progress,track);
- if(s.mode==="daily"){
+ if(s.mode==="daily"||memberRandom(s)){
   layout.append(studyModes(s));
   if(s.view==="list"){
-   layout.append(renderVocabularyList(s));root.append(layout);window.languageStudyAd?.remove();if(scroll)window.scrollTo(0,0);return;
+   layout.append(s.mode==="random"?renderRandomVocabularyList(s):renderVocabularyList(s));root.append(layout);window.languageStudyAd?.remove();if(scroll)window.scrollTo(0,0);return;
   }
  }
  if(s.queue.length){
