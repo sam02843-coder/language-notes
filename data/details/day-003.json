@@ -3,91 +3,113 @@
   "en": {
     "coarse": {
       "example": "An alluvial fan forms where a river deposits coarse sediment as it emerges from a narrow mountain valley onto a broad plain.",
-      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오면서 입자가 굵은 퇴적물을 쌓는 곳에 형성된다."
+      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오면서 입자가 굵은 퇴적물을 쌓는 곳에 형성된다.",
+      "etymology": "중세 영어 cors (일상적인)에서 유래한 것으로 추정; 거친 일상복의 질감에서 뜻이 발전."
     },
     "accumulation": {
       "example": "An alluvial fan is a fan-shaped accumulation of sediment deposited where a river emerges from a narrow mountain valley onto a broad plain.",
-      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오는 곳에 퇴적물이 부채꼴로 집적된 지형이다."
+      "translation": "선상지는 하천이 좁은 산지 계곡을 벗어나 넓은 평야로 나오는 곳에 퇴적물이 부채꼴로 집적된 지형이다.",
+      "etymology": "라틴어 ad- (쪽으로) + cumulus (더미) → accumulate + -ion (축적)."
     },
     "denote": {
       "example": "Net terrestrial radiation denotes the difference between the longwave energy emitted by the ground and the downward longwave energy received from the atmosphere.",
-      "translation": "유효복사는 지표가 방출하는 장파복사 에너지와 대기로부터 받는 하향 장파복사 에너지의 차이를 나타낸다."
+      "translation": "유효복사는 지표가 방출하는 장파복사 에너지와 대기로부터 받는 하향 장파복사 에너지의 차이를 나타낸다.",
+      "etymology": "라틴어 de- (자세히) + notare (표시하다) → 뜻을 표시하다."
     },
     "descend": {
       "example": "Adiabatic warming occurs when air descends within a high-pressure system and warms through compression without exchanging heat with its surroundings.",
-      "translation": "단열 가열은 고기압계 내에서 공기가 하강하며 주변과 열을 교환하지 않고 압축되어 기온이 상승할 때 발생한다."
+      "translation": "단열 가열은 고기압계 내에서 공기가 하강하며 주변과 열을 교환하지 않고 압축되어 기온이 상승할 때 발생한다.",
+      "etymology": "라틴어 de- (아래로) + scandere (오르다) → 내려가다."
     },
     "equator": {
       "example": "The Coriolis force causes an apparent deflection of moving air due to Earth's rotation; it is zero at the equator and increases in magnitude toward the poles.",
-      "translation": "코리올리 힘은 지구 자전으로 이동하는 공기에 겉보기 편향을 일으키며, 적도에서 0이고 극으로 갈수록 그 크기가 증가한다."
+      "translation": "코리올리 힘은 지구 자전으로 이동하는 공기에 겉보기 편향을 일으키며, 적도에서 0이고 극으로 갈수록 그 크기가 증가한다.",
+      "etymology": "라틴어 aequare (같게 하다), aequus (같은) → 지구를 두 반구로 나누는 선."
     },
     "institutional": {
       "example": "Institutional thickness describes an institutional environment in which a regional economy benefits from a strong presence of organizations, extensive cooperation and shared norms.",
-      "translation": "제도적 밀집은 다수의 조직, 활발한 협력 및 공유된 규범으로 인해 지역 경제가 이익을 얻는 제도적 환경을 설명하는 개념이다."
+      "translation": "제도적 밀집은 다수의 조직, 활발한 협력 및 공유된 규범으로 인해 지역 경제가 이익을 얻는 제도적 환경을 설명하는 개념이다.",
+      "etymology": "라틴어 instituere (세우다, 정하다), in- + statuere (세우다) → institution + -al."
     },
     "interaction": {
       "example": "A functional region is organized around a central node and defined by flows and interactions linking surrounding places to that node.",
-      "translation": "기능 문화지역은 중심 결절점을 중심으로 조직되며, 주변 장소들과 그 결절점을 연결하는 흐름과 상호작용으로 규정된다."
+      "translation": "기능 문화지역은 중심 결절점을 중심으로 조직되며, 주변 장소들과 그 결절점을 연결하는 흐름과 상호작용으로 규정된다.",
+      "etymology": "inter- (사이에) + action (행위, 라틴어 agere '행하다') → 상호 작용."
     },
     "norm": {
       "example": "Institutional thickness is characterized by a strong presence of organizations, extensive interaction among them, shared norms and a common sense of purpose.",
-      "translation": "제도적 밀집은 다수의 조직, 조직 간 활발한 상호작용, 공유된 규범 및 공통의 목적의식을 특징으로 한다."
+      "translation": "제도적 밀집은 다수의 조직, 조직 간 활발한 상호작용, 공유된 규범 및 공통의 목적의식을 특징으로 한다.",
+      "etymology": "라틴어 norma (직각자, 기준) → 규범·표준."
     },
     "trajectory": {
       "example": "Path dependence occurs when a firm's present location choices are constrained by earlier decisions and accumulated investments, even when alternative development trajectories become available.",
-      "translation": "경로 의존성은 대안적 발전 경로가 나타나더라도 기업의 현재 입지 선택이 과거의 결정과 누적된 투자에 의해 제약되는 현상이다."
+      "translation": "경로 의존성은 대안적 발전 경로가 나타나더라도 기업의 현재 입지 선택이 과거의 결정과 누적된 투자에 의해 제약되는 현상이다.",
+      "etymology": "라틴어 traicere (가로질러 던지다), trans- (가로질러) + iacere (던지다) → 궤적."
     },
     "asset": {
       "example": "Foreign direct investment occurs when a company purchases or establishes productive assets abroad in order to exercise lasting influence over their management.",
-      "translation": "해외 직접 투자는 기업이 생산 자산의 경영에 지속적인 영향력을 행사하기 위해 해외에서 해당 자산을 매입하거나 조성하는 투자이다."
+      "translation": "해외 직접 투자는 기업이 생산 자산의 경영에 지속적인 영향력을 행사하기 위해 해외에서 해당 자산을 매입하거나 조성하는 투자이다.",
+      "etymology": "고프랑스어 assez (충분히), 라틴어 ad (까지) + satis (충분한) → 채무를 갚을 재산."
     },
     "illustrate": {
       "example": "A change in statistical relationships when the same small spatial units are aggregated into different larger zones while the number of zones remains constant illustrates the zoning effect of the modifiable areal unit problem.",
-      "translation": "동일한 소규모 공간 단위를 서로 다른 대규모 구역으로 통합할 때 구역 수가 일정함에도 통계적 관계가 달라지는 현상은 가변적 공간 단위 문제의 구획 효과를 보여준다."
+      "translation": "동일한 소규모 공간 단위를 서로 다른 대규모 구역으로 통합할 때 구역 수가 일정함에도 통계적 관계가 달라지는 현상은 가변적 공간 단위 문제의 구획 효과를 보여준다.",
+      "etymology": "라틴어 illustrare (밝히다), in- + lustrare (비추다) → 설명을 명확히 하다."
     },
     "hinterland": {
       "example": "Counterurbanization refers to the movement of population from large metropolitan areas to small towns and rural areas outside their commuting hinterlands.",
-      "translation": "역도시화는 대도시권에서 그 통근 배후지 밖의 소도시와 농촌 지역으로 인구가 이동하는 현상을 의미한다."
+      "translation": "역도시화는 대도시권에서 그 통근 배후지 밖의 소도시와 농촌 지역으로 인구가 이동하는 현상을 의미한다.",
+      "etymology": "독일어 hinter (뒤에) + Land (땅) → 배후지."
     },
     "low-density": {
       "example": "Urban sprawl is the outward spread of housing and commercial development from a city in a low-density, land-consuming pattern.",
-      "translation": "도시 스프롤은 주거 및 상업 개발이 도시로부터 저밀도이고 토지를 많이 소모하는 양상으로 외곽으로 확산되는 현상이다."
+      "translation": "도시 스프롤은 주거 및 상업 개발이 도시로부터 저밀도이고 토지를 많이 소모하는 양상으로 외곽으로 확산되는 현상이다.",
+      "etymology": "low (낮은) + density (밀도, 라틴어 densus '빽빽한')의 합성어."
     },
     "land-consuming": {
       "example": "Urban sprawl occurs when housing and commercial development spread outward from a city in a low-density, land-consuming pattern.",
-      "translation": "도시 스프롤은 주거 및 상업 개발이 저밀도이고 토지를 많이 소모하는 양상으로 도시 외곽으로 확산될 때 나타난다."
+      "translation": "도시 스프롤은 주거 및 상업 개발이 저밀도이고 토지를 많이 소모하는 양상으로 도시 외곽으로 확산될 때 나타난다.",
+      "etymology": "land (토지) + consume (소비하다, 라틴어 consumere '다 쓰다') + -ing."
     },
     "inspire": {
       "example": "Stimulus diffusion occurs when a cultural innovation inspires a modified practice in another society, even though the original practice itself is not adopted.",
-      "translation": "자극 확산은 원래의 관행 자체가 수용되지 않더라도 한 문화적 혁신이 다른 사회에서 변형된 관행을 촉발할 때 발생한다."
+      "translation": "자극 확산은 원래의 관행 자체가 수용되지 않더라도 한 문화적 혁신이 다른 사회에서 변형된 관행을 촉발할 때 발생한다.",
+      "etymology": "라틴어 in- (안으로) + spirare (숨 쉬다) → 숨을 불어넣다, 영감을 주다."
     },
     "net loss": {
       "example": "Net terrestrial radiation can be expressed as a net loss of longwave energy from the ground when emitted longwave radiation exceeds downward longwave radiation from the atmosphere.",
-      "translation": "유효복사는 지표가 방출하는 장파복사량이 대기의 하향 장파복사량을 초과할 때 지표의 장파복사 에너지 순손실로 나타낼 수 있다."
+      "translation": "유효복사는 지표가 방출하는 장파복사량이 대기의 하향 장파복사량을 초과할 때 지표의 장파복사 에너지 순손실로 나타낼 수 있다.",
+      "etymology": "net (공제 후 순수한, 고프랑스어 net '깨끗한') + loss (손실)."
     },
     "stalagmite": {
       "example": "A stalagmite is a mineral deposit that grows upward from the floor of a limestone cave as calcium-rich water drips from the ceiling.",
-      "translation": "석순은 석회암 동굴에서 칼슘이 풍부한 물이 천장에서 떨어지면서 바닥으로부터 위쪽으로 성장하는 광물 침전물이다."
+      "translation": "석순은 석회암 동굴에서 칼슘이 풍부한 물이 천장에서 떨어지면서 바닥으로부터 위쪽으로 성장하는 광물 침전물이다.",
+      "etymology": "그리스어 stalagma (물방울), stalassein (방울져 떨어지다) + 광물명 접미사 -ite."
     },
     "stalactite": {
       "example": "A stalactite is a mineral deposit that grows downward from the ceiling of a limestone cave as mineral-rich water seeps through and deposits calcium carbonate.",
-      "translation": "종유석은 광물질이 풍부한 물이 석회암 동굴 천장으로 스며들어 탄산칼슘을 침전시키면서 천장에서 아래쪽으로 성장하는 광물 침전물이다."
+      "translation": "종유석은 광물질이 풍부한 물이 석회암 동굴 천장으로 스며들어 탄산칼슘을 침전시키면서 천장에서 아래쪽으로 성장하는 광물 침전물이다.",
+      "etymology": "그리스어 stalaktos (방울져 흐르는), stalassein (방울져 떨어지다) + -ite."
     },
     "apex": {
       "example": "The apex of an alluvial fan is the point near the mouth of a mountain valley from which the fan spreads outward onto the plain.",
-      "translation": "선상지의 선정은 산지 계곡이 끝나는 지점 부근에서 선상지가 평야 쪽으로 부채꼴로 펼쳐지기 시작하는 부분이다."
+      "translation": "선상지의 선정은 산지 계곡이 끝나는 지점 부근에서 선상지가 평야 쪽으로 부채꼴로 펼쳐지기 시작하는 부분이다.",
+      "etymology": "라틴어 apex (끝, 꼭대기, 정점)에서 유래."
     },
     "headwall": {
       "example": "The headwall of a cirque is the steep upper wall of a bowl-shaped hollow eroded by a glacier near the head of a mountain valley.",
-      "translation": "권곡의 후벽은 산지 계곡 상류부 부근에서 빙하 침식으로 형성된 그릇 모양의 와지 상단에 있는 급경사의 벽이다."
+      "translation": "권곡의 후벽은 산지 계곡 상류부 부근에서 빙하 침식으로 형성된 그릇 모양의 와지 상단에 있는 급경사의 벽이다.",
+      "etymology": "head (머리, 상류·상단) + wall (벽) → 지형 상단의 급한 벽면."
     },
     "descent": {
       "example": "The descent of air within a high-pressure system produces adiabatic warming through compression without heat exchange with the surroundings.",
-      "translation": "고기압계에서 공기의 하강은 주변과 열을 교환하지 않는 압축 과정에 의해 단열 가열을 일으킨다."
+      "translation": "고기압계에서 공기의 하강은 주변과 열을 교환하지 않는 압축 과정에 의해 단열 가열을 일으킨다.",
+      "etymology": "고프랑스어 descente, 라틴어 de- (아래로) + scandere (오르다) → 하강."
     },
     "mitigate": {
       "example": "Wetlands can mitigate flood risk by temporarily storing excess runoff and slowing the movement of water downstream.",
-      "translation": "습지는 과잉 유출수를 일시적으로 저장하고 하류로 흐르는 물의 속도를 늦춰 홍수 위험을 완화할 수 있다."
+      "translation": "습지는 과잉 유출수를 일시적으로 저장하고 하류로 흐르는 물의 속도를 늦춰 홍수 위험을 완화할 수 있다.",
+      "etymology": "라틴어 mitigare (온화하게 하다), mitis (부드러운)에서 유래."
     }
   },
   "es": {

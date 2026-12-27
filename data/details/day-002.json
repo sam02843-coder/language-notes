@@ -3,91 +3,113 @@
   "en": {
     "resistant": {
       "example": "An inselberg can remain above an erosion surface because its rock is more resistant to weathering and erosion.",
-      "translation": "인셀베르크는 암석이 풍화와 침식에 더 강한 저항성을 지니기 때문에 침식면 위에 남을 수 있다."
+      "translation": "인셀베르크는 암석이 풍화와 침식에 더 강한 저항성을 지니기 때문에 침식면 위에 남을 수 있다.",
+      "etymology": "라틴어 re- (맞서) + sistere (서다, 세우다) → resist + -ant."
     },
     "predominantly": {
       "example": "Loess is a wind-deposited sediment composed predominantly of silt-sized particles.",
-      "translation": "뢰스는 주로 실트 크기의 입자로 구성된 풍성 퇴적물이다."
+      "translation": "뢰스는 주로 실트 크기의 입자로 구성된 풍성 퇴적물이다.",
+      "etymology": "pre- (앞서) + dominant (지배적인) + -ly → 우세하게."
     },
     "emit": {
       "example": "The ground emits infrared energy even at night.",
-      "translation": "지표는 밤에도 적외선 에너지를 방출한다."
+      "translation": "지표는 밤에도 적외선 에너지를 방출한다.",
+      "etymology": "라틴어 e-/ex- (밖으로) + mittere (보내다) → 방출하다."
     },
     "infrared": {
       "example": "When the ground emits more infrared energy than it receives from the atmosphere, it experiences a net longwave radiative loss.",
-      "translation": "지표가 대기로부터 받는 것보다 더 많은 적외선 에너지를 방출하면 장파복사에 의한 순에너지 손실이 발생한다."
+      "translation": "지표가 대기로부터 받는 것보다 더 많은 적외선 에너지를 방출하면 장파복사에 의한 순에너지 손실이 발생한다.",
+      "etymology": "라틴어 infra (아래) + red (빨강) → 적색광보다 낮은 주파수의 빛."
     },
     "spectrum": {
       "example": "The ground loses energy when its outgoing radiation in the longwave spectrum exceeds incoming longwave radiation.",
-      "translation": "장파 스펙트럼에서 지표의 방출 복사량이 입사 장파복사량을 초과하면 지표는 에너지를 잃는다."
+      "translation": "장파 스펙트럼에서 지표의 방출 복사량이 입사 장파복사량을 초과하면 지표는 에너지를 잃는다.",
+      "etymology": "라틴어 spectrum (모습, 형상), specere (보다)에서 유래."
     },
     "precipitation": {
       "example": "Moist air rising over a mountain range loses moisture through precipitation, and descending air can produce a warm, dry foehn wind.",
-      "translation": "산맥을 넘어 상승하는 습윤 공기는 강수로 수분을 잃고, 하강하는 공기는 따뜻하고 건조한 푄을 일으킬 수 있다."
+      "translation": "산맥을 넘어 상승하는 습윤 공기는 강수로 수분을 잃고, 하강하는 공기는 따뜻하고 건조한 푄을 일으킬 수 있다.",
+      "etymology": "라틴어 praecipitare (내던지다, 떨어뜨리다), praeceps (머리부터 떨어지는)에서 유래."
     },
     "altitude": {
       "example": "A temperature inversion occurs when air temperature increases with altitude instead of decreasing.",
-      "translation": "기온 역전은 고도가 증가함에 따라 기온이 낮아지지 않고 오히려 높아질 때 발생한다."
+      "translation": "기온 역전은 고도가 증가함에 따라 기온이 낮아지지 않고 오히려 높아질 때 발생한다.",
+      "etymology": "라틴어 altitudo (높이), altus (높은) + 명사형 접미사."
     },
     "vapor": {
       "example": "When water vapor condenses into liquid water, latent heat is released into the surrounding air.",
-      "translation": "수증기가 액체 상태의 물로 응결하면 주변 공기로 잠열이 방출된다."
+      "translation": "수증기가 액체 상태의 물로 응결하면 주변 공기로 잠열이 방출된다.",
+      "etymology": "라틴어 vapor (증기, 김, 열기)에서 유래."
     },
     "absorb": {
       "example": "Water absorbs latent heat during evaporation and releases it when the vapor condenses.",
-      "translation": "물은 증발할 때 잠열을 흡수하고 수증기가 응결할 때 그 열을 방출한다."
+      "translation": "물은 증발할 때 잠열을 흡수하고 수증기가 응결할 때 그 열을 방출한다.",
+      "etymology": "라틴어 ab- (떨어져) + sorbere (빨아들이다) → 흡수하다."
     },
     "subsidiary": {
       "example": "Offshoring occurs when a company transfers operations abroad, whether through its own subsidiary or an independent contractor.",
-      "translation": "기업이 자체 자회사나 독립 계약업체를 통해 사업 활동을 해외로 이전하는 것을 오프쇼어링이라고 한다."
+      "translation": "기업이 자체 자회사나 독립 계약업체를 통해 사업 활동을 해외로 이전하는 것을 오프쇼어링이라고 한다.",
+      "etymology": "라틴어 subsidium (지원, 예비 병력), subsidere (뒤에 자리하다)와 관련 → 보조적인."
     },
     "statistical": {
       "example": "The location quotient is a statistical indicator used to measure the relative specialization of a regional industry.",
-      "translation": "입지계수는 지역 산업의 상대적인 특화 정도를 측정하는 통계 지표이다."
+      "translation": "입지계수는 지역 산업의 상대적인 특화 정도를 측정하는 통계 지표이다.",
+      "etymology": "독일어 Statistik (국가의 상태에 관한 학문) → 라틴어 status (상태) + -al."
     },
     "concentration": {
       "example": "The location quotient measures relative industrial concentration by comparing local and national employment shares.",
-      "translation": "입지계수는 지역과 전국의 산업별 고용 비중을 비교해 상대적인 산업 집중도를 측정한다."
+      "translation": "입지계수는 지역과 전국의 산업별 고용 비중을 비교해 상대적인 산업 집중도를 측정한다.",
+      "etymology": "con- (함께) + center (중심, 라틴어 centrum) → 중심에 모음."
     },
     "establishment": {
       "example": "A central business district contains a large number of retail establishments, offices and specialized services.",
-      "translation": "중심업무지구에는 많은 소매업체, 사무실 및 전문 서비스 시설이 밀집한다."
+      "translation": "중심업무지구에는 많은 소매업체, 사무실 및 전문 서비스 시설이 밀집한다.",
+      "etymology": "고프랑스어 establir, 라틴어 stabilire (안정시키다) → establish + -ment."
     },
     "period": {
       "example": "The infant mortality rate counts deaths before the first birthday per 1,000 live births in a given period.",
-      "translation": "영아 사망률은 일정 기간의 출생아 1,000명당 첫돌 전에 사망한 영아의 수를 나타낸다."
+      "translation": "영아 사망률은 일정 기간의 출생아 1,000명당 첫돌 전에 사망한 영아의 수를 나타낸다.",
+      "etymology": "그리스어 peri- (주위를) + hodos (길) → 한 바퀴 돌아오는 주기."
     },
     "subsequently": {
       "example": "In demographic transition, mortality declines first and fertility subsequently falls, slowing population growth.",
-      "translation": "인구변천 과정에서 사망률이 먼저 낮아지고 이후 출산율이 감소하면서 인구 증가 속도가 둔화된다."
+      "translation": "인구변천 과정에서 사망률이 먼저 낮아지고 이후 출산율이 감소하면서 인구 증가 속도가 둔화된다.",
+      "etymology": "라틴어 sub- (뒤따라) + sequi (따르다) → subsequent + -ly."
     },
     "describe": {
       "example": "Burgess's concentric zone model describes urban land use as a series of rings extending outward from the city center.",
-      "translation": "버제스의 동심원 모형은 도시 토지 이용을 도심에서 바깥쪽으로 확장되는 일련의 고리 형태로 설명한다."
+      "translation": "버제스의 동심원 모형은 도시 토지 이용을 도심에서 바깥쪽으로 확장되는 일련의 고리 형태로 설명한다.",
+      "etymology": "라틴어 de- (내려, 자세히) + scribere (쓰다) → 글로 묘사하다."
     },
     "associated": {
       "example": "A sense of place involves emotional attachments and personal meanings associated with a particular geographical location.",
-      "translation": "장소감은 특정 지리적 장소와 관련된 정서적 애착 및 개인적 의미를 포함한다."
+      "translation": "장소감은 특정 지리적 장소와 관련된 정서적 애착 및 개인적 의미를 포함한다.",
+      "etymology": "라틴어 ad- (쪽으로) + socius (동료) → associate (연결하다) + -ed."
     },
     "accumulate": {
       "example": "Loess forms when fine wind-transported sediment accumulates over extensive areas.",
-      "translation": "바람에 의해 운반된 미세한 퇴적물이 광범위한 지역에 축적되면 뢰스가 형성된다."
+      "translation": "바람에 의해 운반된 미세한 퇴적물이 광범위한 지역에 축적되면 뢰스가 형성된다.",
+      "etymology": "라틴어 ad- (쪽으로) + cumulus (더미) → 쌓다, 축적하다."
     },
     "concentric": {
       "example": "Burgess's concentric zone model represents the internal structure of a city through successive rings.",
-      "translation": "버제스의 동심원 모형은 연속적인 고리를 통해 도시 내부 구조를 나타낸다."
+      "translation": "버제스의 동심원 모형은 연속적인 고리를 통해 도시 내부 구조를 나타낸다.",
+      "etymology": "라틴어 con- (함께) + centrum (중심) → 중심을 공유하는."
     },
     "infant": {
       "example": "The infant mortality rate is the number of deaths of infants under one year of age per 1,000 live births.",
-      "translation": "영아 사망률은 출생아 1,000명당 만 1세 미만 영아의 사망자 수이다."
+      "translation": "영아 사망률은 출생아 1,000명당 만 1세 미만 영아의 사망자 수이다.",
+      "etymology": "라틴어 in- (아닌) + fari (말하다) → 아직 말을 못 하는 아이."
     },
     "hierarchical": {
       "example": "In hierarchical diffusion, an innovation spreads from major cities or influential individuals to smaller settlements or less influential groups.",
-      "translation": "계층적 확산에서는 혁신이 대도시나 영향력 있는 개인에서 소규모 정주지나 영향력이 작은 집단으로 퍼진다."
+      "translation": "계층적 확산에서는 혁신이 대도시나 영향력 있는 개인에서 소규모 정주지나 영향력이 작은 집단으로 퍼진다.",
+      "etymology": "그리스어 hieros (신성한) + arkhein (통치하다) → 계층적 질서의."
     },
     "residual": {
       "example": "An inselberg is a residual landform that remains above an erosion surface because of its relatively resistant rock.",
-      "translation": "인셀베르크는 상대적으로 저항성이 강한 암석으로 인해 침식면 위에 남아 있는 잔류 지형이다."
+      "translation": "인셀베르크는 상대적으로 저항성이 강한 암석으로 인해 침식면 위에 남아 있는 잔류 지형이다.",
+      "etymology": "라틴어 residuum (남은 것), re- (뒤에) + sedere (앉다) → 잔류한."
     }
   },
   "es": {

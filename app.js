@@ -319,7 +319,7 @@ async function startRandom(config=null,showReviewError=null){
  const ticket=++navigation;session=null;randomSetupOpen=!!config;showLoading();
  try{
   const selected=shuffle(refs).slice(0,config?.count??10);
-  const detailDays=config?[...new Set(selected.filter(c=>c.type==="en"||c.type==="es").map(c=>c.day))]:[];
+  const detailDays=[...new Set(selected.filter(c=>c.type==="en"||(config&&c.type==="es")).map(c=>c.day))];
   const [pool,detailEntries]=await Promise.all([hydrate(selected),Promise.all(detailDays.map(async day=>[day,await getWordDetails(day)]))]);
   if(ticket!==navigation)return;
   if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
@@ -355,7 +355,7 @@ function answer(known){
  s.flipped=false;renderStudy();
 }
 function flip(){if(session&&session.queue.length){session.flipped=!session.flipped;renderFlash();}}
-function cardContents(card,flip,dir){
+function cardContents(card,flip,dir,details){
  const [a,b,c,d,e]=card.data, frag=document.createDocumentFragment();
  if(card.type==="kanji"){
   const main=$("div","card-main kanji",flip&&b?`${a}（${b}）`:a);main.lang="ja";frag.append(main);
@@ -372,6 +372,10 @@ function cardContents(card,flip,dir){
   const value=(flip!==reversed)?b:a;const main=$("div","card-main",value);
   main.lang=card.type==="en"?(flip?"ko":"en"):((flip!==reversed)?"en":"es");
   frag.append(main);
+  if(card.type==="en"&&flip){
+   const etymology=details?.en?.[a]?.etymology;
+   if(typeof etymology==="string"&&etymology.trim()){const origin=$("div","card-etymology","어원: "+etymology);origin.lang="ko";frag.append(origin);}
+  }
  }
  return frag;
 }
@@ -382,7 +386,8 @@ function renderFlash(){
  flash.id="active-card";flash.setAttribute("aria-label",s.flipped?"카드 앞면으로 뒤집기":"카드 정답 보기");flash.setAttribute("aria-pressed",String(s.flipped));
  const categories={en:"EN · 영어",es:"ES · Español",kanji:"漢字 · 한자",ja:"単語 · 일본어"};
  const type=categories[card.type];
- append(flash,$("span","card-category",type),$("span","card-origin","DAY "+card.day),cardContents(card,s.flipped,s.dir),$("span","card-hint",s.flipped?"탭하여 앞면 보기":"탭하여 정답 보기"));
+ const details=s.mode==="random"?s.detailsByDay?.get(card.day):s.details;
+ append(flash,$("span","card-category",type),$("span","card-origin","DAY "+card.day),cardContents(card,s.flipped,s.dir,details),$("span","card-hint",s.flipped?"탭하여 앞면 보기":"탭하여 정답 보기"));
  const actions=$("div","study-actions");const retry=btn("다시 학습","retry",()=>answer(false)),master=btn("암기 완료 ✓","master",()=>answer(true));retry.disabled=master.disabled=!s.flipped;
  append(actions,retry,master);append(area,flash,actions,$("p","help",s.flipped?"모르면 뒤로 보내고, 알면 암기 완료를 선택하세요.":"뜻이나 독음을 떠올린 뒤 카드를 뒤집으세요."));
 }
@@ -443,6 +448,9 @@ function vocabularyText(card,details){
  append(box,term,detail);
  if(card.type==="en"){
   const entry=details?.en?.[a];
+  if(typeof entry?.etymology==="string"&&entry.etymology.trim()){
+   const origin=$("span","vocab-etymology","어원: "+entry.etymology);origin.lang="ko";box.append(origin);
+  }
   if(typeof entry?.example==="string"&&typeof entry?.translation==="string"){
    const example=$("div","vocab-example"),en=$("span","vocab-example-en",entry.example);
    const ko=$("button","vocab-example-ko"),translation=$("span","vocab-example-ko-text",entry.translation);
@@ -478,7 +486,7 @@ function vocabularyRow(s,card,knownByDir){
 function renderVocabularyList(s){
  const list=$("section","vocab-list"+(s.lang==="es"?" vocab-list-es":""));list.setAttribute("aria-label","단어 목록");
  const knownByDir=new Map(listDirections(s).map(dir=>[dir,readKnown(progressKey(s.day,s.lang,dir))]));
- const header=$("div","vocab-row vocab-header");header.append($("span","",s.lang==="en"?"단어 · 뜻 · 예문":"단어 · 뜻"));
+ const header=$("div","vocab-row vocab-header");header.append($("span","",s.lang==="en"?"단어 · 뜻 · 어원 · 예문":"단어 · 뜻"));
  for(const dir of listDirections(s)){
   const col=$("div","vocab-col-heading");
   col.append($("span","",s.lang==="es"?directionLabel(dir):"암기 완료"));
@@ -509,7 +517,7 @@ function setRandomVocabularyKnown(s,card,value){
 }
 function renderRandomVocabularyList(s){
  const list=$("section","vocab-list");list.setAttribute("aria-label","무작위 복습 단어 목록");
- const header=$("div","vocab-row vocab-header");append(header,$("span","","단어 · 뜻 · 예문"),$("span","vocab-col-heading","암기 완료"));list.append(header);
+ const header=$("div","vocab-row vocab-header");append(header,$("span","","단어 · 뜻 · 어원 · 예문"),$("span","vocab-col-heading","암기 완료"));list.append(header);
  const labels={en:"영어",ja:"일본어",kanji:"한자",es:"스페인어"};
  for(const card of s.pool){
   const row=$("div","vocab-row"),content=vocabularyText(card,s.detailsByDay.get(card.day));
