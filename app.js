@@ -198,9 +198,13 @@ function setDayProgress(el,stats){
  el.textContent=progressLabel(stats.learned,stats.total,"장");
  el.classList.toggle("is-complete",stats.total>0&&stats.learned===stats.total);
 }
+function setHomeTotal(el,progress){
+ const showLearned=searchMember()&&progress.learned>0;
+ el.replaceChildren($("strong","",String(showLearned?progress.learned:progress.total)),$("span","",showLearned?"/"+progress.total+"장 누적":"장 누적"));
+}
 function refreshHomeProgress(){
  const p=homeProgress(),total=root.querySelector("[data-home-total]");
- if(total)total.textContent=String(p.learned);
+ if(total)setHomeTotal(total,p);
  for(const el of root.querySelectorAll("[data-home-day]")){
   const stats=p.days.get(Number(el.dataset.homeDay));if(stats)setDayProgress(el,stats);
  }
@@ -334,7 +338,7 @@ function renderHome(){
  const random=btn("","random-button",()=>member?renderRandomSetup():startRandom());const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
  const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","",member?"복습할 어휘 수 · 학습 범위 선택":"모든 DAY · 모든 언어에서 무작위 추출"));
  append(random,glyph,randomText,$("span","count",member?"1~30장":Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
- const section=$("div","section-title"),total=$("div","total total-count"),learned=$("strong","",String(progress.learned));learned.dataset.homeTotal="true";append(total,learned,$("span","","/"+progress.total+"장 누적"));append(section,$("h2","","DAY 목록"),total);root.append(section);
+ const section=$("div","section-title"),total=$("div","total total-count");total.dataset.homeTotal="true";setHomeTotal(total,progress);append(section,$("h2","","DAY 목록"),total);root.append(section);
  const list=$("div","day-list");
  [...DAYS].sort((a,b)=>b.day-a.day).forEach(d=>{
   const detail=$("details","day");detail.open=expanded.has(d.day);detail.addEventListener("toggle",()=>{if(detail.open)expanded.add(d.day);else expanded.delete(d.day)});

@@ -127,7 +127,7 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 /* The title stays on one line; the search form expands to half the content width,
    or stops 5px after the title on narrow viewports. */
 .intro.intro-language{display:block}
-.language-title-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;min-height:46px}
+.language-title-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:46px}
 .language-title-row h1{flex:0 0 auto;white-space:nowrap;min-width:0}
 .language-intro-guidance{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
 .language-intro-guidance p{flex:1;min-width:0;margin:0}
