@@ -157,6 +157,7 @@
      if(!stillOwner())return;
      feedback.textContent="학습 기록 초기화 및 동기화 중…";
      await sync.resetAll(await languageDecks());
+     await StudyLanguageStats.reset();
      if(stillOwner())feedback.textContent="언어 노트 학습 기록이 초기화되었으며 서버 동기화까지 완료됐습니다.";
    }catch(e){feedback.textContent=e?.message||"초기화하지 못했습니다. 다시 시도해 주세요.";}
    finally{setBusy(false);}

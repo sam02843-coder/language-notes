@@ -144,7 +144,7 @@ function syncExtra(){
   append(form,label,password,submit,msg);form.addEventListener("submit",async e=>{
    e.preventDefault();submit.disabled=true;msg.textContent="기록을 불러오는 중…";
    const value=password.value;password.value="";
-   try{await StudySync.unlock(value);renderHome();}
+   try{await StudySync.unlock(value);await StudyLanguageStats.initialize().catch(()=>{});renderHome();}
    catch(e){msg.textContent=e?.message||"잠금 해제 실패";submit.disabled=false;}
   });return form;
  }
@@ -462,7 +462,7 @@ async function startRandom(config=null,showReviewError=null){
   if(ticket!==navigation)return;
   if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
   randomSetupOpen=false;
-  session={mode:"random",view:"cards",lang:"random",dir:"normal",pool,detailsByDay:new Map(detailEntries),known:new Set(),queue:[...pool],attempts:0,flipped:false,randomConfig:config};renderStudy(true);
+  session={mode:"random",view:"cards",lang:"random",dir:"normal",pool,detailsByDay:new Map(detailEntries),known:new Set(),queue:[...pool],attempts:0,flipped:false,randomConfig:config,reviewCounts:new Map(),reviewSaveState:null};renderStudy(true);
  }catch(e){if(ticket===navigation){randomSetupOpen=false;showError(e);}}
 }
 function resetSession(){
@@ -471,6 +471,35 @@ function resetSession(){
  if(ownerSync()){if(!StudySync.ready()){renderHome();return;}StudySync.reset(session.key);}else saveGuestAttempts(session.key,0);
  setPendingAttempts(session.key,0);
  session.known=new Set();writeKnown(session.key,session.known);session.queue=shuffle(session.pool);session.flipped=false;session.attempts=0;renderStudy();
+}
+// Counts follow answer actions, not repeated front/back toggles.
+function recordReviewAttempt(s,card,known){
+ const row=s.reviewCounts.get(card.id)||[0,0];row[0]++;if(!known)row[1]++;s.reviewCounts.set(card.id,row);
+}
+function reviewSaveMessage(s){
+ if(!memberRandom(s))return "이번 복습 내용은 저장되지 않습니다.";
+ if(s.reviewSaveState==="saved")return "복습 내용이 저장되었습니다. '내 정보'에서 확인할 수 있습니다.";
+ if(s.reviewSaveState==="local")return "복습 내용이 기기에 저장되었습니다. 연결되면 동기화됩니다.";
+ if(s.reviewSaveState==="error")return "복습 기록을 저장하지 못했습니다.";
+ return "복습 기록을 저장하는 중…";
+}
+function updateReviewSaveMessage(s){
+ if(session!==s)return;
+ for(const el of root.querySelectorAll("[data-review-save]")){el.textContent=reviewSaveMessage(s);el.hidden=!!s.queue.length&&!s.reviewSaveState;}
+}
+function reviewSaveLabel(s){
+ const el=$("p","review-save-status",reviewSaveMessage(s));el.dataset.reviewSave="true";el.setAttribute("role","status");el.hidden=!!s.queue.length&&!s.reviewSaveState;return el;
+}
+function finishReview(s){
+ if(!memberRandom(s)||s.queue.length||s.reviewSaveState)return;
+ s.reviewSaveState="saving";const completedAt=Date.now(),id=crypto.randomUUID();
+ const cards=s.pool.map(card=>{
+  const [a,b,c]=card.data,ja=card.type==="ja"||card.type==="kanji",word=ja&&b&&b!==a?a+"（"+b+"）":a;
+  const gloss=card.type==="es"?s.detailsByDay.get(card.day)?.es?.[a]:null;
+  const meaning=(ja?c:b)+(gloss?" · "+gloss:""),[attempts,retries]=s.reviewCounts.get(card.id)||[0,0];
+  return [card.id,attempts,retries,word,meaning];
+ });
+ StudyLanguageStats.recordReview(s.randomConfig.memberId,id,completedAt,cards).then(r=>{s.reviewSaveState=r.synced?"saved":"local";updateReviewSaveMessage(s);}).catch(()=>{s.reviewSaveState="error";updateReviewSaveMessage(s);});
 }
 function answer(known){
  const s=session;if(!s||!s.flipped||!s.queue.length||s.view==="list")return;
@@ -486,9 +515,11 @@ function answer(known){
    setPendingAttempts(s.key,0);
   }else s.queue.push(c);
   s.attempts=attemptTotal(s.key);
+  if(ownerSync())StudyLanguageStats.recordDaily(c.id,known).catch(()=>{if(!s.statsStorageError){s.statsStorageError=true;alert("카드별 통계 기록을 기기에 저장하지 못했습니다.");}});
  }else{
-  s.attempts++;
+  s.attempts++;recordReviewAttempt(s,c,known);
   if(known)s.known.add(c.id);else s.queue.push(c);
+  finishReview(s);
  }
  s.flipped=false;renderStudy();
 }
@@ -654,7 +685,7 @@ function setRandomVocabularyKnown(s,card,value){
  if(session!==s||s.view!=="list"||!memberRandom(s))return;
  if(value){s.known.add(card.id);s.queue=s.queue.filter(c=>c.id!==card.id);}
  else{s.known.delete(card.id);if(!s.queue.some(c=>c.id===card.id))s.queue.push(card);}
- s.flipped=false;updateStudyProgress(s);
+ s.flipped=false;updateStudyProgress(s);finishReview(s);updateReviewSaveMessage(s);
 }
 function renderRandomVocabularyList(s){
  const list=$("section","vocab-list");list.setAttribute("aria-label","무작위 복습 단어 목록");
@@ -697,7 +728,7 @@ function renderStudy(scroll=false){
  const layout=$("section","study deck-"+s.lang);
  const top=$("div","study-top");append(top,btn("목록으로","outline",renderHome),$("span","header-sub",s.mode==="daily"?"DAY "+s.day+" · "+dateLabel(DAYS.find(d=>d.day===s.day).date):"무작위 복습"));layout.append(top);
  const heading=$("div","study-heading");heading.append($("h1","",s.mode==="random"?"무작위 복습":LANGS[s.lang].short));
- const guidance=$("p","",s.mode==="random"?`이번 ${s.pool.length}장만 학습하며 암기 기록은 저장하지 않습니다.`:s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다.");
+ const guidance=$("p","",s.mode==="random"?(memberRandom(s)?`이번 ${s.pool.length}장만 학습하며 복습 완료 시 기록이 저장됩니다.`:`이번 ${s.pool.length}장만 학습하며 암기 기록은 저장하지 않습니다.`):s.lang==="ja"?"한자와 일본어를 섞어 반복합니다.":"모르는 카드는 암기할 때까지 반복합니다.");
  if(s.mode==="daily"&&ownerSync()){
   const row=$("div","study-guidance"),status=$("span","sync-status study-sync-status",studySyncText(StudySync.status()));
   status.setAttribute("role","status");status.title=StudySync.status();append(row,guidance,status);heading.append(row);
@@ -713,7 +744,7 @@ function renderStudy(scroll=false){
  if(s.mode==="daily"||memberRandom(s)){
   layout.append(studyModes(s));
   if(s.view==="list"){
-   layout.append(s.mode==="random"?renderRandomVocabularyList(s):renderVocabularyList(s));root.append(layout);window.languageStudyAd?.remove();
+   layout.append(s.mode==="random"?renderRandomVocabularyList(s):renderVocabularyList(s));if(memberRandom(s))layout.append(reviewSaveLabel(s));root.append(layout);window.languageStudyAd?.remove();
    if(scroll){
     const target=s.searchTarget?layout.querySelector(".vocab-search-target"):null;
     if(target)requestAnimationFrame(()=>{if(session===s&&s.view==="list"&&target.isConnected)target.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});});
@@ -729,7 +760,7 @@ function renderStudy(scroll=false){
   layout.append(bottom);
  }else{
   const doneBox=$("div","done");append(doneBox,$("div","done-icon","✓"),$("h2","","암기 완료!"),$("p","",`${total}장을 모두 암기했어요.`));
-  if(s.mode==="random")doneBox.append($("p","","이번 복습 내용은 저장되지 않습니다."));
+  if(s.mode==="random")doneBox.append(memberRandom(s)?reviewSaveLabel(s):$("p","","이번 복습 내용은 저장되지 않습니다."));
   const actions=$("div","done-actions");append(actions,btn(s.mode==="random"?`새 카드 ${s.randomConfig?.count??10}장`:"다시 학습","",resetSession),btn("목록으로","",renderHome));doneBox.append(actions,$("p","total-attempts",`총 ${s.attempts}회 시도`));layout.append(doneBox);
  }
  root.append(layout);
@@ -742,6 +773,6 @@ function renderStudy(scroll=false){
 document.getElementById("home-link").addEventListener("click",event=>{event.preventDefault();renderHome();});
 document.addEventListener("keydown",e=>{if(!session||session.view==="list"||!session.queue.length||["BUTTON","INPUT","TEXTAREA"].includes(e.target.tagName)||e.repeat)return;if(e.code==="Space"){e.preventDefault();flip();}else if(e.key==="1"&&session.flipped){answer(false)}else if(e.key==="2"&&session.flipped){answer(true)}});
 (async()=>{
- try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);if(ownerSync())await StudySync.initialize();studyUIReady=true;renderHome();}
+ try{DAYS=validateManifest(await getJson("./data/manifest.json"));expanded.add(DAYS.at(-1).day);if(ownerSync()){await StudySync.initialize();await StudyLanguageStats.initialize().catch(()=>{});}studyUIReady=true;renderHome();}
  catch(e){showError(e);}
 })();
