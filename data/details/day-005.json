@@ -1,0 +1,94 @@
+{
+  "day": 5,
+  "en": {
+    "freight": {
+      "example": "A footloose industry has relative freedom of location because freight costs constitute only a small share of the value of its output and raw materials are readily obtainable.",
+      "translation": "자유입지형 산업은 화물 운송비가 생산물 가치에서 차지하는 비중이 작고 원료를 쉽게 구할 수 있어 입지 선택의 자유도가 높다."
+    },
+    "obtainable": {
+      "example": "A producer of small, high-value electronic components is an example of a footloose industry when its raw materials are readily obtainable and freight costs are a small share of output value.",
+      "translation": "소형 고부가가치 전자부품 생산업은 원료를 쉽게 구할 수 있고 화물 운송비가 생산물 가치에서 차지하는 비중이 작을 때 자유입지형 산업의 사례가 된다."
+    },
+    "tongue": {
+      "example": "During seasonal thaw, solifluction occurs when saturated material moves slowly downhill over frozen ground, often forming lobate tongues on the slope.",
+      "translation": "계절적 융해기에 포화된 물질이 동결 지반 위를 따라 사면 아래로 천천히 이동하는 솔리플럭션은 흔히 사면에 혀 모양의 돌출부를 형성한다."
+    },
+    "lobate": {
+      "example": "Solifluction occurs during the seasonal thaw in a periglacial environment as saturated soil moves slowly downhill over frozen ground, often forming lobate tongues on the slope.",
+      "translation": "솔리플럭션은 주빙하 환경의 계절적 융해기에 포화된 토양이 동결 지반 위를 따라 사면 아래로 천천히 이동하는 현상으로, 흔히 사면에 엽상의 혀 모양 돌출부를 형성한다."
+    },
+    "remnant": {
+      "example": "After a river cuts down into its formerly broad valley floor following a decline in base level, remnants of the earlier alluvial surface remain as nearly level benches called river terraces.",
+      "translation": "침식기준면이 낮아진 뒤 하천이 이전의 넓은 계곡 바닥을 하방침식하면, 과거 충적면의 잔존물이 거의 평탄한 계단 모양의 하안단구로 남는다."
+    },
+    "periodically": {
+      "example": "A polje is a large karst basin enclosed by limestone hills whose relatively level floor is periodically flooded when underground drainage cannot accommodate incoming surface water.",
+      "translation": "폴리에는 석회암 구릉에 둘러싸인 대규모 카르스트 분지로, 지하 배수량이 유입되는 지표수를 감당하지 못하면 비교적 평탄한 바닥이 주기적으로 침수된다."
+    },
+    "prevailing": {
+      "example": "Orographic precipitation occurs when a prevailing wind carries moist air toward a mountain barrier, forcing the air to ascend, expand, cool and condense on the upwind slope.",
+      "translation": "지형성 강수는 탁월풍이 습윤 공기를 산지 장애물 쪽으로 운반하여 바람받이 사면에서 공기가 강제로 상승·팽창·냉각·응결할 때 발생한다."
+    },
+    "ascent": {
+      "example": "Orographic precipitation results from the forced ascent of moist air over a mountain barrier, which leads to expansion, cooling and condensation on the upwind slope.",
+      "translation": "지형성 강수는 습윤 공기가 산지 장애물을 넘어 강제로 상승하여 바람받이 사면에서 팽창·냉각·응결함으로써 발생한다."
+    },
+    "workforce": {
+      "example": "Urbanization economies arise when firms from different industries gain access to a diverse workforce, financial services and transport infrastructure by locating in the same metropolitan area.",
+      "translation": "도시화 경제는 서로 다른 산업의 기업들이 동일한 대도시권에 입지함으로써 다양한 노동력, 금융 서비스 및 교통 기반 시설을 이용하여 이익을 얻는 외부 경제이다."
+    },
+    "infrastructure": {
+      "example": "Urbanization economies arise when firms from different industries gain access to a diverse workforce, financial services and transport infrastructure by locating in the same metropolitan area.",
+      "translation": "도시화 경제는 서로 다른 산업의 기업들이 동일한 대도시권에 입지함으로써 다양한 노동력, 금융 서비스 및 교통 기반 시설을 이용하여 이익을 얻는 외부 경제이다."
+    },
+    "arise": {
+      "example": "Urbanization economies arise from the size and diversity of a city rather than from the clustering of a single sector.",
+      "translation": "도시화 경제는 단일 산업 부문의 집적이 아니라 도시의 규모와 다양성에서 발생한다."
+    },
+    "accounting": {
+      "example": "When an accounting firm, a technology company and a clothing manufacturer all benefit from shared services and infrastructure in the same metropolitan area, those benefits are examples of urbanization economies.",
+      "translation": "회계 법인, 기술 기업, 의류 제조업체가 동일한 대도시권의 공동 서비스와 기반 시설을 이용하여 이익을 얻는 경우는 도시화 경제의 사례이다."
+    },
+    "diverse": {
+      "example": "Urbanization economies arise when firms in different industries benefit from a diverse workforce, shared financial services and transport infrastructure in a large city.",
+      "translation": "도시화 경제는 서로 다른 산업의 기업들이 대도시의 다양한 노동력, 공동 금융 서비스 및 교통 기반 시설을 이용하여 이익을 얻을 때 발생한다."
+    },
+    "primarily": {
+      "example": "Localization economies arise primarily because firms belonging to the same industry are geographically concentrated and share specialized suppliers and workers with industry-specific skills.",
+      "translation": "지역화 경제는 주로 동일 산업에 속한 기업들이 지리적으로 집적하여 전문 공급업체와 산업 특화 기술을 갖춘 노동자를 공유함으로써 발생한다."
+    },
+    "competing": {
+      "example": "Horizontal integration occurs when two competing food-processing companies operating at the same position in the supply chain merge into a single firm.",
+      "translation": "수평적 통합은 공급망의 동일한 단계에서 활동하는 서로 경쟁 관계인 두 식품 가공 기업이 하나의 기업으로 합병할 때 발생한다."
+    },
+    "restricted": {
+      "example": "The spatial mismatch hypothesis attributes the restricted employment opportunities of low-income inner-city residents to the geographical separation of jobs and residences.",
+      "translation": "공간적 불일치 가설은 도심 저소득층 주민의 제한된 고용 기회가 일자리와 거주지의 지리적 분리에서 비롯된다고 설명한다."
+    },
+    "opportunity": {
+      "example": "The spatial mismatch hypothesis explains why low-income central-city workers face restricted employment opportunities when employers relocate to suburban employment centers that are difficult to access.",
+      "translation": "공간적 불일치 가설은 고용주가 접근하기 어려운 교외 고용 중심지로 이전할 때 도심 저소득 노동자의 취업 기회가 제한되는 이유를 설명한다."
+    },
+    "approximately": {
+      "example": "A green belt is an approximately continuous zone of protected countryside and agricultural land established to prevent a main urban area and nearby towns from coalescing.",
+      "translation": "그린벨트는 중심 시가지와 인근 도시들이 서로 이어지는 것을 방지하기 위해 설정한 대체로 연속적인 보호 농촌 및 농경지 구역이다."
+    },
+    "agricultural": {
+      "example": "A green belt reserves an approximately continuous zone of countryside and agricultural land between the main urban area and nearby towns to restrict building development and prevent them from coalescing.",
+      "translation": "그린벨트는 중심 시가지와 인근 도시 사이의 대체로 연속적인 농촌 및 농경지 구역을 보전하여 건축 개발을 제한하고 도시들이 합쳐지는 것을 방지한다."
+    },
+    "predominant": {
+      "example": "In urban ecology, succession occurs when a newly arrived population eventually becomes the predominant group in a neighborhood, replacing the former occupants.",
+      "translation": "도시생태학에서 천이는 새로 유입된 인구 집단이 시간이 지나 근린 지역의 지배적 집단이 되어 기존 거주자 집단을 대체하는 현상이다."
+    },
+    "emerge": {
+      "example": "An alluvial fan forms when a steep stream emerges from a confined canyon onto an extensive, gently sloping basin floor and deposits coarse sediment outward from the canyon mouth.",
+      "translation": "선상지는 경사가 급한 하천이 좁은 협곡에서 넓고 완만하게 경사진 분지 바닥으로 나오면서 협곡 입구로부터 입자가 굵은 퇴적물을 바깥쪽으로 쌓을 때 형성된다."
+    },
+    "substantial": {
+      "example": "A substantial decline in transport costs can allow manufacturers to choose from a wider range of locations.",
+      "translation": "운송비가 상당히 감소하면 제조업체는 더 다양한 입지 중에서 생산 장소를 선택할 수 있다."
+    }
+  },
+  "es": {}
+}
