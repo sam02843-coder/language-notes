@@ -41,7 +41,8 @@
       "sourceDay": 47,
       "date": "2026-12-27",
       "status": "completed",
-      "file": "day-005.json"
+      "file": "day-005.json",
+      "resultFile": "day-005-result.enc.json"
     }
   ]
 }
