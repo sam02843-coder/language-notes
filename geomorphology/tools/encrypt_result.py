@@ -14,21 +14,27 @@ def unb64(s): return base64.b64decode(s, validate=True)
 def validate_grade(d):
     assert type(d["day"]) is int and d["day"] >= 1 and d["sourceDay"] == d["day"]
     rows=d["rows"]
-    assert len(rows)==10 and [r["number"] for r in rows]==list(range(1,11))
+    fill,choice,fill_points,essay_points=(10,6,5,10) if d["day"]>=4 else (8,0,8,18)
+    n=fill+choice+2
+    assert len(rows)==n and [r["number"] for r in rows]==list(range(1,n+1))
     for i,r in enumerate(rows):
-        assert type(r["score"]) is int and 0<=r["score"]<=(8 if i<8 else 18)
+        assert type(r["score"]) is int and 0<=r["score"]<=(fill_points if i<fill+choice else essay_points)
         assert r["method"] in ("자력 인출","자료 참고")
         assert r["method"]!="자료 참고" or r["score"]==0
         assert all(isinstance(r[k],str) for k in ("answer","correct","explanation","material"))
-        if i<8:
+        if i<fill:
             assert isinstance(r["accepted"],list) and 1<=len(r["accepted"])<=20 and all(isinstance(x,str) and 0<len(x.strip())<=300 for x in r["accepted"])
+        elif i<fill+choice:
+            assert r["correctChoice"] in ("A","B","C","D","E") and r["answer"] in ("","A","B","C","D","E","미응답")
+            assert r["score"]==(5 if r["answer"]==r["correctChoice"] and r["method"]=="자력 인출" else 0)
         else:
             assert isinstance(r["rubric"],list) and 1<=len(r["rubric"])<=10
-            assert all(isinstance(x["label"],str) and x["label"].strip() and type(x["max"]) is int and 1<=x["max"]<=18 for x in r["rubric"])
-            assert sum(x["max"] for x in r["rubric"])==18
-    assert d["fillScore"]==sum(r["score"] for r in rows[:8])
-    assert d["essayScore"]==sum(r["score"] for r in rows[8:])
-    assert d["score"]==d["fillScore"]+d["essayScore"]
+            assert all(isinstance(x["label"],str) and x["label"].strip() and type(x["max"]) is int and 1<=x["max"]<=essay_points for x in r["rubric"])
+            assert sum(x["max"] for x in r["rubric"])==essay_points
+    assert d["fillScore"]==sum(r["score"] for r in rows[:fill])
+    if choice: assert d["choiceScore"]==sum(r["score"] for r in rows[fill:fill+choice])
+    assert d["essayScore"]==sum(r["score"] for r in rows[fill+choice:])
+    assert d["score"]==d["fillScore"]+d.get("choiceScore",0)+d["essayScore"]
     assert d["self"]==sum(r["method"]=="자력 인출" for r in rows)
     assert d["reference"]==sum(r["method"]=="자료 참고" for r in rows)
     assert isinstance(d["note"],str) and isinstance(d["reviewNote"],str)
@@ -64,3 +70,4 @@ if __name__=="__main__":
     if args.output.name!=f"day-{g['day']:03d}-result.enc.json":p.error("wrong output filename for grade day")
     args.output.write_text(json.dumps(e,indent=2)+"\n",encoding="utf-8")
     print(f"Encrypted and validated DAY {g['day']}; only the ciphertext envelope may be published.")
+

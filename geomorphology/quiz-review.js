@@ -37,24 +37,24 @@ window.QuizReview=(()=>{
   }
   return {scope,slot,admin,id,prefix,path,read,write,decrypt,credentials,request,cryptAAD};
  }
- function validRef(r,scope){return Number.isSafeInteger(r.day)&&r.day>=1&&Number.isInteger(r.index)&&r.index>=0&&r.index<(scope==="geography"?20:10)&&/^day-\d{3,}\.json$/.test(r.file);}
+ function validRef(r,scope){return Number.isSafeInteger(r.day)&&r.day>=1&&Number.isInteger(r.index)&&r.index>=0&&r.index<(scope==="geography"?20:GeomorphContent.layout(r.day).count)&&/^day-\d{3,}\.json$/.test(r.file);}
  async function questions(scope,refs){
-  const n=scope==="geography"?20:10;
+  const n=day=>scope==="geography"?20:GeomorphContent.layout(day).count;
   if(!Array.isArray(refs)||!refs.length||refs.some(r=>!validRef(r,scope)))throw Error("문항 형식 오류");
   const files=[...new Set(refs.map(r=>r.file))],map=new Map(await Promise.all(files.map(async f=>{
    const q=await GeomorphContent.load(Number(f.match(/\d+/)[0])),items=q.questions;
-   if(!Array.isArray(items)||items.length!==n)throw Error("문항 형식 오류");return [f,items];
+   if(!Array.isArray(items)||items.length!==n(q.day))throw Error("문항 형식 오류");return [f,items];
   })));
   return refs.map((r,i)=>{const q=map.get(r.file)[r.index];if(scope==="geography"){if(typeof q!=="string")throw Error("문항 형식 오류");return {...r,prompt:q,number:i+1,type:"dual",points:5};}
-   if(!q||typeof q.prompt!=="string"||q.type!==(r.index<8?"fill":"essay")||q.points!==(r.index<8?8:18)||(q.type==="essay"&&!/^day-\d{3,}-q(?:09|10)\.svg$/.test(q.image||"")))throw Error("문항 형식 오류");return {...r,...q,day:r.day,index:r.index,number:i+1};
+   if(!q||typeof q.prompt!=="string"||q.type!==GeomorphContent.type(GeomorphContent.layout(r.day),r.index)||q.points!==GeomorphContent.points(GeomorphContent.layout(r.day),r.index)||(q.type==="essay"&&q.image!=="day-"+String(r.day).padStart(3,"0")+"-q"+String(r.index+1).padStart(2,"0")+".svg")||(q.type==="choice"&&(!Array.isArray(q.options)||q.options.length!==5)))throw Error("문항 형식 오류");return {...r,...q,day:r.day,index:r.index,number:i+1};
   });
  }
- const normal=(scope,items,n,admin)=>Array.from({length:n},(_,i)=>{const x=items?.[i]||{},str=(v,max)=>typeof v==="string"?v.slice(0,max):"",method=x.method==="자료 참고"?"자료 참고":"자력 인출";return scope==="geography"?{ko:str(x.ko,300),en:str(x.en,300),...(admin?{method}:{})}:{answer:str(x.answer,i<8?300:4000),...(admin?{method}:{})};});
+ const normal=(scope,items,n,admin)=>Array.from({length:n},(_,i)=>{const x=items?.[i]||{},str=(v,max)=>typeof v==="string"?v.slice(0,max):"",method=x.method==="자료 참고"?"자료 참고":"자력 인출";return scope==="geography"?{ko:str(x.ko,300),en:str(x.en,300),...(admin?{method}:{})}:{answer:str(x.answer,4000),...(admin?{method}:{})};});
  function methodHtml(i,a){return '<fieldset class="method-row"><legend>인출 방식</legend>'+["자력 인출","자료 참고"].map((m,j)=>'<input type="radio" id="rev-method-'+i+'-'+j+'" name="rev-method-'+i+'" data-i="'+i+'" data-k="method" value="'+m+'" '+(a.method===m?"checked":"")+'><label for="rev-method-'+i+'-'+j+'">'+m+'</label>').join("")+'</fieldset>';}
  function questionHtml(q,i,a,admin,decoratePrompt){
   const points=' <strong>('+q.points+'점)</strong>',lead='<article class="question"><p class="question-text"'+(q.type==="dual"?' lang="en"':'')+'><span class="question-num">Q'+(i+1)+'.</span> '+(decoratePrompt?decoratePrompt(q.prompt):esc(q.prompt))+points+'</p>';
   const figure=GeomorphContent.figure(q);
-  const field=q.type==="dual"?'<div class="answer-grid"><label>한국어 전문용어 (3점)<input maxlength="300" data-i="'+i+'" data-k="ko" autocomplete="off" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input maxlength="300" data-i="'+i+'" data-k="en" autocapitalize="none" autocomplete="off" value="'+esc(a.en)+'"></label></div>':q.type==="fill"?'<label>답안<input class="geomorph-answer" maxlength="300" data-i="'+i+'" data-k="answer" autocomplete="off" value="'+esc(a.answer)+'"></label>':'<label>답안<textarea class="geomorph-answer" maxlength="4000" data-i="'+i+'" data-k="answer">'+esc(a.answer)+'</textarea></label>';
+  const field=q.type==="dual"?'<div class="answer-grid"><label>한국어 전문용어 (3점)<input maxlength="300" data-i="'+i+'" data-k="ko" autocomplete="off" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input maxlength="300" data-i="'+i+'" data-k="en" autocapitalize="none" autocomplete="off" value="'+esc(a.en)+'"></label></div>':q.type==="choice"?'<fieldset class="geomorph-choices"><legend>답안을 하나 선택하세요.</legend>'+q.options.map((o,j)=>'<label class="geomorph-choice"><input type="radio" name="review-answer-'+i+'" data-i="'+i+'" data-k="answer" value="'+"ABCDE"[j]+'" '+(a.answer==="ABCDE"[j]?"checked":"")+'> <span>'+"ABCDE"[j]+'. '+esc(o)+'</span></label>').join("")+'</fieldset>':q.type==="fill"?'<label>답안<input class="geomorph-answer" maxlength="300" data-i="'+i+'" data-k="answer" autocomplete="off" value="'+esc(a.answer)+'"></label>':'<label>답안<textarea class="geomorph-answer" maxlength="4000" data-i="'+i+'" data-k="answer">'+esc(a.answer)+'</textarea></label>';
   return lead+figure+field+(admin?methodHtml(i,a):"")+'</article>';
  }
  async function show(scope,slot,app,legacy){
@@ -81,7 +81,7 @@ window.QuizReview=(()=>{
   if(location.hash!==hash)return true;
   let a=normal(scope,recovered||saved?.answers||(!record.result&&legacy?legacy.answers:null),qs.length,c.admin),busy=false;
   const initialDirty=!!recovered||(!saved&&!record.result&&Array.isArray(legacy?.answers));
-  const random=slot==="random",title=random?"무작위 복습 퀴즈":"DAY "+slot.slice(6)+" 다시 풀기",total=scope==="geography"?qs.length*5:100;
+  const random=slot==="random",title=random?"무작위 복습 퀴즈":"DAY "+slot.slice(6)+" 다시 풀기",total=qs.reduce((n,q)=>n+q.points,0);
   app.innerHTML=crumb+QuizDraft.heading(title,qs.length+"문항 · "+total+"점","복습 모드")+'<p class="muted">복습 성적은 최초 성적과 별도로 암호화 저장됩니다. 답안은 60초마다, 회차 목록으로 돌아갈 때 자동 임시저장됩니다.</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="review-count"></strong></div><div class="progress-track"><div id="review-fill" class="progress-fill"></div></div></div><form id="review-form"><section class="quiz-section">'+qs.map((q,i)=>questionHtml(q,i,a[i],c.admin,legacy?.decoratePrompt)).join("")+'</section><div class="submit-panel"><button class="quiz-button primary" type="submit">복습 답안 제출</button><p id="review-status" role="status"></p></div></form>'+(legacy?.vocabPanel?.()||"");
   const form=app.querySelector("#review-form"),save=app.querySelector("#quiz-draft-save"),status=app.querySelector("#review-status"),submit=form.querySelector('button[type="submit"]');
   legacy?.attachVocab?.(form);
@@ -104,7 +104,7 @@ window.QuizReview=(()=>{
      attempted.add(e.day);const response=await GeomorphContent.manifest();
      const d=response.days.find(x=>x.day===e.day&&x.status==="completed"&&x.resultFile);if(!d)throw e;
      const g=await GeoCrypto.readResult(d);if(!Array.isArray(g.rows))throw e;
-     const payload=scope==="geography"?g.rows.map(x=>({ko:x.correctKo,en:x.correctEn})):g.rows.map((x,i)=>({correct:x.correct,explanation:x.explanation||"",material:x.material||"",...(i<8?{accepted:[...new Set([x.correct,...(x.accepted||[])])]}:{rubric:x.rubric})}));
+     const payload=scope==="geography"?g.rows.map(x=>({ko:x.correctKo,en:x.correctEn})):g.rows.map((x,i)=>({correct:x.correct,explanation:x.explanation||"",material:x.material||"",...(GeomorphContent.type(GeomorphContent.layout(d.day),i)==="fill"?{accepted:[...new Set([x.correct,...(x.accepted||[])])]}:GeomorphContent.type(GeomorphContent.layout(d.day),i)==="choice"?{correctChoice:x.correctChoice}:{rubric:x.rubric})}));
      await c.request(c.prefix+(scope==="geography"?"answer-key":"geomorph-answer-key"),"POST",{day:d.day,answers:payload},true);
     }
    }

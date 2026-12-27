@@ -29,3 +29,13 @@ textarea.geomorph-answer{min-height:120px;resize:vertical;line-height:1.65}
 .grade-report .geomorph-figure{padding:8px}
 .grade-report-figure img{max-height:290px}
 @media(max-width:520px){.grade-report-mistake,.grade-report-essay,.grade-report-compare{padding:10px}.grade-report-table{font-size:.8rem}.grade-report-table th,.grade-report-table td{padding:7px 5px}.grade-report-table-wrap{margin-left:0;margin-right:0}}
+
+
+/* New multiple-choice questions retain the existing quiz card layout. */
+.geomorph-choices{border:0;padding:0;margin:12px 0;min-width:0}
+.geomorph-choices legend{font-weight:600;margin-bottom:8px}
+.geomorph-choice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid var(--border,#d8ddd3);border-radius:9px;cursor:pointer}
+.geomorph-choice input{margin-top:3px;flex:none;accent-color:#406b32}
+.geomorph-choice:has(input:checked){border-color:#628752;background:rgba(104,145,76,.12)}
+.geomorph-choice span{min-width:0;overflow-wrap:anywhere}
+.score-grid.geomorph-score-three{grid-template-columns:repeat(3,minmax(0,1fr))}

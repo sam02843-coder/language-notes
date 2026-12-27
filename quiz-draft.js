@@ -8,8 +8,8 @@ window.QuizDraft=(()=>{
  const isAllowed=u=>u?.role==="admin"||u?.role==="standard";
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const digest=async a=>b64(await crypto.subtle.digest("SHA-256",enc.encode(JSON.stringify(a))));
- function normalize(scope,a){
-  const n=scope==="geography"?20:10;
+ function normalize(scope,a,day){
+  const n=scope==="geography"?20:day>=4?18:10;
   return Array.from({length:n},(_,i)=>{const x=a?.[i]||{},str=v=>typeof v==="string"?v:"",method=x.method==="자료 참고"?"자료 참고":"자력 인출";
    return scope==="geography"?(who()?.role==="admin"?{ko:str(x.ko),en:str(x.en),method}:{ko:str(x.ko),en:str(x.en)}):{answer:str(x.answer),method};
   });
@@ -88,7 +88,7 @@ window.QuizDraft=(()=>{
  async function open(scope,day,local){
   const account=who(),id=identity(account),admin=account?.role==="admin",path="/v2/"+(admin?"admin/":"")+"drafts/"+scope+"/"+day,metaKey="quiz-draft-meta:v1:"+id+":"+scope+":"+day;
   let revision=0,loaded=false,key=null,remote=null,initialError=null,conflict=false;
-  const localAnswers=normalize(scope,local);
+  const localAnswers=normalize(scope,local,day);
   const stillCurrent=()=>isAllowed(who())&&identity(who())===id&&who()?.role===account.role;
   function assertAccount(){if(!stillCurrent())throw Error("로그인 상태를 다시 확인해주세요.");}
   const aad=rev=>enc.encode("study-quiz-draft-v1\n"+id+"\n"+scope+"\n"+day+"\n"+rev);
@@ -108,8 +108,8 @@ window.QuizDraft=(()=>{
    if(!row||!Number.isSafeInteger(row.revision)||row.revision<1||typeof row.iv!=="string"||typeof row.data!=="string")throw Error("임시 답안 형식 오류");
    const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(row.iv),additionalData:aad(row.revision)},key.encryption,unb64(row.data));
    const raw=JSON.parse(new TextDecoder().decode(bytes));
-   if(!Array.isArray(raw)||raw.length!==(scope==="geography"?20:10))throw Error("임시 답안 형식 오류");
-   revision=row.revision;remote=normalize(scope,raw);loaded=true;
+   if(!Array.isArray(raw)||raw.length!==(scope==="geography"?20:day>=4?18:10))throw Error("임시 답안 형식 오류");
+   revision=row.revision;remote=normalize(scope,raw,day);loaded=true;
   }
   let answers=localAnswers;
   try{
@@ -156,7 +156,7 @@ window.QuizDraft=(()=>{
      return {safe:localSaved,synced:false,message:(localSaved?"이 기기에 임시 답안을 저장했습니다. ":"답안을 저장하지 못했습니다. ")+message};
     }
    }
-   return track({button,form,read:()=>normalize(scope,read()),persist,initialDirty});
+   return track({button,form,read:()=>normalize(scope,read(),day),persist,initialDirty});
   }
   return {answers,attach};
  }
@@ -165,3 +165,4 @@ window.QuizDraft=(()=>{
  }
  return Object.freeze({open,heading,passwordDialog,track,leave,notice});
 })();
+

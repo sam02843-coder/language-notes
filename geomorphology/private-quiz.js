@@ -3,6 +3,9 @@
 window.GeomorphContent=(()=>{
  const isAdmin=()=>StudyAuth.currentUser()?.role==="admin";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const layout=day=>day>=4?{count:18,fill:10,choice:6,essay:2,fillPoints:5,essayPoints:10}:{count:10,fill:8,choice:0,essay:2,fillPoints:8,essayPoints:18};
+ const type=(l,i)=>i<l.fill?"fill":i<l.fill+l.choice?"choice":"essay";
+ const points=(l,i)=>type(l,i)==="essay"?l.essayPoints:l.fillPoints;
  const filename=day=>"day-"+String(day).padStart(3,"0")+".json";
  async function publicJson(file){const r=await fetch("data/"+file,{cache:"no-store"});if(!r.ok)throw Error("파일 오류");return r.json();}
  async function ownerRequest(path,method="GET",payload,promptUser=false){
@@ -18,9 +21,9 @@ window.GeomorphContent=(()=>{
   if(!Number.isSafeInteger(day)||day<1)throw Error("회차 오류");
   if(day<=2)return publicJson(filename(day));
   const bundle=isAdmin()?await ownerRequest("/"+day):await StudyMembers.api("/v2/geomorph/quiz/"+day);
-  const q=bundle.quiz;
-  if(q?.day!==day||!Array.isArray(q.questions)||q.questions.length!==10||typeof bundle.svg09!=="string"||typeof bundle.svg10!=="string")throw Error("서버 문항 형식 오류");
-  return {...q,questions:q.questions.map((x,i)=>i<8?x:{...x,privateSvg:i===8?bundle.svg09:bundle.svg10})};
+  const q=bundle.quiz,l=layout(day);
+  if(q?.day!==day||!Array.isArray(q.questions)||q.questions.length!==l.count||typeof bundle.svg09!=="string"||typeof bundle.svg10!=="string")throw Error("서버 문항 형식 오류");
+  return {...q,questions:q.questions.map((x,i)=>type(l,i)!=="essay"?x:{...x,privateSvg:i===l.fill+l.choice?bundle.svg09:bundle.svg10})};
  }
  function figure(q){
   if(!q.image)return "";
@@ -54,10 +57,11 @@ window.GeomorphContent=(()=>{
    upload.disabled=true;try{const payload=JSON.parse(await file.text());if(!Number.isInteger(payload.quiz?.day)||payload.quiz.day<3)throw Error("DAY3 이후만 등록 가능합니다.");
     if(!confirm("DAY"+payload.quiz.day+"의 문제와 그림을 비공개 서버에 등록할까요?"))return;
     const r=await ownerRequest("","POST",payload,true);if(!r.ok)throw Error("등록 실패");
-    const saved=await ownerRequest("/"+payload.quiz.day);if(saved.quiz?.day!==payload.quiz.day||saved.svg09!==payload.svg09||saved.svg10!==payload.svg10||saved.quiz.sourceDay!==payload.quiz.sourceDay||saved.quiz.date!==payload.quiz.date||saved.quiz.tip!==payload.quiz.tip||saved.quiz.questions.some((x,i)=>["number","type","points","prompt","image","caption"].some(k=>x[k]!==payload.quiz.questions[i]?.[k])))throw Error("등록 후 검증 실패");
+    const saved=await ownerRequest("/"+payload.quiz.day);if(saved.quiz?.day!==payload.quiz.day||saved.svg09!==payload.svg09||saved.svg10!==payload.svg10||saved.quiz.sourceDay!==payload.quiz.sourceDay||saved.quiz.date!==payload.quiz.date||saved.quiz.tip!==payload.quiz.tip||saved.quiz.questions.some((x,i)=>["number","type","points","prompt","image","caption","options"].some(k=>JSON.stringify(x[k])!==JSON.stringify(payload.quiz.questions[i]?.[k]))))throw Error("등록 후 검증 실패");
     status.textContent="비공개 서버 등록 및 확인 완료";await onRefresh();
    }catch(e){status.textContent="등록 실패: "+(e?.message||"서버 확인 필요");}finally{upload.disabled=false;}
   };
  }
- return Object.freeze({manifest,load,figure,appendAdminPanel});
+ return Object.freeze({manifest,load,figure,appendAdminPanel,layout,type,points});
 })();
+
