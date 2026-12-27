@@ -6,7 +6,7 @@
  const sameUser=()=>window.StudyAuth?.currentUser()?.id===user.id;
  const make=(tag,txt="",cls="")=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;};
  const labels={en:"영어",ja:"일본어",kanji:"한자",es:"스페인어"};
- const colors={en:"#b79f7a",es:"#61b4a8",ja:"#77aacb",kanji:"#77aacb"};
+ const colors={en:"#ba9e73",es:"#52b6a9",ja:"#6fabd1",kanji:"#6fabd1"};
  const groups=[["en","영어",colors.en],["es","스페인어",colors.es],["ja","일본어·한자",colors.ja]];
  const fmt=n=>n.toLocaleString("ko-KR");
  const cardParts=id=>{const [day,type,index]=id.split("-");return {day:Number(day),type,index:Number(index)};};
@@ -105,7 +105,7 @@
   const setButton=metric("누적 복습 세트",stats.sets.length,"회",true),panel=history(stats.sets,()=>setHistoryOpen(false,true));setButton.setAttribute("aria-expanded","false");setButton.setAttribute("aria-controls",panel.id);
   function setHistoryOpen(open,focus=false){panel.hidden=!open;setButton.setAttribute("aria-expanded",String(open));if(focus)setButton.focus();}
   setButton.addEventListener("click",()=>setHistoryOpen(panel.hidden));
-  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 재시도 횟수 TOP 5",stats.daily),rankSection("무작위 복습 시 재시도 횟수 TOP 5",stats.review),shareSection(counts),make("p","카드별 시도와 복습 세트는 통계 기능 추가 이후의 기록만 집계합니다.","language-stats-note"));content.hidden=false;
+  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 재시도 횟수 TOP 5",stats.daily),rankSection("무작위 복습 시 재시도 횟수 TOP 5",stats.review),shareSection(counts));content.hidden=false;
   status.textContent=data.pending?"동기화 대기 중인 완료 기록을 함께 표시합니다.":"";
  }
  async function load(){

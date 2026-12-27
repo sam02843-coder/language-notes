@@ -68,7 +68,7 @@ a.reset-row {display:flex;text-decoration:none;color:inherit;}
 .language-rank-label{overflow-wrap:anywhere;line-height:1.35;font-weight:650}
 .language-rank-label small{display:block;color:var(--muted);font-size:11px;font-weight:400}
 .language-rank-track{height:9px;background:#eef0ec;border-radius:5px;overflow:hidden}
-.language-rank-fill{height:100%;border-radius:5px;background:var(--rank-color,#b79f7a)}
+.language-rank-fill{height:100%;border-radius:5px;background:var(--rank-color,#ba9e73)}
 .language-rank-count{font-variant-numeric:tabular-nums;white-space:nowrap}
 .language-rank-more{margin-top:12px}
 .language-rank-more summary.language-rank-toggle{background:#f6f7f4;min-height:38px;padding:9px 12px;font-size:13px;justify-content:center;border-radius:9px;gap:7px}
@@ -101,5 +101,4 @@ a.reset-row {display:flex;text-decoration:none;color:inherit;}
 .language-review-word strong{display:block;overflow-wrap:anywhere}
 .language-review-word p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .language-review-word .language-review-attempts{align-self:center;font-size:12px;white-space:nowrap}
-.language-stats-note{color:var(--muted);font-size:12px;margin:8px 0 0}
 @media(max-width:480px){.language-stats-metrics{gap:5px}.language-stats-metrics .stats-metric{padding:6px 0}.language-stats-metrics .stats-metric span{font-size:11px}.language-rank-row{gap:6px;grid-template-columns:19px minmax(70px,1.35fr) minmax(22px,1fr) max-content}.language-stats-share{gap:12px}.language-stats-donut{width:108px;height:108px;flex-basis:108px}.language-stats-donut-center{width:80px;height:80px}.language-stats-donut-center strong{font-size:22px}.language-stats-legend-row{gap:5px;font-size:14px}.language-stats-legend-row strong{font-size:13px}}
