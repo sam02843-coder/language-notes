@@ -148,12 +148,6 @@ function syncExtra(){
    catch(e){msg.textContent=e?.message||"잠금 해제 실패";submit.disabled=false;}
   });return form;
  }
- if(StudySync.hasLocal()){
-  const wrap=$("div","sync-import");
-  wrap.append(btn("기존 기기 기록 가져오기","sync-import-link",()=>{
-   if(confirm("이 기기에 남아 있는 비로그인 학습 기록을 로그인 기록에 추가할까요?"))StudySync.importLocal();
-  }));return wrap;
- }
  return null;
 }
 window.addEventListener("study-sync-status",updateSyncStatus);
@@ -308,7 +302,7 @@ function createLanguageSearch(){
     if(ownerSync()&&!StudySync.ready()){
      close();document.getElementById("sync-unlock-password")?.focus();return;
     }
-    close();startDay(card.day,card.lang,"normal","list");
+    close();startDay(card.day,card.lang,"normal","list",card.id);
    }));
    results.replaceChildren(fragment);results.hidden=false;results.scrollTop=0;
   }catch(error){if(ticket===request&&open&&form.isConnected)message("검색할 단어 목록을 불러오지 못했습니다. 다시 시도해 주세요.");}
@@ -355,13 +349,13 @@ function renderHome(){
  });root.append(list);
  window.scrollTo(0,0);
 }
-async function startDay(day,lang,dir="normal",view="cards"){
+async function startDay(day,lang,dir="normal",view="cards",searchTarget=null){
  if(ownerSync()&&!StudySync.ready()){renderHome();return;}
  const ticket=++navigation;showLoading();
  try{
   const [pool,details]=await Promise.all([hydrate(cardRefs(DAYS.find(d=>d.day===day),lang)),lang==="ja"?Promise.resolve({en:{},es:{}}):getWordDetails(day)]);if(ticket!==navigation)return;
   const key=progressKey(day,lang,dir),known=readKnown(key);
-  session={mode:"daily",view,day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false};renderStudy(true);
+  session={mode:"daily",view,day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false,searchTarget:view==="list"&&pool.some(c=>c.id===searchTarget)?searchTarget:null};renderStudy(true);
  }catch(e){if(ticket===navigation)showError(e);}
 }
 // Member-only scope selection. Never use guest completion records for a member.
@@ -576,14 +570,15 @@ function setVocabularyKnown(s,card,dir,value){
   updateVocabularyList(s);alert("암기 기록을 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.");
  }
 }
-function vocabularyText(card,details){
+function vocabularyText(card,details,highlight=false){
  const [a,b,c,d,e]=card.data,box=$("div","vocab-text");
  let word=a,meaning=b,lang=card.type==="en"?"en":card.type==="es"?"es":"ja";
  if(card.type==="kanji"||card.type==="ja"){
   if(b&&b!==a)word=a+"（"+b+"）";
   meaning=c;
  }
- const term=$("strong","vocab-word",word);term.lang=lang;
+ const term=$("strong","vocab-word",highlight?"":word);term.lang=lang;
+ if(highlight)term.append($("mark","vocab-search-mark",word));
  const detail=$("span","vocab-meaning",meaning);detail.lang=card.type==="es"?"en":"ko";
  if(card.type==="es"){
   const korean=details?.es?.[a];
@@ -617,7 +612,9 @@ function vocabularyText(card,details){
  return box;
 }
 function vocabularyRow(s,card,knownByDir){
- const row=$("div","vocab-row");row.append(vocabularyText(card,s.details));
+ const row=$("div","vocab-row"),highlight=s.searchTarget===card.id;
+ if(highlight)row.classList.add("vocab-search-target");
+ row.append(vocabularyText(card,s.details,highlight));
  for(const dir of listDirections(s)){
   const cell=$("label","vocab-check"),input=$("input");input.type="checkbox";input.checked=knownByDir.get(dir).has(card.id);
   input.dataset.vocabId=card.id;input.dataset.vocabDir=dir;
@@ -682,7 +679,7 @@ function selectStudyView(s,view,dir=s.dir){
  }
  if(view==="cards"&&dir!==s.dir){startDay(s.day,s.lang,dir);return;}
  if(s.view===view)return;
- s.view=view;s.flipped=false;reconcileStudyKnown(s);renderStudy();
+ s.searchTarget=null;s.view=view;s.flipped=false;reconcileStudyKnown(s);renderStudy();
 }
 function studyModes(s){
  const modes=$("div","mode-row");
@@ -716,7 +713,13 @@ function renderStudy(scroll=false){
  if(s.mode==="daily"||memberRandom(s)){
   layout.append(studyModes(s));
   if(s.view==="list"){
-   layout.append(s.mode==="random"?renderRandomVocabularyList(s):renderVocabularyList(s));root.append(layout);window.languageStudyAd?.remove();if(scroll)window.scrollTo(0,0);return;
+   layout.append(s.mode==="random"?renderRandomVocabularyList(s):renderVocabularyList(s));root.append(layout);window.languageStudyAd?.remove();
+   if(scroll){
+    const target=s.searchTarget?layout.querySelector(".vocab-search-target"):null;
+    if(target)requestAnimationFrame(()=>{if(session===s&&s.view==="list"&&target.isConnected)target.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});});
+    else window.scrollTo(0,0);
+   }
+   return;
   }
  }
  if(s.queue.length){

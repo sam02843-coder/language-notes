@@ -243,16 +243,6 @@ window.StudySync=(()=>{
   try{await syncSettled();}catch{schedule(0);throw Error("초기화 기록은 이 기기에 저장되었지만 서버 반영이 끝나지 않았습니다. 다시 동기화해 주세요.");}
   return decks.size;
  }
- function anonymousRecords(){
-  const out=[];
-  try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!deckRE.test(key||""))continue;const ids=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(ids)&&ids.length)out.push([key,ids]);}}catch{}
-  return out;
- }
- function importLocal(){
-  if(!ready())return;
-  for(const [deck,ids] of anonymousRecords())for(const id of ids)if(!known(deck).has(id))try{mark(deck,id);}catch{}
-  changed();schedule();
- }
  function lock(){
   epoch++;keys=null;initialized=false;states.clear();remote.clear();clearTimeout(timer);
   try{sessionStorage.removeItem(SESSION);}catch{}
@@ -280,5 +270,5 @@ window.StudySync=(()=>{
   let remember=false;try{remember=localStorage.getItem("geo-quiz-screen-lock:v1")==="unlocked";}catch{}
   return await saveCredentials(await K.derive(password),remember);
  }
- return Object.freeze({draftCredentials,adminRequest,enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,importLocal,hasLocal:()=>anonymousRecords().length>0,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
+ return Object.freeze({draftCredentials,adminRequest,enabled,owner,ready,prepare,initialize,unlock,known,attempts,resetStamp,mark,unmark,reset,resetAll,status:()=>status+(localError?" · 기기 저장 오류":""),syncNow,flushLocal,lock});
 })();
