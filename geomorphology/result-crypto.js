@@ -128,8 +128,20 @@ window.GeoCrypto = (() => {
     if(generation!==epoch||!owner()||(activeSession&&activeSession!==savedSession()))throw Error("RESULT_LOCKED");
     return grade;
   }
+  async function readReport(d){
+    if(!await ready())throw Error("RESULT_LOCKED");
+    if(!Number.isSafeInteger(d.day)||d.day<1||d.sourceDay!==d.day)throw Error("회차 오류");
+    const generation=epoch,key=activeKey,id=activeId;
+    const res=await fetch(new URL("day-"+String(d.day).padStart(3,"0")+"-report.enc.json",dataBase),{cache:"no-store"});
+    if(res.status===404)return null;
+    if(!res.ok)throw Error("암호화 총평 자료를 불러오지 못했습니다.");
+    const report=await decryptEnvelope(await res.json(),key,id,d.day,d.sourceDay);
+    if(generation!==epoch||!owner()||(activeSession&&activeSession!==savedSession()))throw Error("RESULT_LOCKED");
+    if(report?.kind!=="geomorph-report"||report.version!==1||report.day!==d.day||report.sourceDay!==d.sourceDay)throw Error("총평 자료 형식 오류");
+    return report;
+  }
   function rememberGrade(day,result){grades.set(day,result);}
   function cachedGrade(day){return owner()&&(!activeSession||activeSession===savedSession())?grades.get(day)||null:null;}
   function lock(){epoch++;activeKey=null;activeId=null;activeSession=null;inFlight=null;restoreFlight=null;grades.clear();}
-  return {verifyLoginPassword,generateKeyring,validateKeyring,getKeyring,unlockWithKeyring,unlock,ready,decryptEnvelope,readResult,rememberGrade,cachedGrade,lock};
+  return {verifyLoginPassword,generateKeyring,validateKeyring,getKeyring,unlockWithKeyring,unlock,ready,decryptEnvelope,readResult,readReport,rememberGrade,cachedGrade,lock};
 })();

@@ -8,3 +8,24 @@ textarea.geomorph-answer{min-height:120px;resize:vertical;line-height:1.65}
 .geomorph-rubric select{font:inherit;padding:8px;min-width:80px;margin-top:6px}
 .grade-body{word-break:break-word;white-space:pre-wrap}
 .geomorph-figure figcaption,.geomorph-rubric{white-space:normal}
+
+.grade-report{margin:20px 0 28px}
+.grade-report h3{font-size:1.12rem;margin:24px 0 10px;color:inherit}
+.grade-report h4{font-size:1rem;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.grade-report-lead{font-weight:700;line-height:1.6}
+.grade-report-text,.grade-report-answer span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.grade-report-source{font-size:.84rem;color:#666;overflow-wrap:anywhere;line-height:1.5;margin:10px 0 0}
+.grade-report-mistake,.grade-report-essay,.grade-report-compare{border:1px solid #e1dfd9;border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+.grade-report-points{white-space:nowrap;font-variant-numeric:tabular-nums}
+.grade-report-answer{display:grid;gap:3px;background:#f5f6f2;padding:9px 12px;border-radius:8px;margin:8px 0}
+.grade-report-answer strong{font-size:.85rem;color:#526358}
+.grade-report-table-wrap{overflow-x:auto;max-width:100%;margin:8px 0;scrollbar-width:thin}
+.grade-report-table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.45;table-layout:auto}
+.grade-report-table th,.grade-report-table td{padding:9px 7px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e2df;overflow-wrap:anywhere;min-width:34px}
+.grade-report-table th{background:#f2f4ef;font-weight:700;color:#40523d;white-space:nowrap}
+.grade-report-table .report-first{font-weight:600}
+.grade-report-table td:last-child{min-width:50px}
+.grade-report-table tr:last-child td{border-bottom:0}
+.grade-report .geomorph-figure{padding:8px}
+.grade-report-figure img{max-height:290px}
+@media(max-width:520px){.grade-report-mistake,.grade-report-essay,.grade-report-compare{padding:10px}.grade-report-table{font-size:.8rem}.grade-report-table th,.grade-report-table td{padding:7px 5px}.grade-report-table-wrap{margin-left:0;margin-right:0}}
