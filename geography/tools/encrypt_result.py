@@ -20,7 +20,18 @@ def validate_grade(d):
     assert all(set(("number","ko","en","correctKo","correctEn","koScore","enScore","method","clue","explanation","material")) <= r.keys() for r in rows)
     assert d["koScore"]==sum(r["koScore"] for r in rows)
     assert d["enScore"]==sum(r["enScore"] for r in rows)
-    assert d["score"]==d["koScore"]+d["enScore"]
+    for r in rows:
+        if r.get("type")=="choice":
+            assert r["koScore"]==0 and r["enScore"]==0
+            assert r["ko"]==r["en"]==r["correctKo"]==r["correctEn"]==""
+            assert isinstance(r["choice"],str) and re.fullmatch(r"[A-E]?",r["choice"])
+            assert isinstance(r["correctChoice"],str) and re.fullmatch(r"[A-E]",r["correctChoice"])
+            assert type(r["choiceScore"]) is int and r["choiceScore"]==(5 if r["choice"]==r["correctChoice"] else 0)
+        else:
+            assert r.get("choiceScore",0)==0
+    choice_total=sum(r.get("choiceScore",0) for r in rows)
+    assert d.get("choiceScore",0)==choice_total
+    assert d["score"]==d["koScore"]+d["enScore"]+choice_total
     assert d["self"]==sum(r["method"]=="자력 인출" for r in rows)
     assert d["reference"]==sum(r["method"]=="자료 참고" for r in rows)
     assert isinstance(d["note"],str) and isinstance(d["reviewNote"],str)

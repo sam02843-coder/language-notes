@@ -6,6 +6,46 @@ window.GeoContent=(()=>{
  const filename=day=>"day-"+String(day).padStart(3,"0")+".json";
  const svgName=(day,n)=>"day-"+String(day).padStart(3,"0")+"-q"+String(n).padStart(2,"0")+".svg";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+ // Multiple-choice prompts use five final A.–E. lines, so old D1 quiz strings remain valid.
+ function choice(q){
+  if(typeof q!=="string")return null;
+  const lines=q.split("\n"),opts=lines.slice(-5);
+  if(lines.length<6||opts.some((x,i)=>!x.startsWith(String.fromCharCode(65+i)+". ")||!x.slice(3).trim()))return null;
+  return {stem:lines.slice(0,-5).join("\n"),options:opts.map(x=>x.slice(3))};
+ }
+ const letter=x=>typeof x==="string"&&/^[A-E]$/.test(x)?x:"";
+ const selected=a=>letter(a?.choice??a?.ko);
+ function choose(a,value){const v=letter(value);a.ko=v;a.en=v;} // compatible draft and pre-upgrade submission wire format
+ function choiceField(q,a,i,mode,decorate){
+  const c=choice(q);if(!c)return "";
+  const name="geo-choice-"+mode+"-"+i,attrs=mode==="review"?' data-i="'+i+'" data-k="choice"':mode==="admin"?' data-index="'+i+'" data-field="choice"':' data-i="'+i+'" data-field="choice"';
+  return '<fieldset class="geo-choice" lang="en"><legend>Select one answer (5 points)</legend>'+c.options.map((option,j)=>{
+   const v=String.fromCharCode(65+j),id=name+"-"+v,caption=v+". "+option;
+   return '<div class="geo-choice-option"><input type="radio" name="'+name+'" id="'+id+'"'+attrs+' value="'+v+'" aria-label="'+esc(caption)+'" '+(selected(a)===v?"checked":"")+'><label for="'+id+'">'+(decorate?v+".":esc(caption))+'</label>'+(decorate?'<span>'+decorate(option)+'</span>':"")+'</div>';
+  }).join("")+'</fieldset>';
+ }
+ function promptHtml(q){
+  const c=choice(q);return '<p class="question-text" lang="en">'+esc(c?c.stem:q)+'</p>'+(c?'<ol type="A" class="geo-choice-list" lang="en">'+c.options.map(o=>'<li>'+esc(o)+'</li>').join("")+'</ol>':"");
+ }
+ function choiceText(q,v){const c=choice(q),x=letter(v);return x?(c?x+". "+c.options[x.charCodeAt(0)-65]:x):"미응답";}
+ const correctChoice=r=>letter(r.correctChoice??r.correctKo);
+ const choicePoints=r=>r.choiceScore===5||(!Object.hasOwn(r,"choiceScore")&&r.koScore+r.enScore===5)?5:0;
+ function parts(rows,qs=[]){
+  const totals={koScore:0,enScore:0,choiceScore:0,koMax:0,enMax:0,choiceMax:0};
+  rows.forEach((r,i)=>{if(r.type==="choice"||choice(qs[i])){totals.choiceMax+=5;totals.choiceScore+=choicePoints(r);}else{totals.koMax+=3;totals.enMax+=2;totals.koScore+=r.koScore;totals.enScore+=r.enScore;}});
+  return totals;
+ }
+ function keyRow(r){return r.type==="choice"?{ko:correctChoice(r),en:correctChoice(r)}:{ko:r.correctKo,en:r.correctEn};}
+ function scoreGrid(rows,qs){
+  const t=parts(rows,qs);
+  return '<div class="score-grid"><div>한국어 전문용어<strong>'+t.koScore+' / '+t.koMax+'</strong></div><div>영어 전문용어<strong>'+t.enScore+' / '+t.enMax+'</strong></div>'+(t.choiceMax?'<div>선다형<strong>'+t.choiceScore+' / '+t.choiceMax+'</strong></div>':"")+'</div>';
+ }
+ function gradeLabel(r,q){return r.type==="choice"||choice(q)?choicePoints(r)+"/5점":"한 "+r.koScore+"/3 · 영 "+r.enScore+"/2";}
+ function modelLabel(r,q){return r.type==="choice"||choice(q)?choiceText(q,correctChoice(r)):r.correctKo;}
+ function answerHtml(r,q,model=false){return r.type==="choice"||choice(q)?esc(choiceText(q,model?correctChoice(r):selected(r))):model?'<strong>'+esc(r.correctKo)+'</strong><span lang="en">'+esc(r.correctEn)+'</span>':esc(r.ko||"미응답")+' / '+esc(r.en||"미응답");}
+ function retryHtml(r,q){return choice(q)?esc(choiceText(q,selected(r))):esc(r.ko||"미응답")+' / '+esc(r.en||"미응답");}
+
  async function publicJson(file){const r=await fetch("data/"+file,{cache:"no-store"});if(!r.ok)throw Error("문항 파일 오류");return r.json();}
  async function ownerRequest(path,method="GET",payload,promptUser=false){
   if(!isAdmin())throw Error("권한이 없습니다.");
@@ -82,5 +122,5 @@ window.GeoContent=(()=>{
    }catch(e){status.textContent="등록 실패: "+(e?.message||"서버 확인 필요");}finally{upload.disabled=false;}
   };
  }
- return Object.freeze({filename,manifest,load,figure,diagramText,appendAdminPanel});
+ return Object.freeze({filename,manifest,load,figure,diagramText,appendAdminPanel,choice,choiceField,choose,selected,choiceText,promptHtml,parts,choicePoints,keyRow,scoreGrid,gradeLabel,modelLabel,answerHtml,retryHtml});
 })();

@@ -44,7 +44,7 @@ window.QuizReview=(()=>{
   if(scope==="geography"){
     if(refs.some(r=>r.file!==GeoContent.filename(r.day)))throw Error("문항 식별자 오류");
     const days=[...new Set(refs.map(r=>r.day))],byDay=new Map(await Promise.all(days.map(async day=>[day,await GeoContent.load(day)])));
-    return refs.map((r,i)=>{const q=byDay.get(r.day),prompt=q.sections.flatMap(s=>s.qs)[r.index];return {...r,prompt,number:i+1,type:"dual",points:5,privateFigure:GeoContent.figure(q,r.index+1)};});
+    return refs.map((r,i)=>{const q=byDay.get(r.day),prompt=q.sections.flatMap(s=>s.qs)[r.index];return {...r,prompt,number:i+1,type:GeoContent.choice(prompt)?"choice":"dual",points:5,privateFigure:GeoContent.figure(q,r.index+1)};});
    }
    const files=[...new Set(refs.map(r=>r.file))],map=new Map(await Promise.all(files.map(async f=>{
    const r=await fetch("data/"+f,{cache:"no-store"});if(!r.ok)throw Error("문항 파일 오류");const q=await r.json(),items=scope==="geography"?q.sections?.flatMap(s=>s.qs):q.questions;
@@ -57,9 +57,9 @@ window.QuizReview=(()=>{
  const normal=(scope,items,n,admin)=>Array.from({length:n},(_,i)=>{const x=items?.[i]||{},str=(v,max)=>typeof v==="string"?v.slice(0,max):"",method=x.method==="자료 참고"?"자료 참고":"자력 인출";return scope==="geography"?{ko:str(x.ko,300),en:str(x.en,300),...(admin?{method}:{})}:{answer:str(x.answer,i<8?300:4000),...(admin?{method}:{})};});
  function methodHtml(i,a){return '<fieldset class="method-row"><legend>인출 방식</legend>'+["자력 인출","자료 참고"].map((m,j)=>'<input type="radio" id="rev-method-'+i+'-'+j+'" name="rev-method-'+i+'" data-i="'+i+'" data-k="method" value="'+m+'" '+(a.method===m?"checked":"")+'><label for="rev-method-'+i+'-'+j+'">'+m+'</label>').join("")+'</fieldset>';}
  function questionHtml(q,i,a,admin,decoratePrompt){
-  const points=' <strong>('+q.points+'점)</strong>',lead='<article class="question"><p class="question-text"'+(q.type==="dual"?' lang="en"':'')+'><span class="question-num">Q'+(i+1)+'.</span> '+(decoratePrompt?decoratePrompt(q.prompt):esc(q.prompt))+points+'</p>';
-  const figure=q.type==="dual"?(q.privateFigure||""):q.image?'<figure class="geomorph-figure"><img src="data/'+esc(q.image)+'" alt="'+esc(q.caption||"서술형 자료")+'"><figcaption>'+esc(q.caption||"")+' · <a href="data/'+esc(q.image)+'" target="_blank" rel="noopener">그림 크게 보기</a></figcaption></figure>':"";
-  const field=q.type==="dual"?'<div class="answer-grid"><label>한국어 전문용어 (3점)<input maxlength="300" data-i="'+i+'" data-k="ko" autocomplete="off" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input maxlength="300" data-i="'+i+'" data-k="en" autocapitalize="none" autocomplete="off" value="'+esc(a.en)+'"></label></div>':q.type==="fill"?'<label>답안<input class="geomorph-answer" maxlength="300" data-i="'+i+'" data-k="answer" autocomplete="off" value="'+esc(a.answer)+'"></label>':'<label>답안<textarea class="geomorph-answer" maxlength="4000" data-i="'+i+'" data-k="answer">'+esc(a.answer)+'</textarea></label>';
+  const mc=q.type==="choice"?GeoContent.choice(q.prompt):null,stem=mc?mc.stem:q.prompt,points=' <strong>('+q.points+'점)</strong>',lead='<article class="question"><p class="question-text"'+(q.type==="dual"||mc?' lang="en"':'')+'><span class="question-num">Q'+(i+1)+'.</span> '+(decoratePrompt?decoratePrompt(stem):esc(stem))+points+'</p>';
+  const figure=q.type==="dual"||mc?(q.privateFigure||""):q.image?'<figure class="geomorph-figure"><img src="data/'+esc(q.image)+'" alt="'+esc(q.caption||"서술형 자료")+'"><figcaption>'+esc(q.caption||"")+' · <a href="data/'+esc(q.image)+'" target="_blank" rel="noopener">그림 크게 보기</a></figcaption></figure>':"";
+  const field=mc?GeoContent.choiceField(q.prompt,a,i,"review",decoratePrompt):q.type==="dual"?'<div class="answer-grid"><label>한국어 전문용어 (3점)<input maxlength="300" data-i="'+i+'" data-k="ko" autocomplete="off" value="'+esc(a.ko)+'"></label><label>English technical term (2 points)<input maxlength="300" data-i="'+i+'" data-k="en" autocapitalize="none" autocomplete="off" value="'+esc(a.en)+'"></label></div>':q.type==="fill"?'<label>답안<input class="geomorph-answer" maxlength="300" data-i="'+i+'" data-k="answer" autocomplete="off" value="'+esc(a.answer)+'"></label>':'<label>답안<textarea class="geomorph-answer" maxlength="4000" data-i="'+i+'" data-k="answer">'+esc(a.answer)+'</textarea></label>';
   return lead+figure+field+(admin?methodHtml(i,a):"")+'</article>';
  }
  async function show(scope,slot,app,legacy){
@@ -109,13 +109,13 @@ window.QuizReview=(()=>{
      attempted.add(e.day);const response=await fetch("data/manifest.json",{cache:"no-store"});if(!response.ok)throw e;
      const d=(await response.json()).days.find(x=>x.day===e.day&&x.status==="completed"&&x.resultFile);if(!d)throw e;
      const g=await GeoCrypto.readResult(d);if(!Array.isArray(g.rows))throw e;
-     const payload=scope==="geography"?g.rows.map(x=>({ko:x.correctKo,en:x.correctEn})):g.rows.map((x,i)=>({correct:x.correct,explanation:x.explanation||"",material:x.material||"",...(i<8?{accepted:[...new Set([x.correct,...(x.accepted||[])])]}:{rubric:x.rubric})}));
+     const payload=scope==="geography"?g.rows.map(GeoContent.keyRow):g.rows.map((x,i)=>({correct:x.correct,explanation:x.explanation||"",material:x.material||"",...(i<8?{accepted:[...new Set([x.correct,...(x.accepted||[])])]}:{rubric:x.rubric})}));
      await c.request(c.prefix+(scope==="geography"?"answer-key":"geomorph-answer-key"),"POST",{day:d.day,answers:payload},true);
     }
    }
   };
   async function finish(rows,criteria){
-   const minimal=rows.map((r,i)=>qs[i].type==="dual"?{day:r.day,index:r.index,ko:r.ko,en:r.en,koScore:r.koScore,enScore:r.enScore,...(c.admin?{method:a[i].method}:{})}:{day:r.day,index:r.index,answer:r.answer,score:r.score===null?criteria[i].reduce((n,x)=>n+x,0):r.score,...(r.score===null?{criteria:criteria[i]}:{}),...(c.admin?{method:a[i].method}:{})});
+   const minimal=rows.map((r,i)=>qs[i].type==="choice"?{day:r.day,index:r.index,answer:GeoContent.selected(a[i]),score:GeoContent.choicePoints(r),...(c.admin?{method:a[i].method}:{})}:qs[i].type==="dual"?{day:r.day,index:r.index,ko:r.ko,en:r.en,koScore:r.koScore,enScore:r.enScore,...(c.admin?{method:a[i].method}:{})}:{day:r.day,index:r.index,answer:r.answer,score:r.score===null?criteria[i].reduce((n,x)=>n+x,0):r.score,...(r.score===null?{criteria:criteria[i]}:{}),...(c.admin?{method:a[i].method}:{})});
    const score=minimal.reduce((n,r)=>n+(r.score??(r.koScore+r.enScore)),0);
    record=await c.write("result",record,{rows:minimal,score,total,completedAt:new Date().toISOString()});
    autosave.finish();clearLegacy();
@@ -127,7 +127,7 @@ window.QuizReview=(()=>{
    form.innerHTML='<section class="submit-panel"><h2>서술형 자기 채점</h2><p>모범답안과 배점 기준을 확인해 점수를 선택하세요. 저장하면 복습 성적이 갱신됩니다.</p>'+essay.map(({r,i})=>'<details class="grade-item" open><summary>Q'+(i+1)+'. 서술형</summary><div class="grade-body"><div><span class="grade-label">작성 답안</span>'+esc(r.answer||"미응답")+'</div><div class="grade-answer"><span class="grade-label">모범 답안</span>'+esc(r.correct)+'</div>'+r.rubric.map((c,j)=>'<label class="geomorph-rubric">'+esc(c.label)+' ('+c.max+'점)<br><select required data-essay="'+i+'" data-criterion="'+j+'"><option value="">점수 선택</option>'+Array.from({length:c.max+1},(_,s)=>'<option value="'+s+'">'+s+'점</option>').join("")+'</select></label>').join("")+'</div></details>').join("")+'<button class="quiz-button primary" type="submit">자기 채점 결과 저장</button><p role="status" id="review-self-status"></p></section>';
    autosave.finish();save.hidden=true;form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector("button"),msg=form.querySelector("#review-self-status");if(b.disabled)return;b.disabled=true;msg.textContent="암호화 저장 중…";try{const scores={};for(const {i,r} of essay)scores[i]=r.rubric.map(()=>0);for(const el of form.querySelectorAll("select")){if(el.value==="")throw Error("점수를 선택해주세요.");scores[Number(el.dataset.essay)][Number(el.dataset.criterion)]=Number(el.value);}await finish(rows,scores);}catch(e){msg.textContent=errMsg(e);b.disabled=false;}};
   }
-  form.oninput=e=>{const i=Number(e.target.dataset.i),k=e.target.dataset.k;if(!a[i]||!Object.hasOwn(a[i],k))return;a[i][k]=e.target.value;progress();};
+  form.oninput=e=>{const i=Number(e.target.dataset.i),k=e.target.dataset.k;if(!a[i])return;if(k==="choice"&&qs[i].type==="choice")GeoContent.choose(a[i],e.target.value);else if(Object.hasOwn(a[i],k))a[i][k]=e.target.value;else return;progress();};
   const autosave=QuizDraft.track({button:save,form,read:()=>a,persist,initialDirty});
   form.onsubmit=async e=>{e.preventDefault();if(busy||!confirm("복습 답안을 제출할까요? 기존 최초 성적은 변경되지 않습니다."))return;setBusy(true);status.textContent="채점 중…";try{await autosave.pause();const saved=await persist(JSON.parse(JSON.stringify(a)),true);if(!saved.synced){status.textContent=saved.message;return;}const rows=await grade();if(rows.some(r=>r.score===null)){selfgrade(rows);return;}await finish(rows,{});}catch(e){status.textContent=errMsg(e);}finally{autosave.resume();setBusy(false);}};
   progress();window.scrollTo(0,0);return true;

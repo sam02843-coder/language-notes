@@ -107,3 +107,16 @@
 .grade-diagram{margin:0;display:grid;gap:6px;max-width:100%;min-width:0}
 .grade-diagram img{display:block;width:100%;height:auto;max-width:640px;border:1px solid var(--geo-line);border-radius:10px;background:#f7faf4}
 .grade-diagram figcaption{font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
+
+/* A–E choice items retain the existing geography quiz visual style. */
+.geo-choice{border:0;margin:10px 0 0;padding:0;display:grid;gap:7px;min-width:0}
+.geo-choice legend{font-size:13px;color:var(--muted);padding:0 0 6px;font-weight:650}
+.geo-choice-option{display:flex;align-items:baseline;gap:9px;border:1px solid #dbe2d3;border-radius:9px;background:#fff;padding:10px;line-height:1.5;min-height:44px}
+.geo-choice-option:has(input:checked){background:var(--geo-tint);border-color:#a6c584}
+.geo-choice-option input{flex:0 0 auto;accent-color:var(--geo-deep);align-self:center}
+.geo-choice-option label{cursor:pointer;color:var(--ink);font-weight:600}
+.geo-choice-option label:last-child{flex:1}
+.geo-choice-option span{min-width:0;flex:1;overflow-wrap:anywhere}
+.geo-choice-list{padding-left:1.5em;margin:8px 0;line-height:1.6}
+.score-grid:has(>div:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.score-grid:has(>div:nth-child(3)) strong{font-size:20px}.score-grid:has(>div:nth-child(3)) div{padding:10px}}
