@@ -6,7 +6,7 @@
  const sameUser=()=>window.StudyAuth?.currentUser()?.id===user.id;
  const make=(tag,txt="",cls="")=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;};
  const labels={en:"영어",ja:"일본어",kanji:"한자",es:"스페인어"};
- const colors={en:"var(--en)",es:"var(--es)",ja:"var(--ja)",kanji:"var(--ja)"};
+ const colors={en:"var(--en-tint)",es:"var(--es-tint)",ja:"var(--ja-tint)",kanji:"var(--ja-tint)"};
  const groups=[["en","영어",colors.en],["es","스페인어",colors.es],["ja","일본어·한자",colors.ja]];
  const fmt=n=>n.toLocaleString("ko-KR");
  const cardParts=id=>{const [day,type,index]=id.split("-");return {day:Number(day),type,index:Number(index)};};
