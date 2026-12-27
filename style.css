@@ -124,22 +124,48 @@ h1{font-size:clamp(29px,5vw,42px);line-height:1.24;letter-spacing:-1.5px;font-we
 .sync-import{text-align:right;margin:-12px 0 12px}
 .sync-import-link{background:transparent;border:0;padding:4px 0;color:#284f49;font-size:.82rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 
-/* Same title/count row for both login states; owner status lives on the description row. */
-.intro.intro-language{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:start;column-gap:16px;row-gap:0}
-.intro-language>div:first-child{display:contents}
-.intro-language h1{grid-column:1;grid-row:1;align-self:start}
-.intro-language p{grid-column:1/-1;grid-row:2;margin-top:8px}
-.intro-language .total{grid-column:2;grid-row:1;align-self:center;padding:0}
-.intro-language.intro-synced p{grid-column:1}
-.intro-language>.compact-sync{grid-column:2;grid-row:2;align-self:center;justify-self:end;font-size:14px;margin:8px 0 0;min-height:20px}
+/* The title stays on one line; the search form expands to half the content width,
+   or stops 5px after the title on narrow viewports. */
+.intro.intro-language{display:block}
+.language-title-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;min-height:46px}
+.language-title-row h1{flex:0 0 auto;white-space:nowrap;min-width:0}
+.language-intro-guidance{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
+.language-intro-guidance p{flex:1;min-width:0;margin:0}
+.language-intro-guidance>.compact-sync{flex:0 0 auto;font-size:14px;min-height:20px;margin:0}
+.section-title .total{padding:0}
+.day-progress.is-complete{font-weight:700;white-space:nowrap}
+.day-progress{white-space:nowrap;font-variant-numeric:tabular-nums}
+.day-meta .chevron{flex-shrink:0}
+.language-search{--search-size:46px;display:flex;align-items:center;flex:0 1 var(--search-size);max-width:50%;min-width:0;height:var(--search-size);border:1px solid var(--line);border-radius:11px;background:#fff;transition:flex-basis .2s ease;overflow:visible}
+.language-search.is-open{flex-basis:50%}
+.language-search:focus-within{border-color:#84a69a}
+.language-search-input{display:block;flex:1 1 0;width:0;min-width:0;padding:0;text-indent:10px;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.language-search-input[hidden],.language-search-results[hidden]{display:none}
+.language-search-input::-webkit-search-decoration{-webkit-appearance:none}
+.language-search-button{display:grid;place-items:center;flex:0 0 calc(var(--search-size) - 2px);width:calc(var(--search-size) - 2px);height:calc(var(--search-size) - 2px);border:0;border-radius:10px;padding:0;background:transparent;color:#65716d}
+.language-search-button:hover{color:var(--teal)}
+.language-search-button svg{display:block;width:25px;height:25px;flex:none}
+.language-search-results{position:absolute;z-index:20;top:calc(100% + 5px);right:0;width:50%;max-height:min(55vh,420px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #24382b27}
+.language-search-message{padding:15px 13px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.language-search-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#fff;border:0;border-bottom:1px solid #e8e9e3;text-align:left;color:var(--ink);min-width:0}
+.language-search-result:last-child{border-bottom:0}
+.language-search-result:hover,.language-search-result:focus-visible{background:#f8faf7}
+.language-search-result:focus-visible{outline-offset:-3px}
+.language-search-result-info{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:3px;overflow-wrap:anywhere;line-height:1.4}
+.language-search-word{font-size:15px}
+.language-search-meaning,.language-search-reading{font-size:12px;color:var(--muted)}
+.language-search-etymology{font-size:12px;color:var(--en)}
+.language-search-badge{display:flex;flex:0 0 auto;max-width:40%;min-width:78px;flex-direction:column;gap:2px;padding:8px 10px;align-items:center;text-align:center;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.language-search-badge strong{font-size:13px}
 @media(max-width:480px){
- .intro.intro-language{column-gap:8px}
- .intro-language .total{align-self:start;padding-top:7px;padding-bottom:3px}
- .intro-language>.compact-sync{font-size:12px;min-height:18px}
+ .language-intro-guidance>.compact-sync{font-size:12px;min-height:18px}
+ .language-title-row{min-height:42px}
+ .language-search{--search-size:42px}
+ .language-search-input{text-indent:8px}
+ .language-search-button svg{width:23px;height:23px}
+ .language-search-results{width:100%;max-height:min(55vh,370px)}
 }
-@media(max-width:350px){
- .intro-language h1{font-size:26px}
-}
+@media(max-width:350px){.language-title-row h1{font-size:26px}}
 
 /* Keep the home guidance one pixel smaller and daily study status inline. */
 .intro-language p{font-size:14px}

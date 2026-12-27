@@ -97,7 +97,7 @@ function setPendingAttempts(key,count){
 }
 function attemptTotal(key){return savedAttempts(key)+pendingAttempts(key);}
 function dateLabel(str){const [y,m,d]=str.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
-let expanded=new Set(), session=null, studyUIReady=false, randomSetupOpen=false;
+let expanded=new Set(), session=null, studyUIReady=false, randomSetupOpen=false, homeSearch=null, searchIndexPromise=null;
 function compactSyncText(status){
  if(status.includes("기기 저장 오류"))return "기기 저장 오류";
  if(status==="동기화 완료")return "학습 기록 동기화됨";
@@ -170,7 +170,7 @@ function reconcileStudyKnown(s){
 }
 window.addEventListener("study-sync-progress",()=>{
  if(!studyUIReady||!ownerSync()||!StudySync.ready())return;
- if(!session){if(randomSetupOpen)return;const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
+ if(!session){if(randomSetupOpen)return;if(homeSearch?.form.isConnected&&homeSearch.isOpen()){refreshHomeProgress();return;}const y=window.scrollY;renderHome();window.scrollTo(0,y);return;}
  if(session.mode!=="daily")return;
  const s=session,updated=reconcileStudyKnown(s);
  if(s.view==="list"){updateVocabularyList(s);return;}
@@ -180,44 +180,184 @@ const initialOwner=ownerSync();
 window.addEventListener("storage",event=>{if(event.key==="geo-quiz-screen-lock:v1"&&initialOwner!==ownerSync())location.reload();});
 window.addEventListener("pageshow",()=>{if(initialOwner!==ownerSync())location.reload();});
 
+const deckCompleteLabel="완료 ✓";
+function homeProgress(){
+ const days=new Map();let learned=0,total=0;
+ for(const d of DAYS){
+  const decks=new Map();let dayLearned=0,dayTotal=0;
+  for(const lang of ["en","ja","es"]){
+   const cards=cardRefs(d,lang),known=readKnown(progressKey(d.day,lang)),completed=cards.filter(c=>known.has(c.id)).length;
+   decks.set(lang,{completed,count:cards.length});dayLearned+=completed;dayTotal+=cards.length;
+  }
+  days.set(d.day,{learned:dayLearned,total:dayTotal,decks});learned+=dayLearned;total+=dayTotal;
+ }
+ return {days,learned,total};
+}
+function progressLabel(completed,total,suffix=""){return total>0&&completed===total?deckCompleteLabel:completed+"/"+total+suffix;}
+function setDayProgress(el,stats){
+ el.textContent=progressLabel(stats.learned,stats.total,"장");
+ el.classList.toggle("is-complete",stats.total>0&&stats.learned===stats.total);
+}
+function refreshHomeProgress(){
+ const p=homeProgress(),total=root.querySelector("[data-home-total]");
+ if(total)total.textContent=String(p.learned);
+ for(const el of root.querySelectorAll("[data-home-day]")){
+  const stats=p.days.get(Number(el.dataset.homeDay));if(stats)setDayProgress(el,stats);
+ }
+ for(const el of root.querySelectorAll("[data-home-deck]")){
+  const [day,lang]=el.dataset.homeDeck.split(":"),stats=p.days.get(Number(day))?.decks.get(lang);
+  if(stats)el.textContent=progressLabel(stats.completed,stats.count);
+ }
+}
+const searchMember=()=>window.StudyAuth?.isLoggedIn()===true;
+function normalizeSearch(value){
+ return String(value??"").normalize("NFKC").toLowerCase()
+  .replace(/\p{Script=Latin}\p{M}*/gu,c=>c.normalize("NFD").replace(/\p{M}/gu,""))
+  .replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
+  .replace(/\s+/g," ").trim();
+}
+function validSearchQuery(value){
+ const q=String(value??"").normalize("NFKC");
+ const latin=(q.match(/\p{Script=Latin}/gu)||[]).length,hangul=(q.match(/\p{Script=Hangul}/gu)||[]).length;
+ const kana=(q.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length;
+ const kanaMarks=(q.match(/ー/g)||[]).length;
+ return latin>=3||hangul>=2||(kana>0&&kana+kanaMarks>=2)||/\p{Script=Han}/u.test(q);
+}
+function searchIndex(){
+ if(!searchIndexPromise){
+  searchIndexPromise=(async()=>{
+   const days=[...DAYS].sort((a,b)=>b.day-a.day),index=[];
+   for(let offset=0;offset<days.length;offset+=4){
+    const batch=await Promise.all(days.slice(offset,offset+4).map(async d=>{
+     const [data,details]=await Promise.all([getDay(d.day),getWordDetails(d.day)]);
+     return TYPES.flatMap(type=>data[type].map((row,i)=>{
+      const card={...descriptor(d.day,type,i),data:row};
+      const gloss=type==="es"?details.es?.[row[0]]:"";
+      const terms=(type==="ja"||type==="kanji"?row.slice(0,2):row.slice(0,1)).filter(Boolean);
+      return {card,details,terms:terms.map(normalizeSearch),fields:[...row,gloss].filter(Boolean).map(normalizeSearch)};
+     }));
+    }));
+    for(const entries of batch)index.push(...entries);
+   }
+   return index;
+  })().catch(error=>{searchIndexPromise=null;throw error;});
+ }
+ return searchIndexPromise;
+}
+function matchSearch(index,query){
+ const q=normalizeSearch(query);
+ if(!q||!validSearchQuery(query))return [];
+ const hits=[];
+ for(const item of index){
+  const rank=item.terms.some(x=>x===q)?0:item.terms.some(x=>x.startsWith(q))?1:item.terms.some(x=>x.includes(q))?2:item.fields.some(x=>x.includes(q))?3:-1;
+  if(rank>=0)hits.push({item,rank});
+ }
+ return hits.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
+}
+function searchResult(item,onOpen){
+ const {card,details}=item,[a,b,c,d,e]=card.data;
+ const row=btn("",`language-search-result deck-${card.lang}`,()=>onOpen(card));
+ const info=$("div","language-search-result-info");
+ const kanjiOrJa=card.type==="kanji"||card.type==="ja",term=kanjiOrJa&&b&&b!==a?a+"（"+b+"）":a;
+ let meaning=kanjiOrJa?c:b;
+ if(card.type==="es"&&typeof details.es?.[a]==="string"&&details.es[a])meaning+=" · "+details.es[a];
+ const word=$("strong","language-search-word",term);word.lang=card.type==="en"?"en":card.type==="es"?"es":"ja";
+ append(info,word,$("span","language-search-meaning",meaning));
+ if(card.type==="en"&&typeof details.en?.[a]?.etymology==="string"&&details.en[a].etymology.trim()){
+  info.append($("span","language-search-etymology","어원: "+details.en[a].etymology));
+ }
+ if(card.type==="kanji"&&(d||e))info.append($("span","language-search-reading",[d&&"훈독 "+d,e&&"음독 "+e].filter(Boolean).join(" · ")));
+ const badge=$("span","language-search-badge");append(badge,$("strong","","DAY "+card.day),$("span","",LANGS[card.lang].short));append(row,info,badge);
+ return row;
+}
+function createLanguageSearch(){
+ const form=$("form","language-search");form.setAttribute("role","search");form.setAttribute("aria-label","언어 노트 어휘 검색");
+ const input=$("input","language-search-input");input.type="search";input.placeholder="검색";input.autocomplete="off";input.spellcheck=false;input.enterKeyHint="search";input.setAttribute("aria-label","검색할 단어 또는 뜻");input.hidden=true;
+ const button=$("button","language-search-button");button.type="submit";button.setAttribute("aria-label","검색창 열기");button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","language-search-results");
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","2");svg.setAttribute("stroke-linecap","round");
+ const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");circle.setAttribute("cx","10.8");circle.setAttribute("cy","10.8");circle.setAttribute("r","6.8");
+ const handle=document.createElementNS("http://www.w3.org/2000/svg","path");handle.setAttribute("d","M16 16l4.7 4.7");append(svg,circle,handle);button.append(svg);
+ const results=$("div","language-search-results");results.id="language-search-results";results.hidden=true;results.setAttribute("role","region");results.setAttribute("aria-label","어휘 검색 결과");
+ append(form,input,button,results);let open=false,request=0;
+ const hideResults=()=>{request++;results.hidden=true;results.replaceChildren();};
+ const close=(focus=false)=>{if(!open)return;open=false;hideResults();input.hidden=true;input.value="";form.classList.remove("is-open");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","검색창 열기");if(focus)button.focus();};
+ const openSearch=()=>{open=true;form.classList.add("is-open");input.hidden=false;button.setAttribute("aria-expanded","true");button.setAttribute("aria-label","검색 실행");input.focus();};
+ const message=(value)=>{const p=$("div","language-search-message",value);p.setAttribute("role","status");results.replaceChildren(p);results.hidden=false;};
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!searchMember()){close();return;}
+  if(!open){openSearch();return;}
+  const query=input.value.trim();
+  if(!validSearchQuery(query)){
+   request++;message("로마자 3글자, 한글 또는 가나 2글자, 한자 1글자 이상 입력하세요.");return;
+  }
+  const ticket=++request;message("검색 중…");
+  if(typeof window.matchMedia==="function"&&window.matchMedia("(max-width:480px)").matches)input.blur();
+  try{
+   const index=await searchIndex();
+   if(ticket!==request||!open||!form.isConnected||!searchMember())return;
+   const hits=matchSearch(index,query);
+   if(!hits.length){message("검색 결과가 없습니다.");return;}
+   const fragment=document.createDocumentFragment();
+   for(const hit of hits)fragment.append(searchResult(hit,card=>{
+    if(!searchMember()){close();return;}
+    if(ownerSync()&&!StudySync.ready()){
+     close();document.getElementById("sync-unlock-password")?.focus();return;
+    }
+    close();startDay(card.day,card.lang,"normal","list");
+   }));
+   results.replaceChildren(fragment);results.hidden=false;results.scrollTop=0;
+  }catch(error){if(ticket===request&&open&&form.isConnected)message("검색할 단어 목록을 불러오지 못했습니다. 다시 시도해 주세요.");}
+ });
+ // Editing only dismisses previous results; it never runs a search.
+ input.addEventListener("input",hideResults);
+ form.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close(true);}});
+ homeSearch={form,isOpen:()=>open,close};
+ return form;
+}
+document.addEventListener("pointerdown",e=>{
+ if(homeSearch?.form.isConnected&&homeSearch.isOpen()&&!homeSearch.form.contains(e.target))homeSearch.close();
+});
+
 function renderHome(){
  window.languageStudyAd?.remove();
- navigation++;session=null;randomSetupOpen=false;root.replaceChildren();
- const intro=$("div","intro intro-language");const heading=$("div");append(heading,$("h1","","오늘의 언어 학습"),$("p","","날짜를 선택하고 단어 카드를 학습하세요."));
- const total=$("div","total"),count=$("div","total-count");append(count,$("strong","",String(totalCards())),$("span","","장 누적"));
- total.append(count);append(intro,heading,total);
- if(ownerSync()){intro.classList.add("intro-synced");intro.append(compactSyncRow());}
- root.append(intro);
+ navigation++;session=null;randomSetupOpen=false;homeSearch=null;root.replaceChildren();
+ const progress=homeProgress();
+ const intro=$("div","intro intro-language"),heading=$("div","language-title-row"),guidance=$("div","language-intro-guidance");
+ heading.append($("h1","","오늘의 언어 학습"));
+ if(searchMember())heading.append(createLanguageSearch());
+ guidance.append($("p","","날짜를 선택하고 단어 카드를 학습하세요."));
+ if(ownerSync())guidance.append(compactSyncRow());
+ append(intro,heading,guidance);root.append(intro);
  if(ownerSync()){const extra=syncExtra();if(extra)root.append(extra);}
  const member=reviewMemberId()!==null;
  const random=btn("","random-button",()=>member?renderRandomSetup():startRandom());const glyph=$("span","symbol","⤨");glyph.setAttribute("aria-hidden","true");
  const randomText=$("div");append(randomText,$("strong","","무작위 복습하기"),$("small","",member?"복습할 어휘 수 · 학습 범위 선택":"모든 DAY · 모든 언어에서 무작위 추출"));
  append(random,glyph,randomText,$("span","count",member?"1~30장":Math.min(10,totalCards())+"장"));random.disabled=!totalCards();root.append(random);
- const section=$("div","section-title");append(section,$("h2","","DAY 목록"),$("span","",DAYS.length+"일"));root.append(section);
+ const section=$("div","section-title"),total=$("div","total total-count"),learned=$("strong","",String(progress.learned));learned.dataset.homeTotal="true";append(total,learned,$("span","","/"+progress.total+"장 누적"));append(section,$("h2","","DAY 목록"),total);root.append(section);
  const list=$("div","day-list");
  [...DAYS].sort((a,b)=>b.day-a.day).forEach(d=>{
   const detail=$("details","day");detail.open=expanded.has(d.day);detail.addEventListener("toggle",()=>{if(detail.open)expanded.add(d.day);else expanded.delete(d.day)});
   const summary=$("summary");const title=$("div");append(title,$("div","day-number","DAY "+d.day),$("div","day-date",dateLabel(d.date)));
-  const meta=$("div","day-meta");const c=cardRefs(d).length;const chevron=$("span","chevron");chevron.setAttribute("aria-hidden","true");append(meta,$("span","",c+"장"),chevron);append(summary,title,meta);detail.append(summary);
+  const meta=$("div","day-meta"),dayStats=progress.days.get(d.day),dayStatus=$("span","day-progress"),chevron=$("span","chevron");dayStatus.dataset.homeDay=String(d.day);setDayProgress(dayStatus,dayStats);chevron.setAttribute("aria-hidden","true");append(meta,dayStatus,chevron);append(summary,title,meta);detail.append(summary);
   const decks=$("div","day-decks");
   for(const lang of ["en","ja","es"]){
-   const info=LANGS[lang],cards=cardRefs(d,lang),known=readKnown(progressKey(d.day,lang));
-   const completed=cards.filter(c=>known.has(c.id)).length;
+   const info=LANGS[lang],cards=cardRefs(d,lang),completed=dayStats.decks.get(lang).completed;
    const b=btn("",`deck-button deck-${lang}`,()=>startDay(d.day,lang));const label=$("div");append(label,$("span","deck-title",info.name),$("span","deck-meta",lang==="ja"?`한자 ${cards.filter(c=>c.type==="kanji").length}장 · 일본어 ${cards.filter(c=>c.type==="ja").length}장`:`${cards.length}장 · ${info.sub}`));
-   append(b,$("span","book",info.book),label,$("span","deck-status",completed===cards.length&&cards.length>0?"완료 ✓":`${completed}/${cards.length}`));
+   const deckStatus=$("span","deck-status",progressLabel(completed,cards.length));deckStatus.dataset.homeDeck=d.day+":"+lang;append(b,$("span","book",info.book),label,deckStatus);
    b.disabled=!cards.length||(ownerSync()&&!StudySync.ready());decks.append(b);
   }
   detail.append(decks);list.append(detail);
  });root.append(list);
  window.scrollTo(0,0);
 }
-async function startDay(day,lang,dir="normal"){
+async function startDay(day,lang,dir="normal",view="cards"){
  if(ownerSync()&&!StudySync.ready()){renderHome();return;}
  const ticket=++navigation;showLoading();
  try{
   const [pool,details]=await Promise.all([hydrate(cardRefs(DAYS.find(d=>d.day===day),lang)),lang==="ja"?Promise.resolve({en:{},es:{}}):getWordDetails(day)]);if(ticket!==navigation)return;
   const key=progressKey(day,lang,dir),known=readKnown(key);
-  session={mode:"daily",view:"cards",day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false};renderStudy(true);
+  session={mode:"daily",view,day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false};renderStudy(true);
  }catch(e){if(ticket===navigation)showError(e);}
 }
 // Member-only scope selection. Never use guest completion records for a member.
