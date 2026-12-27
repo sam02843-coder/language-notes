@@ -6,7 +6,8 @@
  const sameUser=()=>window.StudyAuth?.currentUser()?.id===user.id;
  const make=(tag,txt="",cls="")=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;};
  const labels={en:"영어",ja:"일본어",kanji:"한자",es:"스페인어"};
- const groups=[["en","영어","#6396d9"],["es","스페인어","#55aa83"],["ja","일본어·한자","#d9ac48"]];
+ const colors={en:"var(--en)",es:"var(--es)",ja:"var(--ja)",kanji:"var(--ja)"};
+ const groups=[["en","영어",colors.en],["es","스페인어",colors.es],["ja","일본어·한자",colors.ja]];
  const fmt=n=>n.toLocaleString("ko-KR");
  const cardParts=id=>{const [day,type,index]=id.split("-");return {day:Number(day),type,index:Number(index)};};
  const dayFiles=new Map();
@@ -51,23 +52,23 @@
    }catch{}
   }));
  }
- function rankList(rows,start,max,color){
+ function rankList(rows,start,max){
   const list=make("ol","","language-rank"),pairs=[];
   for(const [i,r] of rows.entries()){
    const p=cardParts(r.id),li=make("li","","language-rank-row"),name=make("div","","language-rank-label"),word=make("span",r.word||"DAY "+p.day+" · "+labels[p.type]+" "+(p.index+1));
    name.append(word,make("small","DAY "+p.day+" · "+labels[p.type]));
-   const track=make("div","","language-rank-track"),bar=make("div","","language-rank-fill");bar.style.width=(100*r.retries/max)+"%";bar.style.setProperty("--rank-color",color);track.append(bar);track.setAttribute("aria-hidden","true");
+   const track=make("div","","language-rank-track"),bar=make("div","","language-rank-fill");bar.style.width=(100*r.retries/max)+"%";bar.style.setProperty("--rank-color",colors[p.type]);track.append(bar);track.setAttribute("aria-hidden","true");
    li.append(make("span",String(start+i),"language-rank-number"),name,track,make("span",fmt(r.retries)+"회","language-rank-count"));list.append(li);pairs.push([r,word]);
   }
   return {list,pairs};
  }
- function rankSection(title,rows,color){
+ function rankSection(title,rows){
   const section=make("section","","language-stats-section");section.append(make("h3",title));
   if(!rows.length){section.append(make("p","기록된 재시도 어휘가 없습니다.","account-muted"));return section;}
-  const max=Math.max(1,rows[0].retries),top=rankList(rows.slice(0,5),1,max,color);section.append(top.list);queueMicrotask(()=>fillLabels(top.pairs));
+  const max=Math.max(1,rows[0].retries),top=rankList(rows.slice(0,5),1,max);section.append(top.list);queueMicrotask(()=>fillLabels(top.pairs));
   if(rows.length>5){
-   const more=make("details","","language-rank-more"),summary=make("summary","전체 보기 ("+fmt(rows.length)+"개)","language-rank-toggle"),extra=make("div","","language-rank-extra");more.append(summary,extra);section.append(more);
-   let expanded=false;more.addEventListener("toggle",()=>{if(!more.open||expanded)return;expanded=true;const rest=rankList(rows.slice(5),6,max,color);extra.append(rest.list);void fillLabels(rest.pairs);});
+   const more=make("details","","language-rank-more"),closedLabel="전체 보기 ("+fmt(rows.length)+"개)",summary=make("summary",closedLabel,"language-rank-toggle"),extra=make("div","","language-rank-extra");more.append(summary,extra);section.append(more);
+   let expanded=false;more.addEventListener("toggle",()=>{summary.textContent=more.open?"접기":closedLabel;if(!more.open||expanded)return;expanded=true;const rest=rankList(rows.slice(5),6,max);extra.append(rest.list);void fillLabels(rest.pairs);});
   }
   return section;
  }
@@ -82,14 +83,15 @@
  function koreanTime(ms){
   const parts=new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ms));
   const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
-  return p.year+"년 "+Number(p.month)+"월 "+Number(p.day)+"일 "+p.hour+":"+p.minute;
+  return p.year.slice(-2)+". "+Number(p.month)+". "+Number(p.day)+". "+p.hour+":"+p.minute;
  }
- function history(sets){
-  const box=make("section","","language-review-history");box.hidden=true;box.id="language-review-history";box.append(make("h3","완료된 복습 세트"));
+ function history(sets,onClose){
+  const box=make("section","","language-review-history");box.hidden=true;box.id="language-review-history";
+  const header=make("div","","language-review-header"),close=make("button","접기","language-review-close");close.type="button";close.setAttribute("aria-label","완료된 복습 세트 접기");close.addEventListener("click",onClose);header.append(make("h3","완료된 복습 세트"),close);box.append(header);
   if(!sets.length){box.append(make("p","완료된 복습 세트가 없습니다.","account-muted"));return box;}
   for(const set of sets){
    const item=make("details","","language-review-entry"),sum=make("summary","","language-review-summary"),total=set.cards.reduce((n,c)=>n+c[1],0);
-   sum.append(make("span",koreanTime(set.completedAt)+" - 단어 "+fmt(set.cards.length)+"개 · 시도 "+fmt(total)+"회"));item.append(sum);
+   const line=make("span","","language-review-line");line.append(make("span",koreanTime(set.completedAt)+" -","language-review-time"),make("span","단어 "+fmt(set.cards.length)+"개 · 시도 "+fmt(total)+"회","language-review-counts"));sum.append(line);item.append(sum);
    let shown=false;item.addEventListener("toggle",()=>{if(!item.open||shown)return;shown=true;const list=make("ol","","language-review-words");
     for(const [cardId,attempts,retries,word,meaning] of set.cards){const p=cardParts(cardId),li=make("li","","language-review-word"),main=make("div"),meta=make("small","DAY "+p.day+" · "+labels[p.type]);main.append(meta,make("strong",word),make("p",meaning));li.append(main,make("span",fmt(attempts)+"회 시도","language-review-attempts"));list.append(li);}item.append(list);
    });
@@ -100,9 +102,10 @@
  function render(counts,data){
   const stats=summarize(data.events),total=Object.values(counts).reduce((a,b)=>a+b,0),grid=make("div","","stats-grid language-stats-metrics");
   function metric(label,value,unit,button=false){const el=make(button?"button":"div","","stats-metric"+(button?" language-stats-metric-button":""));el.append(make("span",label),make("strong",fmt(value)+unit));if(button)el.type="button";return el;}
-  const setButton=metric("누적 복습 세트",stats.sets.length,"회",true),panel=history(stats.sets);setButton.setAttribute("aria-expanded","false");setButton.setAttribute("aria-controls",panel.id);
-  setButton.addEventListener("click",()=>{panel.hidden=!panel.hidden;setButton.setAttribute("aria-expanded",String(!panel.hidden));});
-  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 재시도 횟수 TOP 5",stats.daily,"#6495ce"),rankSection("무작위 복습 시 재시도 횟수 TOP 5",stats.review,"#d5a35a"),shareSection(counts),make("p","카드별 시도와 복습 세트는 통계 기능 추가 이후의 기록만 집계합니다.","language-stats-note"));content.hidden=false;
+  const setButton=metric("누적 복습 세트",stats.sets.length,"회",true),panel=history(stats.sets,()=>setHistoryOpen(false,true));setButton.setAttribute("aria-expanded","false");setButton.setAttribute("aria-controls",panel.id);
+  function setHistoryOpen(open,focus=false){panel.hidden=!open;setButton.setAttribute("aria-expanded",String(open));if(focus)setButton.focus();}
+  setButton.addEventListener("click",()=>setHistoryOpen(panel.hidden));
+  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 재시도 횟수 TOP 5",stats.daily),rankSection("무작위 복습 시 재시도 횟수 TOP 5",stats.review),shareSection(counts),make("p","카드별 시도와 복습 세트는 통계 기능 추가 이후의 기록만 집계합니다.","language-stats-note"));content.hidden=false;
   status.textContent=data.pending?"동기화 대기 중인 완료 기록을 함께 표시합니다.":"";
  }
  async function load(){
