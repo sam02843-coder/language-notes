@@ -90,5 +90,28 @@
       "translation": "운송비가 상당히 감소하면 제조업체는 더 다양한 입지 중에서 생산 장소를 선택할 수 있다."
     }
   },
-  "es": {}
+  "es": {
+    "el mapa": "지도",
+    "la parada": "정류장",
+    "la salida": "출구 · 출발",
+    "la entrada": "입구 · 입장",
+    "el billete": "승차권 · 지폐",
+    "el viaje": "여행",
+    "el vuelo": "항공편",
+    "la maleta": "여행 가방",
+    "el equipaje": "수하물 · 짐",
+    "el pasaporte": "여권",
+    "el metro": "지하철",
+    "el taxi": "택시",
+    "la bicicleta": "자전거",
+    "el barco": "배 · 선박",
+    "la derecha": "오른쪽",
+    "la izquierda": "왼쪽",
+    "el norte": "북쪽",
+    "el sur": "남쪽",
+    "el este": "동쪽",
+    "el oeste": "서쪽",
+    "cerca": "가까이 · 근처에",
+    "lejos": "멀리"
+  }
 }
