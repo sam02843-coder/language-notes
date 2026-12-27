@@ -61,6 +61,7 @@ a.reset-row {display:flex;text-decoration:none;color:inherit;}
 .language-stats-metric-button strong{color:var(--teal-dark)}
 .language-stats-metric-button[aria-expanded=true] strong{text-decoration:underline;text-underline-offset:3px}
 .language-stats-section{border-top:1px solid var(--line);padding:19px 0 17px}
+#language-stats-content > .language-stats-section:last-child{padding-bottom:0}
 .language-stats-section h3{font-size:16px;font-weight:760;letter-spacing:-.35px;margin:0 0 12px;line-height:1.4}
 .language-rank{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .language-rank-row{display:grid;grid-template-columns:22px minmax(76px,1.1fr) minmax(30px,1.5fr) max-content;align-items:center;gap:8px;font-size:13px;min-width:0}
