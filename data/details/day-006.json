@@ -3,91 +3,113 @@
   "en": {
     "ridge": {
       "example": "An arête is a narrow, knife-edged ridge formed as glaciers erode adjacent mountain hollows on opposite sides and their headwalls recede.",
-      "translation": "아레트는 능선 양쪽의 산지 와지를 빙하가 침식하여 후벽이 후퇴하면서 형성되는 좁고 칼날처럼 날카로운 능선이다."
+      "translation": "아레트는 능선 양쪽의 산지 와지를 빙하가 침식하여 후벽이 후퇴하면서 형성되는 좁고 칼날처럼 날카로운 능선이다.",
+      "etymology": "고대 영어 hrycg (사람·동물의 등)에서 유래 → 등처럼 길고 돌출된 능선."
     },
     "cavity": {
       "example": "A pothole is a nearly circular cavity in the bedrock floor of a river formed by abrasion from pebbles trapped in a rotating eddy.",
-      "translation": "포트홀은 회전하는 소용돌이에 갇힌 자갈의 마식 작용으로 하천 바닥의 기반암에 형성되는 거의 원형의 구멍이다."
+      "translation": "포트홀은 회전하는 소용돌이에 갇힌 자갈의 마식 작용으로 하천 바닥의 기반암에 형성되는 거의 원형의 구멍이다.",
+      "etymology": "라틴어 cavus (속이 빈) → cavitas (빈 공간), 프랑스어 cavité를 거쳐 유래."
     },
     "beneath": {
       "example": "Drumlins are elongated hills composed largely of glacial sediment that form beneath moving glacier ice and record the direction of former ice movement.",
-      "translation": "드럼린은 이동하는 빙하의 아래에서 형성되는 길쭉한 구릉으로, 주로 빙하 퇴적물로 구성되며 과거 빙하의 이동 방향을 나타낸다."
+      "translation": "드럼린은 이동하는 빙하의 아래에서 형성되는 길쭉한 구릉으로, 주로 빙하 퇴적물로 구성되며 과거 빙하의 이동 방향을 나타낸다.",
+      "etymology": "고대 영어 be- (곁에·~에) + neoðan (아래에) → 아래에, 밑에."
     },
     "blunt": {
       "example": "Drumlins are streamlined landforms with blunt upstream ends and tapered downstream ends that record the direction of former ice movement.",
-      "translation": "드럼린은 빙하가 흘러오는 쪽의 끝이 뭉툭하고 흘러가는 쪽의 끝이 점차 가늘어지는 유선형 지형으로, 과거 빙하의 이동 방향을 나타낸다."
+      "translation": "드럼린은 빙하가 흘러오는 쪽의 끝이 뭉툭하고 흘러가는 쪽의 끝이 점차 가늘어지는 유선형 지형으로, 과거 빙하의 이동 방향을 나타낸다.",
+      "etymology": "중세 영어 blunt/blont (둔한)에서 유래. 더 오래된 어원은 불확실하며, 이후 날이 무디거나 끝이 뭉툭하다는 뜻으로 발전."
     },
     "basin": {
       "example": "A pediment is a gently inclined erosional bedrock surface at the foot of a retreating mountain front in an arid basin.",
-      "translation": "산록완사면은 건조 분지에서 후퇴하는 산지 전면의 기슭에 발달하는 완만하게 경사진 기반암 침식면이다."
+      "translation": "산록완사면은 건조 분지에서 후퇴하는 산지 전면의 기슭에 발달하는 완만하게 경사진 기반암 침식면이다.",
+      "etymology": "고프랑스어 bacin (물을 담는 그릇), 속라틴어 *baccinum에서 유래 → 그릇 모양의 지형인 분지 및 유역."
     },
     "constant": {
       "example": "The dew point is the temperature at which a sample of air becomes saturated when it is cooled at constant pressure without changing its water vapor content.",
-      "translation": "이슬점은 공기의 수증기 함량을 바꾸지 않고 일정한 기압에서 냉각할 때 포화에 이르는 기온이다."
+      "translation": "이슬점은 공기의 수증기 함량을 바꾸지 않고 일정한 기압에서 냉각할 때 포화에 이르는 기온이다.",
+      "etymology": "라틴어 con- (함께) + stare (서다) → constare (굳게 서다)에서 변하지 않고 일정하다는 뜻으로 발전."
     },
     "friction": {
       "example": "Above the friction layer, cyclonic gradient wind flows along curved isobars around a low-pressure center where the inward pressure-gradient force exceeds the outward Coriolis force.",
-      "translation": "마찰층 위에서 저기압성 경도풍은 안쪽으로 작용하는 기압경도력이 바깥쪽으로 작용하는 코리올리 힘보다 큰 상태에서 저기압 중심 주위의 곡선형 등압선을 따라 분다."
+      "translation": "마찰층 위에서 저기압성 경도풍은 안쪽으로 작용하는 기압경도력이 바깥쪽으로 작용하는 코리올리 힘보다 큰 상태에서 저기압 중심 주위의 곡선형 등압선을 따라 분다.",
+      "etymology": "라틴어 fricare (문지르다) → frictio (문지르는 행위)에서 유래."
     },
     "inward": {
       "example": "For cyclonic gradient wind, the inward pressure-gradient force exceeds the outward Coriolis force, providing the inward acceleration required for curved motion.",
-      "translation": "저기압성 경도풍에서는 안쪽을 향한 기압경도력이 바깥쪽을 향한 코리올리 힘보다 커서 곡선 운동에 필요한 구심 가속도를 제공한다."
+      "translation": "저기압성 경도풍에서는 안쪽을 향한 기압경도력이 바깥쪽을 향한 코리올리 힘보다 커서 곡선 운동에 필요한 구심 가속도를 제공한다.",
+      "etymology": "고대 영어 inne (안에) + -weard (방향을 향하여) → 안쪽을 향하여."
     },
     "isobar": {
       "example": "Cyclonic gradient wind follows curved isobars around a low-pressure center when the inward pressure-gradient force exceeds the outward Coriolis force.",
-      "translation": "저기압성 경도풍은 안쪽으로 작용하는 기압경도력이 바깥쪽으로 작용하는 코리올리 힘보다 클 때 저기압 중심 주변의 곡선형 등압선을 따라 분다."
+      "translation": "저기압성 경도풍은 안쪽으로 작용하는 기압경도력이 바깥쪽으로 작용하는 코리올리 힘보다 클 때 저기압 중심 주변의 곡선형 등압선을 따라 분다.",
+      "etymology": "그리스어 isos (같은) + baros (무게) → 동일한 기압을 나타내는 등압선."
     },
     "midlatitude": {
       "example": "An occluded front forms during the mature stage of a midlatitude cyclone when a faster-moving cold front catches up with a warm front, lifting the warm sector from the surface.",
-      "translation": "폐색전선은 중위도 저기압의 성숙 단계에서 더 빠르게 이동하는 한랭전선이 온난전선을 따라잡아 온난역이 지표에서 들어 올려질 때 형성된다."
+      "translation": "폐색전선은 중위도 저기압의 성숙 단계에서 더 빠르게 이동하는 한랭전선이 온난전선을 따라잡아 온난역이 지표에서 들어 올려질 때 형성된다.",
+      "etymology": "mid (중간) + latitude (위도, 라틴어 latitudo '너비', latus '넓은') → 중위도."
     },
     "capability": {
       "example": "Related variety refers to industrial diversity in which firms have different but compatible technological capabilities that facilitate the recombination of knowledge across sectors.",
-      "translation": "연관 다양성은 서로 다른 산업의 기업들이 구별되지만 양립 가능한 기술 역량을 바탕으로 산업 간 지식을 재결합하기 쉬운 산업 다양성을 의미한다."
+      "translation": "연관 다양성은 서로 다른 산업의 기업들이 구별되지만 양립 가능한 기술 역량을 바탕으로 산업 간 지식을 재결합하기 쉬운 산업 다양성을 의미한다.",
+      "etymology": "라틴어 capere (잡다·담다) → capable (할 수 있는) + -ity (상태·성질) → 능력."
     },
     "term": {
       "example": "The term rent gap describes the difference between the capitalized ground rent under an existing land use and the potential ground rent obtainable under a more profitable use.",
-      "translation": "지대격차라는 용어는 기존 토지 이용에서 자본화된 지대와 더 수익성 높은 이용에서 얻을 수 있는 잠재 지대 사이의 차이를 뜻한다."
+      "translation": "지대격차라는 용어는 기존 토지 이용에서 자본화된 지대와 더 수익성 높은 이용에서 얻을 수 있는 잠재 지대 사이의 차이를 뜻한다.",
+      "etymology": "라틴어 terminus (끝·경계)에서 유래 → 정해진 기간, 뜻의 범위가 규정된 용어."
     },
     "diversity": {
       "example": "Urbanization economies arise from the size and industrial diversity of a city, allowing firms in different sectors to benefit from shared infrastructure, services and labor markets.",
-      "translation": "도시화 경제는 도시의 규모와 산업 다양성에서 발생하며, 서로 다른 산업 부문의 기업들이 공동 기반 시설, 서비스 및 노동시장을 이용하여 이익을 얻도록 한다."
+      "translation": "도시화 경제는 도시의 규모와 산업 다양성에서 발생하며, 서로 다른 산업 부문의 기업들이 공동 기반 시설, 서비스 및 노동시장을 이용하여 이익을 얻도록 한다.",
+      "etymology": "라틴어 divertere (다른 방향으로 돌리다; di-/dis- '떨어져' + vertere '돌다') → diversus (서로 다른) + -ity."
     },
     "varied": {
       "example": "Urbanization economies arise when firms from different industries benefit from a metropolitan area's airport connections, public services, extensive consumer base and varied workforce.",
-      "translation": "도시화 경제는 서로 다른 산업의 기업들이 대도시권의 공항 연결망, 공공 서비스, 광범위한 소비자 기반 및 다양한 노동력을 이용하여 이익을 얻을 때 발생한다."
+      "translation": "도시화 경제는 서로 다른 산업의 기업들이 대도시권의 공항 연결망, 공공 서비스, 광범위한 소비자 기반 및 다양한 노동력을 이용하여 이익을 얻을 때 발생한다.",
+      "etymology": "라틴어 varius (서로 다른·다양한) → vary (달라지다) + -ed."
     },
     "external": {
       "example": "Localization economies are external economies that arise from the geographical concentration of firms in the same industry, which can share specialized suppliers and skilled workers.",
-      "translation": "지역화 경제는 동일 산업의 기업들이 지리적으로 집적하여 전문 공급업체와 숙련 노동력을 공유하면서 발생하는 외부 경제이다."
+      "translation": "지역화 경제는 동일 산업의 기업들이 지리적으로 집적하여 전문 공급업체와 숙련 노동력을 공유하면서 발생하는 외부 경제이다.",
+      "etymology": "라틴어 externus (외부의, 바깥쪽의) + -al (형용사 접미사) → 외부의."
     },
     "specific": {
       "example": "Localization economies are a specific type of external economy that arises when firms in the same industry cluster in a district with specialized suppliers, experienced workers and industry-specific training.",
-      "translation": "지역화 경제는 동일 산업에 속한 기업들이 전문 공급업체, 숙련 노동자 및 산업 특화 훈련을 갖춘 지역에 집적할 때 발생하는 특정 유형의 외부 경제이다."
+      "translation": "지역화 경제는 동일 산업에 속한 기업들이 전문 공급업체, 숙련 노동자 및 산업 특화 훈련을 갖춘 지역에 집적할 때 발생하는 특정 유형의 외부 경제이다.",
+      "etymology": "라틴어 species (종류) + -ficus (만드는, facere '만들다'에서 유래) → 특정 종류에 속하는."
     },
     "specialized": {
       "example": "In central place theory, the threshold population is the minimum number of customers required for a specialized grocery store to cover its operating costs and remain viable.",
-      "translation": "중심지 이론에서 최소요구인구는 전문 식료품점이 운영 비용을 충당하고 사업을 유지하기 위해 필요한 최소 고객 수이다."
+      "translation": "중심지 이론에서 최소요구인구는 전문 식료품점이 운영 비용을 충당하고 사업을 유지하기 위해 필요한 최소 고객 수이다.",
+      "etymology": "라틴어 specialis (특정한, species '종류'에서 유래) → special + -ize (하게 만들다·되다) + -ed."
     },
     "selective": {
       "example": "Selective immigration of working-age men can produce a pronounced surplus of men aged 20–39 in the population pyramid of an oil-exporting country.",
-      "translation": "노동연령 남성의 선택적 이입은 석유 수출국의 인구 피라미드에서 20~39세 남성의 현저한 과잉을 초래할 수 있다."
+      "translation": "노동연령 남성의 선택적 이입은 석유 수출국의 인구 피라미드에서 20~39세 남성의 현저한 과잉을 초래할 수 있다.",
+      "etymology": "라틴어 se- (따로) + legere (모으다·고르다) → select (선택하다) + -ive (성질을 나타내는 접미사)."
     },
     "demographer": {
       "example": "Demographers calculate the total fertility rate as the hypothetical average number of children a woman would have over her reproductive lifetime if she experienced current age-specific fertility rates.",
-      "translation": "인구학자들은 합계출산율을 여성이 현재의 연령별 출산율을 경험한다고 가정할 때 가임 기간 전체에 걸쳐 낳을 평균 자녀 수로 산출한다."
+      "translation": "인구학자들은 합계출산율을 여성이 현재의 연령별 출산율을 경험한다고 가정할 때 가임 기간 전체에 걸쳐 낳을 평균 자녀 수로 산출한다.",
+      "etymology": "그리스어 demos (사람·민중) + graphein (기록하다) → demography (인구학)에서 파생된 사람을 나타내는 명사."
     },
     "gently": {
       "example": "A pediment is a gently inclined surface that cuts across bedrock at the foot of a retreating mountain front and may carry a thin layer of loose sediment.",
-      "translation": "산록완사면은 후퇴하는 산지 전면의 기슭에서 기반암을 가로질러 형성되는 완만하게 경사진 침식면으로, 얇은 미고결 퇴적물층이 덮일 수 있다."
+      "translation": "산록완사면은 후퇴하는 산지 전면의 기슭에서 기반암을 가로질러 형성되는 완만하게 경사진 침식면으로, 얇은 미고결 퇴적물층이 덮일 수 있다.",
+      "etymology": "고프랑스어 gentil (고귀한), 라틴어 gentilis (같은 가문에 속한) → gentle (온화한·부드러운) + -ly."
     },
     "reproductive": {
       "example": "The total fertility rate is the hypothetical average number of children a woman would have over her reproductive lifetime if current age-specific fertility rates persisted.",
-      "translation": "합계출산율은 현재의 연령별 출산율이 지속된다고 가정할 때 여성이 가임 기간 전체에 걸쳐 낳을 평균 자녀 수이다."
+      "translation": "합계출산율은 현재의 연령별 출산율이 지속된다고 가정할 때 여성이 가임 기간 전체에 걸쳐 낳을 평균 자녀 수이다.",
+      "etymology": "re- (다시) + produce (생산하다, 라틴어 pro- '앞으로' + ducere '이끌다') → reproduce (번식하다) + -ive."
     },
     "emphasize": {
       "example": "Cultural ecology examines how farming techniques, water management and settlement practices develop through interaction with local environmental conditions, emphasizing how societies adapt to and transform their surroundings.",
-      "translation": "문화생태학은 농업 기술, 물 관리 및 취락 관행이 지역 환경 조건과의 상호작용을 통해 어떻게 발달하는지 연구하며, 사회가 주변 환경에 적응하고 변형시키는 방식을 강조한다."
+      "translation": "문화생태학은 농업 기술, 물 관리 및 취락 관행이 지역 환경 조건과의 상호작용을 통해 어떻게 발달하는지 연구하며, 사회가 주변 환경에 적응하고 변형시키는 방식을 강조한다.",
+      "etymology": "그리스어 en- (안에, 여기서는 em-) + phainein (보이다·나타내다) → emphasis (강조) + -ize."
     }
   },
   "es": {}
