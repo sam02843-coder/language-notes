@@ -26,6 +26,22 @@
   }
   return counts;
  }
+ function completedDecks(days){
+  const rows=[];
+  for(const d of days)for(const [lang,types] of [["en",["en"]],["ja",["kanji","ja"]],["es",["es"]]]){
+   const total=types.reduce((n,type)=>n+d.counts[type],0);
+   if(!total)continue;
+   for(const dir of lang==="es"?["normal","reverse"]:["normal"]){
+    const key="language-notes-v1:"+d.day+":"+lang+":"+dir,attempts=StudySync.attempts(key);
+    if(!attempts)continue;
+    const known=StudySync.known(key);
+    if(!types.every(type=>Array.from({length:d.counts[type]},(_,i)=>d.day+"-"+type+"-"+i).every(id=>known.has(id))))continue;
+    const label=lang==="ja"?"일본어·한자":labels[lang]+(lang==="es"?" · "+(dir==="normal"?"ES → EN":"EN → ES"):"");
+    rows.push({day:d.day,lang,dir,attempts,label});
+   }
+  }
+  return rows.sort((a,b)=>b.attempts-a.attempts||a.day-b.day||a.lang.localeCompare(b.lang)||a.dir.localeCompare(b.dir));
+ }
  function summarize(events){
   const daily=new Map(),review=new Map(),sets=[];
   for(const {payload:p} of events){
@@ -36,8 +52,8 @@
    }
    if(p.kind==="review")sets.push(p);
   }
-  const rank=m=>[...m.values()].sort((a,b)=>b.retries-a.retries||a.id.localeCompare(b.id));
-  return {daily:rank(daily),review:rank(review),sets:sets.sort((a,b)=>b.completedAt-a.completedAt),cards:sets.reduce((n,s)=>n+s.cards.length,0)};
+  const rank=(m,metric)=>[...m.values()].sort((a,b)=>b[metric]-a[metric]||a.id.localeCompare(b.id));
+  return {daily:rank(daily,"attempts"),review:rank(review,"retries"),sets:sets.sort((a,b)=>b.completedAt-a.completedAt),cards:sets.reduce((n,s)=>n+s.cards.length,0)};
  }
  async function fillLabels(pairs){
   const byDay=new Map();
@@ -52,23 +68,23 @@
    }catch{}
   }));
  }
- function rankList(rows,start,max){
+ function rankList(rows,start,max,metric="retries",deck=false){
   const list=make("ol","","language-rank"),pairs=[];
   for(const [i,r] of rows.entries()){
-   const p=cardParts(r.id),li=make("li","","language-rank-row"),name=make("div","","language-rank-label"),word=make("span",r.word||"DAY "+p.day+" · "+labels[p.type]+" "+(p.index+1));
-   name.append(word,make("small","DAY "+p.day+" · "+labels[p.type]));
-   const track=make("div","","language-rank-track"),bar=make("div","","language-rank-fill");bar.style.width=(100*r.retries/max)+"%";bar.style.setProperty("--rank-color",colors[p.type]);track.append(bar);track.setAttribute("aria-hidden","true");
-   li.append(make("span",String(start+i),"language-rank-number"),name,track,make("span",fmt(r.retries)+"회","language-rank-count"));list.append(li);pairs.push([r,word]);
+   const p=deck?{day:r.day,type:r.lang}:cardParts(r.id),li=make("li","","language-rank-row"),name=make("div","","language-rank-label"),word=make("span",deck?"DAY "+r.day:r.word||"DAY "+p.day+" · "+labels[p.type]+" "+(p.index+1));
+   name.append(word,make("small",deck?r.label:"DAY "+p.day+" · "+labels[p.type]));
+   const track=make("div","","language-rank-track"),bar=make("div","","language-rank-fill");bar.style.width=(100*r[metric]/max)+"%";bar.style.setProperty("--rank-color",colors[p.type]);track.append(bar);track.setAttribute("aria-hidden","true");
+   li.append(make("span",String(start+i),"language-rank-number"),name,track,make("span",fmt(r[metric])+"회","language-rank-count"));list.append(li);if(!deck)pairs.push([r,word]);
   }
   return {list,pairs};
  }
- function rankSection(title,rows){
+ function rankSection(title,rows,metric="retries",deck=false){
   const section=make("section","","language-stats-section");section.append(make("h3",title));
-  if(!rows.length){section.append(make("p","기록된 재시도 어휘가 없습니다.","account-muted"));return section;}
-  const max=Math.max(1,rows[0].retries),top=rankList(rows.slice(0,5),1,max);section.append(top.list);queueMicrotask(()=>fillLabels(top.pairs));
+  if(!rows.length){section.append(make("p",deck?"완료된 학습 세트가 없습니다.":metric==="attempts"?"기록된 학습 어휘가 없습니다.":"기록된 재시도 어휘가 없습니다.","account-muted"));return section;}
+  const max=Math.max(1,rows[0][metric]),top=rankList(rows.slice(0,5),1,max,metric,deck);section.append(top.list);queueMicrotask(()=>fillLabels(top.pairs));
   if(rows.length>5){
    const more=make("details","","language-rank-more"),closedLabel="전체 보기 ("+fmt(rows.length)+"개)",summary=make("summary",closedLabel,"language-rank-toggle"),extra=make("div","","language-rank-extra");more.append(summary,extra);section.append(more);
-   let expanded=false;more.addEventListener("toggle",()=>{summary.textContent=more.open?"접기":closedLabel;if(!more.open||expanded)return;expanded=true;const rest=rankList(rows.slice(5),6,max);extra.append(rest.list);void fillLabels(rest.pairs);});
+   let expanded=false;more.addEventListener("toggle",()=>{summary.textContent=more.open?"접기":closedLabel;if(!more.open||expanded)return;expanded=true;const rest=rankList(rows.slice(5),6,max,metric,deck);extra.append(rest.list);void fillLabels(rest.pairs);});
   }
   return section;
  }
@@ -99,13 +115,13 @@
   }
   return box;
  }
- function render(counts,data){
+ function render(counts,data,decks){
   const stats=summarize(data.events),total=Object.values(counts).reduce((a,b)=>a+b,0),grid=make("div","","stats-grid language-stats-metrics");
   function metric(label,value,unit,button=false){const el=make(button?"button":"div","","stats-metric"+(button?" language-stats-metric-button":""));el.append(make("span",label),make("strong",fmt(value)+unit));if(button)el.type="button";return el;}
   const setButton=metric("누적 복습 세트",stats.sets.length,"회",true),panel=history(stats.sets,()=>setHistoryOpen(false,true));setButton.setAttribute("aria-expanded","false");setButton.setAttribute("aria-controls",panel.id);
   function setHistoryOpen(open,focus=false){panel.hidden=!open;setButton.setAttribute("aria-expanded",String(open));if(focus)setButton.focus();}
   setButton.addEventListener("click",()=>setHistoryOpen(panel.hidden));
-  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 재시도 횟수 TOP 5",stats.daily),rankSection("무작위 복습 시 재시도 횟수 TOP 5",stats.review),shareSection(counts));content.hidden=false;
+  grid.append(metric("누적 암기 어휘",total,"장"),metric("누적 복습 카드",stats.cards,"장"),setButton);content.replaceChildren(grid,panel,rankSection("신규 학습 시 시도 횟수 TOP 5 세트",decks,"attempts",true),rankSection("신규 학습 시 시도 횟수 TOP 5 어휘",stats.daily,"attempts"),rankSection("무작위 복습 시 재시도 횟수 TOP 5 어휘",stats.review),shareSection(counts));content.hidden=false;
   status.textContent=data.pending?"동기화 대기 중인 완료 기록을 함께 표시합니다.":"";
  }
  async function load(){
@@ -117,7 +133,7 @@
    unlock.hidden=true;
    const [days,data]=await Promise.all([json("../data/manifest.json"),StudyLanguageStats.load()]);
    if(ticket!==version||!sameUser()||!details.open)return;
-   render(mastery(days),data);
+   render(mastery(days),data,completedDecks(days));
   }catch(e){if(ticket===version&&sameUser())status.textContent=e?.status===404?"통계 서버가 아직 연결되지 않았습니다.":"통계를 불러오지 못했습니다. 닫고 다시 열어 주세요.";}
   finally{busy=false;if(details.open&&ticket!==version&&sameUser())void load();}
  }
