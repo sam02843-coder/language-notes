@@ -671,7 +671,13 @@ function vocabularyText(card,details,highlight=false){
   const entry=details?.kanjiHints?.[a],radical=kanjiRadicalText(entry);
   if(radical){const origin=$("span","vocab-etymology vocab-kanji-detail","부수: "+radical);origin.lang="ko";box.append(origin);}
   const examples=Array.isArray(entry?.examples)?entry.examples.filter(v=>typeof v==="string"&&v.trim()):[];
-  if(examples.length){const example=$("span","vocab-etymology vocab-kanji-detail","예시: "+examples.join(" · "));example.lang="ko";box.append(example);}
+  const hint=typeof entry?.hint==="string"?entry.hint.trim():"";
+  if(examples.length||hint){
+   const example=$("div","vocab-example");
+   if(examples.length){const words=$("span","vocab-example-en",examples.join(" · "));words.lang="ko";example.append(words);}
+   if(hint){const explanation=$("span","vocab-example-ko vocab-example-ko-text",hint);explanation.lang="ko";example.append(explanation);}
+   box.append(example);
+  }
  }
  return box;
 }
