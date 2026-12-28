@@ -221,6 +221,16 @@ function validSearchQuery(value){
  const kanaMarks=(q.match(/ー/g)||[]).length;
  return latin>=3||hangul>=2||(kana>0&&kana+kanaMarks>=2)||/\p{Script=Han}/u.test(q);
 }
+function cardKunReadings(character,reading){
+ const readings=reading.split("・").map(value=>value.trim()).filter(Boolean);
+ if(readings.length<=3)return reading;
+ const preferred={
+  "開":["あける","ひらく"],
+  "閉":["しめる","とじる"],
+  "空":["そら","あく"]
+ }[character]||[];
+ return [...new Set([...preferred.filter(value=>readings.includes(value)),...readings])].slice(0,2).join("・");
+}
 function kanjiRadicalText(entry){
  if(typeof entry?.radical!=="string"||!entry.radical.trim())return "";
  return entry.radical+(typeof entry.components==="string"&&entry.components.trim()?" + "+entry.components:"");
@@ -270,7 +280,8 @@ function searchResult(item,onOpen){
   info.append($("span","language-search-etymology","어원: "+details.en[a].etymology));
  }
  if(card.type==="kanji"){
-  if(d||e)info.append($("span","language-search-reading",[d&&"훈독 "+d,e&&"음독 "+e].filter(Boolean).join(" · ")));
+  const kun=cardKunReadings(a,d);
+  if(kun||e)info.append($("span","language-search-reading",[kun&&"훈독 "+kun,e&&"음독 "+e].filter(Boolean).join(" · ")));
   const radical=kanjiRadicalText(details.kanjiHints?.[a]);
   if(radical)info.append($("span","language-search-etymology language-search-kanji","부수: "+radical));
  }
@@ -541,7 +552,7 @@ function cardContents(card,flip,dir,details){
   if(flip){
    frag.append($("div","card-detail",c));
    const readings=$("div","reading");
-   const kun=$("div"),on=$("div");const kd=$("span","",d),od=$("span","",e);kd.lang=od.lang="ja";
+   const kun=$("div"),on=$("div");const kd=$("span","",cardKunReadings(a,d)),od=$("span","",e);kd.lang=od.lang="ja";
    append(kun,$("small","","훈독"),kd);append(on,$("small","","음독"),od);append(readings,kun,on);frag.append(readings);
    const radical=kanjiRadicalText(details?.kanjiHints?.[a]);
    if(radical){const origin=$("div","card-etymology","부수: "+radical);origin.lang="ko";frag.append(origin);}
