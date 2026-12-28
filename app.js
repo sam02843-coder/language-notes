@@ -221,6 +221,10 @@ function validSearchQuery(value){
  const kanaMarks=(q.match(/ー/g)||[]).length;
  return latin>=3||hangul>=2||(kana>0&&kana+kanaMarks>=2)||/\p{Script=Han}/u.test(q);
 }
+function kanjiRadicalText(entry){
+ if(typeof entry?.radical!=="string"||!entry.radical.trim())return "";
+ return entry.radical+(typeof entry.components==="string"&&entry.components.trim()?" + "+entry.components:"");
+}
 function searchIndex(){
  if(!searchIndexPromise){
   searchIndexPromise=(async()=>{
@@ -232,7 +236,8 @@ function searchIndex(){
       const card={...descriptor(d.day,type,i),data:row};
       const gloss=type==="es"?details.es?.[row[0]]:"";
       const terms=(type==="ja"||type==="kanji"?row.slice(0,2):row.slice(0,1)).filter(Boolean);
-      return {card,details,terms:terms.map(normalizeSearch),fields:[...row,gloss].filter(Boolean).map(normalizeSearch)};
+      const radical=type==="kanji"?kanjiRadicalText(details.kanjiHints?.[row[0]]):"";
+      return {card,details,terms:terms.map(normalizeSearch),fields:[...row,gloss,radical].filter(Boolean).map(normalizeSearch)};
      }));
     }));
     for(const entries of batch)index.push(...entries);
@@ -264,7 +269,11 @@ function searchResult(item,onOpen){
  if(card.type==="en"&&typeof details.en?.[a]?.etymology==="string"&&details.en[a].etymology.trim()){
   info.append($("span","language-search-etymology","어원: "+details.en[a].etymology));
  }
- if(card.type==="kanji"&&(d||e))info.append($("span","language-search-reading",[d&&"훈독 "+d,e&&"음독 "+e].filter(Boolean).join(" · ")));
+ if(card.type==="kanji"){
+  if(d||e)info.append($("span","language-search-reading",[d&&"훈독 "+d,e&&"음독 "+e].filter(Boolean).join(" · ")));
+  const radical=kanjiRadicalText(details.kanjiHints?.[a]);
+  if(radical)info.append($("span","language-search-etymology language-search-kanji","부수: "+radical));
+ }
  const badge=$("span","language-search-badge");append(badge,$("strong","","DAY "+card.day),$("span","",LANGS[card.lang].short));append(row,info,badge);
  return row;
 }
@@ -534,11 +543,8 @@ function cardContents(card,flip,dir,details){
    const readings=$("div","reading");
    const kun=$("div"),on=$("div");const kd=$("span","",d),od=$("span","",e);kd.lang=od.lang="ja";
    append(kun,$("small","","훈독"),kd);append(on,$("small","","음독"),od);append(readings,kun,on);frag.append(readings);
-   const entry=details?.kanjiHints?.[a];
-   if(typeof entry?.radical==="string"&&entry.radical.trim()){
-    const components=typeof entry.components==="string"&&entry.components.trim()?" + "+entry.components:"";
-    const origin=$("div","card-etymology","부수: "+entry.radical+components);origin.lang="ko";frag.append(origin);
-   }
+   const radical=kanjiRadicalText(details?.kanjiHints?.[a]);
+   if(radical){const origin=$("div","card-etymology","부수: "+radical);origin.lang="ko";frag.append(origin);}
   }
  } else if(card.type==="ja"){
   const main=$("div","card-main",flip?`${a}（${b}）`:a);main.lang="ja";frag.append(main);if(flip)frag.append($("div","card-detail",c));
@@ -553,7 +559,7 @@ function cardContents(card,flip,dir,details){
   }
   if(card.type==="es"&&flip){
    const hint=details?.esHints?.[a];
-   if(typeof hint==="string"&&hint.trim()){const origin=$("div","card-etymology","암기 연결고리: "+hint);origin.lang="ko";frag.append(origin);}
+   if(typeof hint==="string"&&hint.trim()){const origin=$("div","card-etymology","어원: "+hint);origin.lang="ko";frag.append(origin);}
   }
  }
  return frag;
@@ -637,7 +643,7 @@ function vocabularyText(card,details,highlight=false){
  append(box,term,detail);
  if(card.type==="es"){
   const hint=details?.esHints?.[a];
-  if(typeof hint==="string"&&hint.trim()){const origin=$("span","vocab-etymology vocab-es-hint","암기 연결고리: "+hint);origin.lang="ko";box.append(origin);}
+  if(typeof hint==="string"&&hint.trim()){const origin=$("span","vocab-etymology vocab-es-hint","어원: "+hint);origin.lang="ko";box.append(origin);}
  }
  if(card.type==="en"){
   const entry=details?.en?.[a];
@@ -662,6 +668,10 @@ function vocabularyText(card,details,highlight=false){
   if(d){const value=$("span","",d);value.lang="ja";append(readings,document.createTextNode("훈독 "),value);}
   if(e){if(d)readings.append(document.createTextNode(" · "));const value=$("span","",e);value.lang="ja";append(readings,document.createTextNode("음독 "),value);}
   if(d||e)box.append(readings);
+  const entry=details?.kanjiHints?.[a],radical=kanjiRadicalText(entry);
+  if(radical){const origin=$("span","vocab-etymology vocab-kanji-detail","부수: "+radical);origin.lang="ko";box.append(origin);}
+  const examples=Array.isArray(entry?.examples)?entry.examples.filter(v=>typeof v==="string"&&v.trim()):[];
+  if(examples.length){const example=$("span","vocab-etymology vocab-kanji-detail","예시: "+examples.join(" · "));example.lang="ko";box.append(example);}
  }
  return box;
 }

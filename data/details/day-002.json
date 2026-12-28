@@ -137,15 +137,15 @@
     "dormir": "자다"
   },
   "esHints": {
-    "ser": "영어 essence(본질)의 라틴어 esse(존재하다)는 ser의 활용형 es 등과 연결됨. 정체성·본질을 나타냄.",
+    "ser": "라틴어 sedere(앉다)와 esse(존재하다) 계열이 결합한 동사. 영어 essence(본질)는 esse와 관련.",
     "estar": "라틴어 stare(서다, 머물다) 계열 → 영어 state(상태), station(정거장)과 연결.",
     "tener": "라틴어 tenere(붙들다, 소유하다) → 영어 retain(유지하다, 보유하다), contain(담다).",
     "hacer": "라틴어 facere(하다, 만들다) → 영어 factory(공장), fact(행해진 일).",
     "ir": "라틴어 ire(가다) → 영어 exit의 어원 ex- + ire(밖으로 가다).",
     "venir": "라틴어 venire(오다) → 영어 convention(함께 모임), intervene(사이에 들어오다).",
     "comer": "라틴어 comedere(먹다), edere(먹다) → 영어 edible(먹을 수 있는)과 연결.",
-    "beber": "라틴어 bibere(마시다) → 영어 beverage(음료)와 같은 어원. 음료를 마시다.",
-    "hablar": "라틴어 fabulari(이야기하다), fabula(이야기) → 영어 fable(우화). 이야기를 말하다.",
+    "beber": "라틴어 bibere(마시다) → 영어 beverage(음료)와 같은 어원.",
+    "hablar": "라틴어 fabulari(이야기하다), fabula(이야기) → 영어 fable(우화).",
     "escuchar": "라틴어 auscultare(귀 기울여 듣다) → 영어 auscultation(청진, 몸의 소리를 듣는 검사)과 연결.",
     "leer": "라틴어 legere(읽다) → 영어 legible(읽을 수 있는), lecture(강의)와 연결.",
     "escribir": "라틴어 scribere(쓰다) → 영어 script(대본), describe(묘사하다).",
@@ -153,53 +153,106 @@
     "querer": "라틴어 quaerere(찾다, 구하다) → 영어 query(질문), quest(탐색). 무엇인가 구하다 → 원하다.",
     "poder": "라틴어 posse(할 수 있다) 계열 → 영어 potent(강력한), potential(잠재력)과 연결.",
     "vivir": "라틴어 vivere(살다) → 영어 vivid(생생한), survive(살아남다)와 연결.",
-    "trabajar": "trabajo(일) + 동사형 -ar → 일하다. 영어 travail(고된 노동)과 관련.",
+    "trabajar": "라틴어 계열에서 유래. 영어 travail(고된 노동)과 같은 어원.",
     "estudiar": "영어 study(공부하다)와 같은 라틴어 studium(열의, 연구) 계열.",
-    "comprar": "단순 연상: 물건을 사기 전 가격을 compare(비교하다)한다 → comprar(사다).",
     "abrir": "라틴어 aperire(열다) → 영어 aperture(구멍, 개구부)와 연결.",
-    "cerrar": "cerrado(닫힌)와 짝을 이룸. 가게에 CERRADO 표지가 붙으면 문을 닫았다는 뜻.",
-    "dormir": "라틴어 dormire(자다) → 영어 dormitory(기숙사). 기숙사에서 잠을 자다."
+    "dormir": "라틴어 dormire(자다) → 영어 dormitory(기숙사)."
   },
   "kanjiHints": {
     "万": {
-      "radical": "一 (한 일)"
+      "radical": "一 (한 일)",
+      "examples": [
+        "만년(萬年)",
+        "만능(萬能)",
+        "만물(萬物)"
+      ]
     },
     "手": {
-      "radical": "手 (손 수)"
+      "radical": "手 (손 수)",
+      "examples": [
+        "수단(手段)",
+        "수술(手術)",
+        "악수(握手)"
+      ]
     },
     "聞": {
       "radical": "耳 (귀 이)",
-      "components": "門(문 문)"
+      "components": "門(문 문)",
+      "examples": [
+        "신문(新聞)",
+        "청문회(聽聞會)",
+        "견문(見聞)"
+      ]
     },
     "読": {
       "radical": "言 (말씀 언)",
-      "components": "売(팔 매)"
+      "components": "売(팔 매)",
+      "examples": [
+        "독서(讀書)",
+        "독해(讀解)",
+        "낭독(朗讀)"
+      ]
     },
     "書": {
       "radical": "曰 (가로 왈)",
-      "components": "聿(붓 율)"
+      "components": "聿(붓 율)",
+      "examples": [
+        "도서(圖書)",
+        "서점(書店)",
+        "문서(文書)"
+      ]
     },
     "来": {
-      "radical": "木 (나무 목)"
+      "radical": "木 (나무 목)",
+      "examples": [
+        "미래(未來)",
+        "왕래(往來)",
+        "내일(來日)"
+      ]
     },
     "事": {
-      "radical": "亅 (갈고리 궐)"
+      "radical": "亅 (갈고리 궐)",
+      "examples": [
+        "사건(事件)",
+        "사무(事務)",
+        "사실(事實)"
+      ]
     },
     "会": {
       "radical": "人 (사람 인)",
-      "components": "云(이를 운)"
+      "components": "云(이를 운)",
+      "examples": [
+        "회의(會議)",
+        "사회(社會)",
+        "회원(會員)"
+      ]
     },
     "社": {
       "radical": "礻 (보일 시, 示의 변형)",
-      "components": "土(흙 토)"
+      "components": "土(흙 토)",
+      "examples": [
+        "사회(社會)",
+        "회사(會社)",
+        "사장(社長)"
+      ]
     },
     "記": {
       "radical": "言 (말씀 언)",
-      "components": "己(자기 기)"
+      "components": "己(자기 기)",
+      "examples": [
+        "기록(記錄)",
+        "기억(記憶)",
+        "기사(記事)"
+      ]
     },
     "定": {
       "radical": "宀 (집 면)",
-      "components": "疋 모양"
+      "components": "疋 모양",
+      "examples": [
+        "결정(決定)",
+        "안정(安定)",
+        "확정(確定)"
+      ]
     }
   }
 }

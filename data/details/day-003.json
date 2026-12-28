@@ -138,7 +138,7 @@
   },
   "esHints": {
     "grande": "영어 grand(웅장한, 큰)와 같은 라틴어 grandis(큰) 계열.",
-    "bueno/a": "라틴어 bonus(좋은) → 영어 bonus(보너스). 좋은 일이 생기는 이미지.",
+    "bueno/a": "라틴어 bonus(좋은) → 영어 bonus(보너스).",
     "malo/a": "라틴어 malus(나쁜) → 영어 malfunction(오작동), malicious(악의적인)의 mal-.",
     "nuevo/a": "라틴어 novus(새로운) → 영어 novel(새로운), innovation(혁신)과 연결.",
     "viejo/a": "라틴어 vetulus(나이 든) → 영어 veteran(경험 많은 사람)의 vetus(오래된) 계열.",
@@ -149,8 +149,7 @@
     "fácil": "라틴어 facilis(쉬운) → 영어 facile(손쉬운), facilitate(용이하게 하다).",
     "difícil": "fácil(쉬운)과 반대. 라틴어 difficilis → 영어 difficult(어려운).",
     "rápido/a": "영어 rapid(빠른)와 같은 라틴어 rapidus 계열.",
-    "lento/a": "음악 용어 lento(느리게)와 동일한 로망스어 계열.",
-    "caro/a": "암기 연상: 영어 car(자동차)는 비싼 물건 → caro(비싼). 같은 어원은 아님.",
+    "lento/a": "라틴어 lentus(느린)에서 유래. 음악 용어 lento는 같은 라틴어에서 유래한 이탈리아어.",
     "caliente": "라틴어 calere(뜨겁다) 계열 → 영어 calorie(열량·칼로리)와 연결.",
     "frío/a": "라틴어 frigidus(차가운) → 영어 frigid(몹시 추운), refrigerator(냉장고)와 연결.",
     "limpio/a": "라틴어 limpidus(맑은) → 영어 limpid(맑은, 투명한)와 연결.",
@@ -160,45 +159,100 @@
   "kanjiHints": {
     "待": {
       "radical": "彳 (걸을 척)",
-      "components": "寺(절 사)"
+      "components": "寺(절 사)",
+      "examples": [
+        "대기(待機)",
+        "기대(期待)",
+        "우대(優待)"
+      ]
     },
     "持": {
       "radical": "扌 (손 수, 手의 변형)",
-      "components": "寺(절 사)"
+      "components": "寺(절 사)",
+      "examples": [
+        "유지(維持)",
+        "지속(持續)",
+        "소지(所持)"
+      ]
     },
     "使": {
       "radical": "亻 (사람 인, 人의 변형)",
-      "components": "吏(벼슬아치 리)"
+      "components": "吏(벼슬아치 리)",
+      "examples": [
+        "사용(使用)",
+        "사절(使節)",
+        "사명(使命)"
+      ]
     },
     "歩": {
       "radical": "止 (그칠 지)",
-      "components": "少 모양"
+      "components": "少 모양",
+      "examples": [
+        "보행(步行)",
+        "보도(步道)",
+        "진보(進步)"
+      ]
     },
     "走": {
-      "radical": "走 (달릴 주)"
+      "radical": "走 (달릴 주)",
+      "examples": [
+        "주행(走行)",
+        "경주(競走)",
+        "도주(逃走)"
+      ]
     },
     "乗": {
       "radical": "丿 (삐침 별)",
-      "components": "木(나무 목) 모양"
+      "components": "木(나무 목) 모양",
+      "examples": [
+        "승차(乘車)",
+        "환승(換乘)",
+        "탑승(搭乘)"
+      ]
     },
     "降": {
       "radical": "阝 (언덕 부, 阜의 변형)",
-      "components": "夅(내릴 강)"
+      "components": "夅(내릴 강)",
+      "examples": [
+        "하강(下降)",
+        "강수(降水)",
+        "강등(降等)"
+      ]
     },
     "買": {
       "radical": "貝 (조개 패)",
-      "components": "罒(그물 망)"
+      "components": "罒(그물 망)",
+      "examples": [
+        "매수(買收)",
+        "구매(購買)",
+        "매매(賣買)"
+      ]
     },
     "売": {
       "radical": "士 (선비 사)",
-      "components": "冖(덮을 멱) + 儿(어진사람 인)"
+      "components": "冖(덮을 멱) + 儿(어진사람 인)",
+      "examples": [
+        "판매(販賣)",
+        "매출(賣出)",
+        "매매(賣買)"
+      ]
     },
     "食": {
-      "radical": "食 (먹을 식)"
+      "radical": "食 (먹을 식)",
+      "examples": [
+        "식사(食事)",
+        "음식(飮食)",
+        "식량(食糧)"
+      ]
     },
     "飲": {
       "radical": "飠 (먹을 식, 食의 변형)",
-      "components": "欠(하품 흠)"
+      "components": "欠(하품 흠)",
+      "examples": [
+        "음료(飮料)",
+        "음주(飮酒)",
+        "음용수(飮用水)"
+      ]
     }
   }
 }

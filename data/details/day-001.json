@@ -137,10 +137,9 @@
     "el trabajo": "일 · 직장"
   },
   "esHints": {
-    "la casa": "영어 casino(카지노)는 이탈리아어 casa(집)의 축소형에서 유래. 집이라는 공통 이미지.",
-    "la habitación": "영어 habitation(거주), habitat(서식지)와 같은 라틴어 habitare(살다, 거주하다) 계열 → 사람이 머무는 방.",
+    "la casa": "라틴어 casa(집)에서 유래. 영어 casino는 이탈리아어 casa의 축소형에서 유래.",
+    "la habitación": "영어 habitation(거주), habitat(서식지)와 같은 라틴어 habitare(살다, 거주하다) 계열.",
     "la escuela": "영어 school과 같은 라틴어 schola(학교) 계열.",
-    "la calle": "철자 연상: 영어 alley(골목) 앞에 c가 붙은 듯한 모양 → 거리·길. 같은 어원은 아님.",
     "la ciudad": "영어 city(도시), civil(시민의)과 라틴어 civis(시민) 계열로 연결.",
     "el país": "프랑스어 pays(나라)에서 유래. 영어 peasant(농민)도 옛 프랑스어 pais(나라·지역) 계열.",
     "la estación": "영어 station(역, 정거장)과 같은 라틴어 statio(서 있는 장소) 계열.",
@@ -148,58 +147,113 @@
     "el tren": "영어 train(기차)과 같은 프랑스어 train 계열.",
     "el autobús": "auto-(자동) + bus → 영어 bus(버스).",
     "el coche": "영어 coach(마차, 대형 버스)와 같은 헝가리어 kocsi(마차) 계열 → 자동차.",
-    "el hotel": "영어 hotel과 철자와 의미가 동일.",
-    "la tienda": "라틴어 tendere(펼치다) 계열. 영어 tent(천막)를 떠올려 천막을 펼쳐 물건을 파는 가게를 연상.",
-    "la puerta": "영어 portal(출입구)과 같은 라틴어 porta(문) 계열. 출입하는 문을 연상.",
-    "la ventana": "라틴어 ventus(바람) → 영어 ventilation(환기)과 연결. 바람이 들어오는 창문.",
-    "la mesa": "지형학의 mesa(탁자 모양의 평탄한 정상 지형)는 스페인어 mesa(탁자)에서 온 말.",
-    "la silla": "라틴어 sella(의자)에서 유래. 영어 sedentary(오래 앉아 지내는)를 연상해 앉는 의자로 기억.",
-    "el libro": "영어 library(도서관)와 라틴어 liber(책) 계열 → 책을 모아 둔 곳.",
-    "el cuaderno": "라틴어 quaterni(네 개씩)에서 유래. quarter(4분의 1)와 숫자 4를 연결해 접은 종이로 만든 공책을 연상.",
+    "el hotel": "영어 hotel과 같은 프랑스어 hôtel에서 유래.",
+    "la tienda": "라틴어 tendere(펴다)에서 유래한 tender(펼치다)의 계열. 영어 tent(천막)와 관련.",
+    "la puerta": "영어 portal(출입구)과 같은 라틴어 porta(문) 계열.",
+    "la ventana": "라틴어 ventus(바람) 계열. 영어 ventilation(환기)과 관련.",
+    "la mesa": "라틴어 mensa(탁자)에서 유래. 지형학의 mesa는 스페인어 mesa에서 온 말.",
+    "la silla": "라틴어 sella(의자)에서 유래.",
+    "el libro": "영어 library(도서관)와 같은 라틴어 liber(책) 계열.",
+    "el cuaderno": "라틴어 quaterni(네 개씩) 계열. 영어 quarter(4분의 1)와 같은 수사 어근.",
     "el bolígrafo": "bola(공, 둥근 것) + -grafo(쓰는 도구) → 끝의 작은 공으로 쓰는 볼펜. 영어 graph와 연결.",
     "el teléfono": "영어 telephone과 같은 그리스어 tele-(멀리) + phone(소리) 계열.",
-    "el trabajo": "영어 travail(고된 노동)과 관련 → 일, 노동."
+    "el trabajo": "trabajar(일하다)에서 유래. 영어 travail(고된 노동)과 같은 라틴어 계열."
   },
   "kanjiHints": {
     "耳": {
-      "radical": "耳 (귀 이)"
+      "radical": "耳 (귀 이)",
+      "examples": [
+        "이명(耳鳴)",
+        "이비인후과(耳鼻咽喉科)",
+        "중이염(中耳炎)"
+      ]
     },
     "後": {
       "radical": "彳 (걸을 척)",
-      "components": "幺(작을 요) + 夂(뒤져 올 치)"
+      "components": "幺(작을 요) + 夂(뒤져 올 치)",
+      "examples": [
+        "후반(後半)",
+        "전후(前後)",
+        "후손(後孫)"
+      ]
     },
     "兄": {
       "radical": "儿 (어진사람 인)",
-      "components": "口(입 구)"
+      "components": "口(입 구)",
+      "examples": [
+        "형제(兄弟)",
+        "장형(長兄)",
+        "의형제(義兄弟)"
+      ]
     },
     "弟": {
-      "radical": "弓 (활 궁)"
+      "radical": "弓 (활 궁)",
+      "examples": [
+        "형제(兄弟)",
+        "제자(弟子)",
+        "사제(師弟)"
+      ]
     },
     "体": {
       "radical": "亻 (사람 인, 人의 변형)",
-      "components": "本(근본 본)"
+      "components": "本(근본 본)",
+      "examples": [
+        "체육(體育)",
+        "신체(身體)",
+        "체험(體驗)"
+      ]
     },
     "赤": {
-      "radical": "赤 (붉을 적)"
+      "radical": "赤 (붉을 적)",
+      "examples": [
+        "적도(赤道)",
+        "적자(赤字)",
+        "적외선(赤外線)"
+      ]
     },
     "青": {
-      "radical": "青 (푸를 청)"
+      "radical": "青 (푸를 청)",
+      "examples": [
+        "청년(靑年)",
+        "청색(靑色)",
+        "청춘(靑春)"
+      ]
     },
     "短": {
       "radical": "矢 (화살 시)",
-      "components": "豆(콩 두)"
+      "components": "豆(콩 두)",
+      "examples": [
+        "단기(短期)",
+        "단축(短縮)",
+        "장단점(長短點)"
+      ]
     },
     "低": {
       "radical": "亻 (사람 인, 人의 변형)",
-      "components": "氐(근본 저)"
+      "components": "氐(근본 저)",
+      "examples": [
+        "저기압(低氣壓)",
+        "저온(低溫)",
+        "저하(低下)"
+      ]
     },
     "暗": {
       "radical": "日 (날 일)",
-      "components": "音(소리 음)"
+      "components": "音(소리 음)",
+      "examples": [
+        "암기(暗記)",
+        "암흑(暗黑)",
+        "명암(明暗)"
+      ]
     },
     "休": {
       "radical": "亻 (사람 인, 人의 변형)",
-      "components": "木(나무 목)"
+      "components": "木(나무 목)",
+      "examples": [
+        "휴식(休息)",
+        "휴일(休日)",
+        "휴가(休暇)"
+      ]
     }
   }
 }

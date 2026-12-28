@@ -142,7 +142,6 @@
     "el café": "영어 café(카페), coffee(커피)와 같은 계통의 차용어.",
     "el té": "영어 tea(차)와 같은 계통의 차용어.",
     "el pan": "라틴어 panis(빵) → 영어 pantry(식료품 저장실)의 빵 어원, 이탈리아어 panini(빵 샌드위치)와 연결.",
-    "el arroz": "철자 연상: 영어 rice(쌀)와 r 소리 및 의미 연결.",
     "la carne": "라틴어 caro/carnis(살, 고기) → 영어 carnivore(육식동물).",
     "el pescado": "pescar(낚다)의 과거분사 → 잡은 생선. 라틴어 piscis(물고기), 영어 Pisces(물고기자리)와 연결.",
     "el pollo": "라틴어 pullus(어린 동물, 병아리) → 영어 poultry(가금류)와 연결.",
@@ -152,7 +151,7 @@
     "la sopa": "영어 soup(수프)와 같은 계통의 어휘.",
     "la ensalada": "영어 salad(샐러드)와 관련. salar(소금으로 간하다)에서 유래.",
     "el queso": "라틴어 caseus(치즈) → 영어 casein(우유 속 단백질)과 연결.",
-    "el desayuno": "des-(해제) + ayuno(단식) → 영어 breakfast(break + fast)와 동일한 발상: 밤새의 단식을 깨는 식사.",
+    "el desayuno": "des-(해제) + ayuno(단식) → 단식을 깨는 식사. 영어 breakfast(break + fast)와 같은 의미 구성.",
     "el restaurante": "영어 restaurant(식당)와 같은 프랑스어 계열.",
     "el menú": "영어 menu(메뉴)와 같은 프랑스어 계열.",
     "la cuenta": "contar(세다, 계산하다)에서 유래 → 영어 count(세다)와 라틴어 computare(계산하다) 계열.",
@@ -160,44 +159,99 @@
   },
   "kanjiHints": {
     "入": {
-      "radical": "入 (들 입)"
+      "radical": "入 (들 입)",
+      "examples": [
+        "입장(入場)",
+        "입학(入學)",
+        "수입(輸入)"
+      ]
     },
     "出": {
-      "radical": "凵 (입을 벌린 모양)"
+      "radical": "凵 (입을 벌린 모양)",
+      "examples": [
+        "출입(出入)",
+        "출발(出發)",
+        "출구(出口)"
+      ]
     },
     "開": {
       "radical": "門 (문 문)",
-      "components": "开(열 개)"
+      "components": "开(열 개)",
+      "examples": [
+        "개방(開放)",
+        "개시(開始)",
+        "개발(開發)"
+      ]
     },
     "閉": {
       "radical": "門 (문 문)",
-      "components": "才(재주 재)"
+      "components": "才(재주 재)",
+      "examples": [
+        "폐쇄(閉鎖)",
+        "폐점(閉店)",
+        "폐회(閉會)"
+      ]
     },
     "行": {
-      "radical": "行 (갈 행)"
+      "radical": "行 (갈 행)",
+      "examples": [
+        "행동(行動)",
+        "보행(步行)",
+        "여행(旅行)"
+      ]
     },
     "帰": {
       "radical": "巾 (수건 건)",
-      "components": "刂(칼 도) + 彐 모양"
+      "components": "刂(칼 도) + 彐 모양",
+      "examples": [
+        "귀국(歸國)",
+        "귀가(歸家)",
+        "복귀(復歸)"
+      ]
     },
     "見": {
-      "radical": "見 (볼 견)"
+      "radical": "見 (볼 견)",
+      "examples": [
+        "견해(見解)",
+        "발견(發見)",
+        "의견(意見)"
+      ]
     },
     "知": {
       "radical": "矢 (화살 시)",
-      "components": "口(입 구)"
+      "components": "口(입 구)",
+      "examples": [
+        "지식(知識)",
+        "인지(認知)",
+        "통지(通知)"
+      ]
     },
     "思": {
       "radical": "心 (마음 심)",
-      "components": "田(밭 전)"
+      "components": "田(밭 전)",
+      "examples": [
+        "사고(思考)",
+        "사상(思想)",
+        "의사(意思)"
+      ]
     },
     "教": {
       "radical": "攵 (칠 복, 攴의 변형)",
-      "components": "孝(효도 효)"
+      "components": "孝(효도 효)",
+      "examples": [
+        "교육(敎育)",
+        "교사(敎師)",
+        "교과서(敎科書)"
+      ]
     },
     "習": {
       "radical": "羽 (깃 우)",
-      "components": "白(흰 백)"
+      "components": "白(흰 백)",
+      "examples": [
+        "학습(學習)",
+        "복습(復習)",
+        "습관(習慣)"
+      ]
     }
   }
 }

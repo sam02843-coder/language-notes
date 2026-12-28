@@ -141,13 +141,12 @@
     "la parada": "parar(멈추다) + -ada → 버스가 멈추는 장소.",
     "la salida": "salir(나가다) + -ida(명사형) → 나가는 곳 또는 출발.",
     "la entrada": "entrar(들어가다) + -ada → 영어 entrance(입구), entry(입장)와 연결.",
-    "el billete": "철자 연상: 영어 bill(지폐)과 비슷함 → 지폐·승차권.",
     "el viaje": "영어 voyage(여행)와 같은 라틴어 viaticum(여행에 필요한 것) 계열.",
     "el vuelo": "volar(날다)에서 유래 → 영어 volatile(휘발성의)의 라틴어 volare(날다) 계열.",
     "el equipaje": "영어 equipment(장비), equip(갖추다)와 관련 → 여행에 갖춰 가는 짐.",
     "el pasaporte": "영어 passport(여권)와 같은 프랑스어 passeport 계열 → 국경을 통과할 수 있게 하는 문서.",
-    "el metro": "영어 metro(지하철)와 동일. metropolitan railway에서 나온 명칭.",
-    "el taxi": "영어 taxi와 철자와 의미가 동일.",
+    "el metro": "프랑스어 métro(지하철), métropolitain(대도시의)의 축약형에서 유래.",
+    "el taxi": "영어 taxi와 같은 프랑스어 taxi에서 유래.",
     "la bicicleta": "영어 bicycle(자전거)과 연결. bi-(둘) + 바퀴(cycle) → 바퀴 두 개.",
     "el barco": "영어 embark(승선하다)의 barque(배)와 관련.",
     "la derecha": "라틴어 directus(곧은) 계열 → 영어 direct(직접적인, 곧은). 방향에서는 오른쪽.",
@@ -160,46 +159,101 @@
   "kanjiHints": {
     "駅": {
       "radical": "馬 (말 마)",
-      "components": "尺(자 척)"
+      "components": "尺(자 척)",
+      "examples": [
+        "역참(驛站)",
+        "역전(驛前)",
+        "역마(驛馬)"
+      ]
     },
     "道": {
       "radical": "辶 (쉬엄쉬엄 갈 착, 辵의 변형)",
-      "components": "首(머리 수)"
+      "components": "首(머리 수)",
+      "examples": [
+        "도로(道路)",
+        "수도(水道)",
+        "철도(鐵道)"
+      ]
     },
     "橋": {
       "radical": "木 (나무 목)",
-      "components": "喬(높을 교)"
+      "components": "喬(높을 교)",
+      "examples": [
+        "교량(橋梁)",
+        "육교(陸橋)",
+        "교각(橋脚)"
+      ]
     },
     "島": {
       "radical": "山 (메 산)",
-      "components": "鳥(새 조)의 일부"
+      "components": "鳥(새 조)의 일부",
+      "examples": [
+        "반도(半島)",
+        "군도(群島)",
+        "도서(島嶼)"
+      ]
     },
     "港": {
       "radical": "氵 (물 수, 水의 변형)",
-      "components": "巷(거리 항)"
+      "components": "巷(거리 항)",
+      "examples": [
+        "항구(港口)",
+        "공항(空港)",
+        "항만(港灣)"
+      ]
     },
     "岸": {
       "radical": "山 (메 산)",
-      "components": "厂(벼랑 엄) + 干(방패 간)"
+      "components": "厂(벼랑 엄) + 干(방패 간)",
+      "examples": [
+        "해안(海岸)",
+        "연안(沿岸)",
+        "강안(江岸)"
+      ]
     },
     "坂": {
       "radical": "土 (흙 토)",
-      "components": "反(뒤집을 반)"
+      "components": "反(뒤집을 반)",
+      "examples": [
+        "등판력(登坂力)",
+        "판로(坂路)",
+        "등판차선(登坂車線)"
+      ]
     },
     "谷": {
-      "radical": "谷 (골 곡)"
+      "radical": "谷 (골 곡)",
+      "examples": [
+        "계곡(溪谷)",
+        "산곡(山谷)",
+        "곡저(谷底)"
+      ]
     },
     "森": {
       "radical": "木 (나무 목)",
-      "components": "木 + 木"
+      "components": "木 + 木",
+      "examples": [
+        "삼림(森林)",
+        "삼림욕(森林浴)",
+        "삼림대(森林帶)"
+      ]
     },
     "町": {
       "radical": "田 (밭 전)",
-      "components": "丁(고무래 정)"
+      "components": "丁(고무래 정)",
+      "examples": [
+        "정보(町步)",
+        "정보당(町步當)",
+        "시정촌(市町村)"
+      ]
     },
     "海": {
       "radical": "氵 (물 수, 水의 변형)",
-      "components": "毎(매양 매)"
+      "components": "毎(매양 매)",
+      "examples": [
+        "해양(海洋)",
+        "해안(海岸)",
+        "해수(海水)"
+      ]
     }
   }
 }
