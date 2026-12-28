@@ -535,11 +535,9 @@ function cardContents(card,flip,dir,details){
    const kun=$("div"),on=$("div");const kd=$("span","",d),od=$("span","",e);kd.lang=od.lang="ja";
    append(kun,$("small","","훈독"),kd);append(on,$("small","","음독"),od);append(readings,kun,on);frag.append(readings);
    const entry=details?.kanjiHints?.[a];
-   if(entry&&(typeof entry.radical==="string"||typeof entry.hint==="string")){
-    const origin=$("div","card-etymology");origin.lang="ko";
-    if(typeof entry.radical==="string"&&entry.radical.trim())origin.append($("div","","부수: "+entry.radical));
-    if(typeof entry.hint==="string"&&entry.hint.trim())origin.append($("div","","암기 연결고리: "+entry.hint));
-    if(origin.childElementCount)frag.append(origin);
+   if(typeof entry?.radical==="string"&&entry.radical.trim()){
+    const components=typeof entry.components==="string"&&entry.components.trim()?" + "+entry.components:"";
+    const origin=$("div","card-etymology","부수: "+entry.radical+components);origin.lang="ko";frag.append(origin);
    }
   }
  } else if(card.type==="ja"){
@@ -560,6 +558,15 @@ function cardContents(card,flip,dir,details){
  }
  return frag;
 }
+function kanjiFaces(card,flipped,dir,details){
+ const faces=$("div","kanji-faces");
+ for(const back of [false,true]){
+  const face=$("div","kanji-face "+(back?"kanji-face-back":"kanji-face-front"));
+  if(flipped!==back)face.setAttribute("aria-hidden","true");
+  face.append(cardContents(card,back,dir,details));faces.append(face);
+ }
+ return faces;
+}
 function renderFlash(){
  const s=session,card=s.queue[0],area=document.getElementById("flash-area");if(!card||!area)return;
  area.replaceChildren();
@@ -568,7 +575,7 @@ function renderFlash(){
  const categories={en:"EN · 영어",es:"ES · Español",kanji:"漢字 · 한자",ja:"単語 · 일본어"};
  const type=categories[card.type];
  const details=s.mode==="random"?s.detailsByDay?.get(card.day):s.details;
- append(flash,$("span","card-category",type),$("span","card-origin","DAY "+card.day),cardContents(card,s.flipped,s.dir,details),$("span","card-hint",s.flipped?"탭하여 앞면 보기":"탭하여 정답 보기"));
+ append(flash,$("span","card-category",type),$("span","card-origin","DAY "+card.day),(card.type==="kanji"?kanjiFaces(card,s.flipped,s.dir,details):cardContents(card,s.flipped,s.dir,details)),$("span","card-hint",s.flipped?"탭하여 앞면 보기":"탭하여 정답 보기"));
  const actions=$("div","study-actions");const retry=btn("다시 학습","retry",()=>answer(false)),master=btn("암기 완료 ✓","master",()=>answer(true));retry.disabled=master.disabled=!s.flipped;
  append(actions,retry,master);append(area,flash,actions,$("p","help",s.flipped?"모르면 뒤로 보내고, 알면 암기 완료를 선택하세요.":"뜻이나 독음을 떠올린 뒤 카드를 뒤집으세요."));
 }
