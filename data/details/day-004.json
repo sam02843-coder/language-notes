@@ -135,5 +135,27 @@
     "el menú": "메뉴",
     "la cuenta": "계산서",
     "el precio": "가격"
+  },
+  "esHints": {
+    "el agua": "라틴어 aqua(물) → 영어 aquatic(수중의), aquarium(수족관).",
+    "la leche": "라틴어 lac/lactis(우유) → 영어 lactose(유당), lactation(수유)과 연결.",
+    "el café": "영어 café(카페), coffee(커피)와 같은 계통의 차용어.",
+    "el té": "영어 tea(차)와 같은 계통의 차용어.",
+    "el pan": "라틴어 panis(빵) → 영어 pantry(식료품 저장실)의 빵 어원, 이탈리아어 panini(빵 샌드위치)와 연결.",
+    "el arroz": "철자 연상: 영어 rice(쌀)와 r 소리 및 의미 연결.",
+    "la carne": "라틴어 caro/carnis(살, 고기) → 영어 carnivore(육식동물).",
+    "el pescado": "pescar(낚다)의 과거분사 → 잡은 생선. 라틴어 piscis(물고기), 영어 Pisces(물고기자리)와 연결.",
+    "el pollo": "라틴어 pullus(어린 동물, 병아리) → 영어 poultry(가금류)와 연결.",
+    "el huevo": "라틴어 ovum(알) → 영어 oval(타원형), ovulation(배란)과 연결.",
+    "la fruta": "영어 fruit(과일)과 같은 라틴어 fructus(열매) 계열.",
+    "la verdura": "verde(초록색)에서 유래 → 영어 verdant(푸른)와 연결. 초록색 채소.",
+    "la sopa": "영어 soup(수프)와 같은 계통의 어휘.",
+    "la ensalada": "영어 salad(샐러드)와 관련. salar(소금으로 간하다)에서 유래.",
+    "el queso": "라틴어 caseus(치즈) → 영어 casein(우유 속 단백질)과 연결.",
+    "el desayuno": "des-(해제) + ayuno(단식) → 영어 breakfast(break + fast)와 동일한 발상: 밤새의 단식을 깨는 식사.",
+    "el restaurante": "영어 restaurant(식당)와 같은 프랑스어 계열.",
+    "el menú": "영어 menu(메뉴)와 같은 프랑스어 계열.",
+    "la cuenta": "contar(세다, 계산하다)에서 유래 → 영어 count(세다)와 라틴어 computare(계산하다) 계열.",
+    "el precio": "영어 price(가격)와 같은 라틴어 pretium(가치, 가격) 계열."
   }
 }

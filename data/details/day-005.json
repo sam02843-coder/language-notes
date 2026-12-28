@@ -135,5 +135,26 @@
     "el oeste": "서쪽",
     "cerca": "가까이 · 근처에",
     "lejos": "멀리"
+  },
+  "esHints": {
+    "el mapa": "영어 map(지도)과 같은 라틴어 mappa(천) 계열.",
+    "la parada": "parar(멈추다) + -ada → 버스가 멈추는 장소.",
+    "la salida": "salir(나가다) + -ida(명사형) → 나가는 곳 또는 출발.",
+    "la entrada": "entrar(들어가다) + -ada → 영어 entrance(입구), entry(입장)와 연결.",
+    "el billete": "철자 연상: 영어 bill(지폐)과 비슷함 → 지폐·승차권.",
+    "el viaje": "영어 voyage(여행)와 같은 라틴어 viaticum(여행에 필요한 것) 계열.",
+    "el vuelo": "volar(날다)에서 유래 → 영어 volatile(휘발성의)의 라틴어 volare(날다) 계열.",
+    "el equipaje": "영어 equipment(장비), equip(갖추다)와 관련 → 여행에 갖춰 가는 짐.",
+    "el pasaporte": "영어 passport(여권)와 같은 프랑스어 passeport 계열 → 국경을 통과할 수 있게 하는 문서.",
+    "el metro": "영어 metro(지하철)와 동일. metropolitan railway에서 나온 명칭.",
+    "el taxi": "영어 taxi와 철자와 의미가 동일.",
+    "la bicicleta": "영어 bicycle(자전거)과 연결. bi-(둘) + 바퀴(cycle) → 바퀴 두 개.",
+    "el barco": "영어 embark(승선하다)의 barque(배)와 관련.",
+    "la derecha": "라틴어 directus(곧은) 계열 → 영어 direct(직접적인, 곧은). 방향에서는 오른쪽.",
+    "el norte": "영어 north(북쪽)와 같은 게르만어 계열.",
+    "el sur": "영어 south(남쪽)와 같은 게르만어 계열.",
+    "el este": "영어 east(동쪽)와 같은 게르만어 계열.",
+    "el oeste": "영어 west(서쪽)와 관련. este(동쪽)의 반대 방향.",
+    "cerca": "라틴어 circa(주위에, 가까이에) → 영어 circa(약, ~무렵)와 연결."
   }
 }

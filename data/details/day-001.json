@@ -135,5 +135,29 @@
     "el bolígrafo": "볼펜",
     "el teléfono": "전화기",
     "el trabajo": "일 · 직장"
+  },
+  "esHints": {
+    "la casa": "영어 casino(카지노)는 이탈리아어 casa(집)의 축소형에서 유래. 집이라는 공통 이미지.",
+    "la habitación": "영어 habitation(거주), habitat(서식지)와 같은 라틴어 habitare(살다, 거주하다) 계열 → 사람이 머무는 방.",
+    "la escuela": "영어 school과 같은 라틴어 schola(학교) 계열.",
+    "la calle": "철자 연상: 영어 alley(골목) 앞에 c가 붙은 듯한 모양 → 거리·길. 같은 어원은 아님.",
+    "la ciudad": "영어 city(도시), civil(시민의)과 라틴어 civis(시민) 계열로 연결.",
+    "el país": "프랑스어 pays(나라)에서 유래. 영어 peasant(농민)도 옛 프랑스어 pais(나라·지역) 계열.",
+    "la estación": "영어 station(역, 정거장)과 같은 라틴어 statio(서 있는 장소) 계열.",
+    "el aeropuerto": "aero-(공중) + puerto(항구) → 영어 airport처럼 공중 교통의 항구.",
+    "el tren": "영어 train(기차)과 같은 프랑스어 train 계열.",
+    "el autobús": "auto-(자동) + bus → 영어 bus(버스).",
+    "el coche": "영어 coach(마차, 대형 버스)와 같은 헝가리어 kocsi(마차) 계열 → 자동차.",
+    "el hotel": "영어 hotel과 철자와 의미가 동일.",
+    "la tienda": "라틴어 tendere(펼치다) 계열. 영어 tent(천막)를 떠올려 천막을 펼쳐 물건을 파는 가게를 연상.",
+    "la puerta": "영어 portal(출입구)과 같은 라틴어 porta(문) 계열. 출입하는 문을 연상.",
+    "la ventana": "라틴어 ventus(바람) → 영어 ventilation(환기)과 연결. 바람이 들어오는 창문.",
+    "la mesa": "지형학의 mesa(탁자 모양의 평탄한 정상 지형)는 스페인어 mesa(탁자)에서 온 말.",
+    "la silla": "라틴어 sella(의자)에서 유래. 영어 sedentary(오래 앉아 지내는)를 연상해 앉는 의자로 기억.",
+    "el libro": "영어 library(도서관)와 라틴어 liber(책) 계열 → 책을 모아 둔 곳.",
+    "el cuaderno": "라틴어 quaterni(네 개씩)에서 유래. quarter(4분의 1)와 숫자 4를 연결해 접은 종이로 만든 공책을 연상.",
+    "el bolígrafo": "bola(공, 둥근 것) + -grafo(쓰는 도구) → 끝의 작은 공으로 쓰는 볼펜. 영어 graph와 연결.",
+    "el teléfono": "영어 telephone과 같은 그리스어 tele-(멀리) + phone(소리) 계열.",
+    "el trabajo": "영어 travail(고된 노동)과 관련 → 일, 노동."
   }
 }

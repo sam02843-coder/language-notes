@@ -46,7 +46,7 @@ async function getWordDetails(day){
    if(!r.ok)return {en:{},es:{}};
    const data=await r.json();
    if(data.day!==day||!data.en||!data.es||typeof data.en!=="object"||typeof data.es!=="object")return {en:{},es:{}};
-   return {en:data.en,es:data.es};
+   return {en:data.en,es:data.es,esHints:data.esHints&&typeof data.esHints==="object"?data.esHints:{}};
   }catch{return {en:{},es:{}};}
  })();
  detailCache.set(day,task);return task;
@@ -457,7 +457,7 @@ async function startRandom(config=null,showReviewError=null){
  const ticket=++navigation;session=null;randomSetupOpen=!!config;showLoading();
  try{
   const selected=shuffle(refs).slice(0,config?.count??10);
-  const detailDays=[...new Set(selected.filter(c=>c.type==="en"||(config&&c.type==="es")).map(c=>c.day))];
+  const detailDays=[...new Set(selected.filter(c=>c.type==="en"||c.type==="es").map(c=>c.day))];
   const [pool,detailEntries]=await Promise.all([hydrate(selected),Promise.all(detailDays.map(async day=>[day,await getWordDetails(day)]))]);
   if(ticket!==navigation)return;
   if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
@@ -545,6 +545,10 @@ function cardContents(card,flip,dir,details){
    const etymology=details?.en?.[a]?.etymology;
    if(typeof etymology==="string"&&etymology.trim()){const origin=$("div","card-etymology","어원: "+etymology);origin.lang="ko";frag.append(origin);}
   }
+  if(card.type==="es"&&flip){
+   const hint=details?.esHints?.[a];
+   if(typeof hint==="string"&&hint.trim()){const origin=$("div","card-etymology","암기 연결고리: "+hint);origin.lang="ko";frag.append(origin);}
+  }
  }
  return frag;
 }
@@ -616,6 +620,10 @@ function vocabularyText(card,details,highlight=false){
   if(typeof korean==="string"&&korean){const gloss=$("span","vocab-korean",korean);gloss.lang="ko";append(detail,document.createTextNode(" · "),gloss);}
  }
  append(box,term,detail);
+ if(card.type==="es"){
+  const hint=details?.esHints?.[a];
+  if(typeof hint==="string"&&hint.trim()){const origin=$("span","vocab-etymology vocab-es-hint","암기 연결고리: "+hint);origin.lang="ko";box.append(origin);}
+ }
  if(card.type==="en"){
   const entry=details?.en?.[a];
   if(typeof entry?.etymology==="string"&&entry.etymology.trim()){

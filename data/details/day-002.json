@@ -135,5 +135,29 @@
     "abrir": "열다",
     "cerrar": "닫다",
     "dormir": "자다"
+  },
+  "esHints": {
+    "ser": "영어 essence(본질)의 라틴어 esse(존재하다)는 ser의 활용형 es 등과 연결됨. 정체성·본질을 나타냄.",
+    "estar": "라틴어 stare(서다, 머물다) 계열 → 영어 state(상태), station(정거장)과 연결.",
+    "tener": "라틴어 tenere(붙들다, 소유하다) → 영어 retain(유지하다, 보유하다), contain(담다).",
+    "hacer": "라틴어 facere(하다, 만들다) → 영어 factory(공장), fact(행해진 일).",
+    "ir": "라틴어 ire(가다) → 영어 exit의 어원 ex- + ire(밖으로 가다).",
+    "venir": "라틴어 venire(오다) → 영어 convention(함께 모임), intervene(사이에 들어오다).",
+    "comer": "라틴어 comedere(먹다), edere(먹다) → 영어 edible(먹을 수 있는)과 연결.",
+    "beber": "라틴어 bibere(마시다) → 영어 beverage(음료)와 같은 어원. 음료를 마시다.",
+    "hablar": "라틴어 fabulari(이야기하다), fabula(이야기) → 영어 fable(우화). 이야기를 말하다.",
+    "escuchar": "라틴어 auscultare(귀 기울여 듣다) → 영어 auscultation(청진, 몸의 소리를 듣는 검사)과 연결.",
+    "leer": "라틴어 legere(읽다) → 영어 legible(읽을 수 있는), lecture(강의)와 연결.",
+    "escribir": "라틴어 scribere(쓰다) → 영어 script(대본), describe(묘사하다).",
+    "ver": "라틴어 videre(보다) → 영어 video(영상), vision(시각)과 연결.",
+    "querer": "라틴어 quaerere(찾다, 구하다) → 영어 query(질문), quest(탐색). 무엇인가 구하다 → 원하다.",
+    "poder": "라틴어 posse(할 수 있다) 계열 → 영어 potent(강력한), potential(잠재력)과 연결.",
+    "vivir": "라틴어 vivere(살다) → 영어 vivid(생생한), survive(살아남다)와 연결.",
+    "trabajar": "trabajo(일) + 동사형 -ar → 일하다. 영어 travail(고된 노동)과 관련.",
+    "estudiar": "영어 study(공부하다)와 같은 라틴어 studium(열의, 연구) 계열.",
+    "comprar": "단순 연상: 물건을 사기 전 가격을 compare(비교하다)한다 → comprar(사다).",
+    "abrir": "라틴어 aperire(열다) → 영어 aperture(구멍, 개구부)와 연결.",
+    "cerrar": "cerrado(닫힌)와 짝을 이룸. 가게에 CERRADO 표지가 붙으면 문을 닫았다는 뜻.",
+    "dormir": "라틴어 dormire(자다) → 영어 dormitory(기숙사). 기숙사에서 잠을 자다."
   }
 }

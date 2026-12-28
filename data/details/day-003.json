@@ -135,5 +135,26 @@
     "sucio/a": "더러운",
     "abierto/a": "열린 · 영업 중인",
     "cerrado/a": "닫힌 · 영업하지 않는"
+  },
+  "esHints": {
+    "grande": "영어 grand(웅장한, 큰)와 같은 라틴어 grandis(큰) 계열.",
+    "bueno/a": "라틴어 bonus(좋은) → 영어 bonus(보너스). 좋은 일이 생기는 이미지.",
+    "malo/a": "라틴어 malus(나쁜) → 영어 malfunction(오작동), malicious(악의적인)의 mal-.",
+    "nuevo/a": "라틴어 novus(새로운) → 영어 novel(새로운), innovation(혁신)과 연결.",
+    "viejo/a": "라틴어 vetulus(나이 든) → 영어 veteran(경험 많은 사람)의 vetus(오래된) 계열.",
+    "alto/a": "라틴어 altus(높은) → 영어 altitude(고도).",
+    "bajo/a": "라틴어 bassus(낮은) → 영어 bass(저음)와 연결.",
+    "largo/a": "영어 large와 같은 라틴어 largus 계열이지만 뜻이 다름. largo는 크기가 아니라 길이가 긴 것.",
+    "corto/a": "라틴어 curtus(짧아진) → 영어 curt(퉁명스러운, 짤막한)와 연결.",
+    "fácil": "라틴어 facilis(쉬운) → 영어 facile(손쉬운), facilitate(용이하게 하다).",
+    "difícil": "fácil(쉬운)과 반대. 라틴어 difficilis → 영어 difficult(어려운).",
+    "rápido/a": "영어 rapid(빠른)와 같은 라틴어 rapidus 계열.",
+    "lento/a": "음악 용어 lento(느리게)와 동일한 로망스어 계열.",
+    "caro/a": "암기 연상: 영어 car(자동차)는 비싼 물건 → caro(비싼). 같은 어원은 아님.",
+    "caliente": "라틴어 calere(뜨겁다) 계열 → 영어 calorie(열량·칼로리)와 연결.",
+    "frío/a": "라틴어 frigidus(차가운) → 영어 frigid(몹시 추운), refrigerator(냉장고)와 연결.",
+    "limpio/a": "라틴어 limpidus(맑은) → 영어 limpid(맑은, 투명한)와 연결.",
+    "abierto/a": "abrir(열다)의 불규칙 과거분사 → 열린 상태.",
+    "cerrado/a": "cerrar(닫다) + -ado(과거분사) → 닫힌 상태."
   }
 }
