@@ -35,7 +35,7 @@ window.QuizReview=(()=>{
    const cipher=await cryptAAD(kind,record.generation,record.revision+1,value,true,promptUser);
    return (await request(path+"/"+kind,"PUT",{generation:record.generation,expectedRevision:record.revision,...cipher},promptUser)).record;
   }
-  return {scope,slot,admin,id,prefix,path,read,write,decrypt,credentials,request,cryptAAD};
+  return {scope,slot,admin,id,prefix,path,read,write,decrypt,credentials,request,cryptAAD,assert};
  }
  function validRef(r,scope){return Number.isSafeInteger(r.day)&&r.day>=1&&Number.isInteger(r.index)&&r.index>=0&&r.index<(scope==="geography"?20:10)&&/^day-\d{3,}\.json$/.test(r.file);}
  async function questions(scope,refs){
@@ -117,10 +117,10 @@ window.QuizReview=(()=>{
   async function finish(rows,criteria){
    const minimal=rows.map((r,i)=>qs[i].type==="choice"?{day:r.day,index:r.index,answer:GeoContent.selected(a[i]),score:GeoContent.choicePoints(r),...(c.admin?{method:a[i].method}:{})}:qs[i].type==="dual"?{day:r.day,index:r.index,ko:r.ko,en:r.en,koScore:r.koScore,enScore:r.enScore,...(c.admin?{method:a[i].method}:{})}:{day:r.day,index:r.index,answer:r.answer,score:r.score===null?criteria[i].reduce((n,x)=>n+x,0):r.score,...(r.score===null?{criteria:criteria[i]}:{}),...(c.admin?{method:a[i].method}:{})});
    const score=minimal.reduce((n,r)=>n+(r.score??(r.koScore+r.enScore)),0);
-   record=await c.write("result",record,{rows:minimal,score,total,completedAt:new Date().toISOString()});
+   record=await c.write("result",record,ReviewResult.storeModels({rows:minimal,score,total,completedAt:new Date().toISOString()},rows,qs));
    autosave.finish();clearLegacy();
    if(location.hash!==hash)return;
-   if(random){alert("복습 채점 결과를 저장했습니다. "+score+" / "+total+"점");location.hash="";}else location.hash="day-"+slot.slice(6)+"/result";
+   location.hash=ReviewResult.resultHash(slot);
   }
   function selfgrade(rows){
    const essay=rows.map((r,i)=>({r,i})).filter(x=>Array.isArray(x.r.rubric));
@@ -142,7 +142,7 @@ window.QuizReview=(()=>{
     panel.innerHTML='<div class="quiz-actions single" style="margin:0">'+(!record?'<button class="quiz-button primary" data-r="create">'+create+'</button>':!record.completed?'<button class="quiz-button primary" data-r="continue">복습 퀴즈 세트 이어서 풀기</button>':'<button class="quiz-button primary" data-r="create">'+create+'</button><button class="quiz-button" data-r="result">이전 복습 퀴즈 채점 결과 보기</button><button class="quiz-button" data-r="continue">이전 복습 퀴즈 다시 풀기</button>')+'</div>';
     panel.onclick=async e=>{const b=e.target.closest("[data-r]");if(!b||loading)return;const action=b.dataset.r;
      if(action==="continue"){location.hash="review-random";return;}
-     if(action==="result"){try{const result=await c.decrypt("result",record);if(result)alert("이전 복습 퀴즈 성적: "+result.score+" / "+result.total+"점\n상세 채점 결과 페이지는 추후 제공됩니다.");else alert("저장된 채점 결과가 없습니다.");}catch(err){alert(errMsg(err));}return;}
+     if(action==="result"){location.hash=ReviewResult.resultHash("random");return;}
      if(!eligible){alert(day2);return;}
      if(record&&!confirm("새로운 복습 퀴즈 세트를 만들면 이전 복습 문제 세트와 채점 기록이 삭제됩니다. 계속하시겠습니까?"))return;
      b.disabled=true;try{await c.request(c.path,"POST",{expectedGeneration:record?.generation||null,expectedRevision:record?.revision??0},true);location.hash="review-random";}catch(err){alert(err.status===403?day2:errMsg(err));b.disabled=false;await render(true);}
@@ -155,7 +155,7 @@ window.QuizReview=(()=>{
   const c=context(scope,"daily-"+day),target=app.querySelector(".score-card")||app.querySelector(".submit-panel");if(!target)return;
   const section=document.createElement("section");section.className="submit-panel";section.style.margin="12px 0 24px";section.hidden=true;target.after(section);
   async function load(promptUser=false){try{const {record}=await c.read(promptUser);if(!section.isConnected||!record?.result)return;const value=await c.decrypt("result",record,promptUser);if(!section.isConnected||!value)return;
-   section.hidden=false;section.innerHTML='<h2>최근 복습 성적</h2><div class="score-total">'+esc(value.score)+'<small> / '+esc(value.total)+'점</small></div><p>최초 성적과 별도 · 새로운 복습을 제출하면 이 기록만 갱신됩니다.</p><details class="grade-item"><summary>복습 문항별 답안 및 점수</summary><div class="grade-body">'+value.rows.map((r,i)=>'<div><strong>Q'+(i+1)+'. '+(r.score??(r.koScore+r.enScore))+'점</strong><p>'+esc(r.answer??((r.ko||"미응답")+" / "+(r.en||"미응답")))+'</p></div>').join("")+'</div></details>';
+   section.hidden=false;section.innerHTML='<h2>최근 복습 성적</h2><div class="score-total">'+esc(value.score)+'<small> / '+esc(value.total)+'점</small></div><p>최초 성적과 별도 · 새로운 복습을 제출하면 이 기록만 갱신됩니다.</p><a class="quiz-button" href="'+ReviewResult.resultHash("daily-"+day)+'">복습 퀴즈 채점 결과 보기</a>';
   }catch(e){if(section.isConnected&&e.status!==404){section.hidden=false;section.innerHTML='<button class="quiz-button" type="button">복습 성적 불러오기</button>';section.querySelector("button").onclick=()=>load(true);}}}
   load(false);
  }
@@ -169,5 +169,5 @@ window.QuizReview=(()=>{
   async function change(word,remove){for(let i=0;i<2;i++){try{return await put(remove?words.filter(w=>w!==word):normalize([...words,word]));}catch(e){if(e.status!==409||i===1)throw e;await pull();}}}
   return {words:words.slice(),change,migrated};
  }
- return Object.freeze({showDaily:(scope,day,app,legacy)=>show(scope,"daily-"+day,app,legacy),showRandom:(scope,app)=>show(scope,"random",app),injectHome,linkedResult,vocab,errMsg});
+ return Object.freeze({showDaily:(scope,day,app,legacy)=>show(scope,"daily-"+day,app,legacy),showRandom:(scope,app)=>show(scope,"random",app),injectHome,linkedResult,resultSlot:ReviewResult.slotFromHash,showResult:(scope,slot,app,visuals)=>ReviewResult.show(context(scope,slot),app,questions,visuals),vocab,errMsg});
 })();

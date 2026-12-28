@@ -38,7 +38,7 @@
 .stats-metric{padding:11px 9px;background:#f4f6f2;border-radius:10px;display:grid;gap:3px}
 .stats-metric span{font-size:12px;color:var(--muted)}
 .stats-metric strong{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums}
-.stats-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.stats-table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 .stats-table th,.stats-table td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px;white-space:nowrap}
 .stats-table th:first-child,.stats-table td:first-child{text-align:left}
 .stats-table th{color:var(--muted);font-weight:650}
