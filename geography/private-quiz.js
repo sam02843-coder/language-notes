@@ -39,7 +39,7 @@ window.GeoContent=(()=>{
  function keyRow(r){return r.type==="choice"?{ko:correctChoice(r),en:correctChoice(r)}:{ko:r.correctKo,en:r.correctEn};}
  function scoreGrid(rows,qs){
   const t=parts(rows,qs);
-  return '<div class="score-grid"><div>한국어 전문용어<strong>'+t.koScore+' / '+t.koMax+'</strong></div><div>영어 전문용어<strong>'+t.enScore+' / '+t.enMax+'</strong></div>'+(t.choiceMax?'<div>선다형<strong>'+t.choiceScore+' / '+t.choiceMax+'</strong></div>':"")+'</div>';
+  return '<div class="score-grid"><div>한국어 용어<strong>'+t.koScore+' / '+t.koMax+'</strong></div><div>영어 용어<strong>'+t.enScore+' / '+t.enMax+'</strong></div>'+(t.choiceMax?'<div>선다형<strong>'+t.choiceScore+' / '+t.choiceMax+'</strong></div>':"")+'</div>';
  }
  function gradeLabel(r,q){return r.type==="choice"||choice(q)?choicePoints(r)+"/5점":"한 "+r.koScore+"/3 · 영 "+r.enScore+"/2";}
  function modelLabel(r,q){return r.type==="choice"||choice(q)?choiceText(q,correctChoice(r)):r.correctKo;}
