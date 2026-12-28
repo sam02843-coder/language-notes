@@ -18,8 +18,8 @@ function showGrades(content,title,path,labels,grades){
  for(const [k,v] of [["채점 완료",grades.length+"회"],["평균 점수",Number((grades.reduce((n,g)=>n+g.score,0)/grades.length).toFixed(1))+"점"],["최고 점수",Math.max(...grades.map(g=>g.score))+"점"]]){
  const e=make("div");e.className="stats-metric";e.append(make("span",k),make("strong",v));metrics.append(e);}
  const t=make("table");t.className="stats-table";t.setAttribute("aria-label",title+" 회차별 성적");
- const h=make("tr");for(const k of ["회차",...labels,"총점 / 100"]){const th=make("th",k);th.scope="col";h.append(th);}const thead=make("thead");thead.append(h);t.append(thead);
- const tbody=make("tbody");for(const g of grades.sort((a,b)=>b.day-a.day)){const row=make("tr"),cell=make("td"),link=make("a","DAY "+g.day);link.href="../"+path+"/#day-"+g.day+"/result";cell.append(link);row.append(cell,make("td",g.first),make("td",g.second),make("td",g.score));tbody.append(row);}t.append(tbody);section.append(metrics,t);
+ const h=make("tr");for(const k of ["회차",...labels,"총점"]){const th=make("th",k);th.scope="col";h.append(th);}const thead=make("thead");thead.append(h);t.append(thead);
+ const tbody=make("tbody");for(const g of grades.sort((a,b)=>b.day-a.day)){const row=make("tr"),cell=make("td"),link=make("a","DAY "+g.day);link.href="../"+path+"/#day-"+g.day+"/result";cell.append(link);row.append(cell,...g.cells.map(value=>make("td",value)));tbody.append(row);}t.append(tbody);section.append(metrics,t);
 }
 async function stats(){
  if(!standard||!$("quiz-stats").open)return;
@@ -29,12 +29,12 @@ async function stats(){
  $("stats-unlock").hidden=true;
  const v=++statsVersion,key=gradeKey;status.textContent="성적 확인 중…";
  const [geo,geom]=await Promise.allSettled([
- (async()=>{const d=await api("/v2/geo/results"),grades=[];for(const r of d.results){const g=await StudyMembers.decryptGrade(r,key);grades.push({day:g.day,first:g.koScore,second:g.enScore,score:g.score});}return grades;})(),
- (async()=>{const d=await api("/v2/geomorph/results"),grades=[];for(const r of d.results){if(!r.selfresult)continue;const a=await decryptGeomorph(r.result,"answers",key,r.day),s=await decryptGeomorph(r.selfresult,"self",key,r.day);const essay=s.scores.flat().reduce((n,x)=>n+x,0);grades.push({day:r.day,first:a.fillScore,second:essay,score:a.fillScore+essay});}return grades;})()
+ (async()=>{const d=await api("/v2/geo/results"),grades=[];for(const r of d.results){const g=await StudyMembers.decryptGrade(r,key),summary=StudyQuizStats.geography(g);if(!summary||g.day!==r.day)throw Error("잘못된 성적");grades.push({day:g.day,...summary});}return grades;})(),
+ (async()=>{const d=await api("/v2/geomorph/results"),grades=[];for(const r of d.results){if(!r.selfresult)continue;const a=await decryptGeomorph(r.result,"answers",key,r.day),s=await decryptGeomorph(r.selfresult,"self",key,r.day);const summary=StudyQuizStats.geomorphology(a,s);if(!summary||a.day!==r.day)throw Error("잘못된 성적");grades.push({day:r.day,...summary});}return grades;})()
  ]);
  if(v!==statsVersion||StudyMembers.user()?.id!==user.id)return;
  const content=$("stats-content");content.replaceChildren();content.hidden=false;status.textContent="";
- for(const [result,title,path,labels] of [[geo,"영어 지리 노트","geography",["한국어 / 60","영어 / 40"]],[geom,"지형학 노트","geomorphology",["기입형 / 64","서술형 / 36"]]]){
+ for(const [result,title,path,labels] of [[geo,"영어 지리 노트","geography",["한국어","영어","선다형"]],[geom,"지형학 노트","geomorphology",["기입형","선다형","서술형"]]]){
  if(result.status==="fulfilled")showGrades(content,title,path,labels,result.value);
  else{content.append(make("h3",title));const p=make("p","성적을 불러올 수 없습니다.");p.className="account-muted";content.append(p);}
  }
