@@ -46,7 +46,7 @@ async function getWordDetails(day){
    if(!r.ok)return {en:{},es:{}};
    const data=await r.json();
    if(data.day!==day||!data.en||!data.es||typeof data.en!=="object"||typeof data.es!=="object")return {en:{},es:{}};
-   return {en:data.en,es:data.es,esHints:data.esHints&&typeof data.esHints==="object"?data.esHints:{}};
+   return {en:data.en,es:data.es,esHints:data.esHints&&typeof data.esHints==="object"?data.esHints:{},kanjiHints:data.kanjiHints&&typeof data.kanjiHints==="object"?data.kanjiHints:{}};
   }catch{return {en:{},es:{}};}
  })();
  detailCache.set(day,task);return task;
@@ -353,7 +353,7 @@ async function startDay(day,lang,dir="normal",view="cards",searchTarget=null){
  if(ownerSync()&&!StudySync.ready()){renderHome();return;}
  const ticket=++navigation;showLoading();
  try{
-  const [pool,details]=await Promise.all([hydrate(cardRefs(DAYS.find(d=>d.day===day),lang)),lang==="ja"?Promise.resolve({en:{},es:{}}):getWordDetails(day)]);if(ticket!==navigation)return;
+  const [pool,details]=await Promise.all([hydrate(cardRefs(DAYS.find(d=>d.day===day),lang)),getWordDetails(day)]);if(ticket!==navigation)return;
   const key=progressKey(day,lang,dir),known=readKnown(key);
   session={mode:"daily",view,day,lang,dir,pool,details,key,known,queue:shuffle(pool.filter(c=>!known.has(c.id))),attempts:attemptTotal(key),flipped:false,searchTarget:view==="list"&&pool.some(c=>c.id===searchTarget)?searchTarget:null};renderStudy(true);
  }catch(e){if(ticket===navigation)showError(e);}
@@ -457,7 +457,7 @@ async function startRandom(config=null,showReviewError=null){
  const ticket=++navigation;session=null;randomSetupOpen=!!config;showLoading();
  try{
   const selected=shuffle(refs).slice(0,config?.count??10);
-  const detailDays=[...new Set(selected.filter(c=>c.type==="en"||c.type==="es").map(c=>c.day))];
+  const detailDays=[...new Set(selected.filter(c=>c.type==="en"||c.type==="es"||c.type==="kanji").map(c=>c.day))];
   const [pool,detailEntries]=await Promise.all([hydrate(selected),Promise.all(detailDays.map(async day=>[day,await getWordDetails(day)]))]);
   if(ticket!==navigation)return;
   if(config&&reviewMemberId()!==config.memberId){renderHome();return;}
@@ -534,6 +534,13 @@ function cardContents(card,flip,dir,details){
    const readings=$("div","reading");
    const kun=$("div"),on=$("div");const kd=$("span","",d),od=$("span","",e);kd.lang=od.lang="ja";
    append(kun,$("small","","훈독"),kd);append(on,$("small","","음독"),od);append(readings,kun,on);frag.append(readings);
+   const entry=details?.kanjiHints?.[a];
+   if(entry&&(typeof entry.radical==="string"||typeof entry.hint==="string")){
+    const origin=$("div","card-etymology");origin.lang="ko";
+    if(typeof entry.radical==="string"&&entry.radical.trim())origin.append($("div","","부수: "+entry.radical));
+    if(typeof entry.hint==="string"&&entry.hint.trim())origin.append($("div","","암기 연결고리: "+entry.hint));
+    if(origin.childElementCount)frag.append(origin);
+   }
   }
  } else if(card.type==="ja"){
   const main=$("div","card-main",flip?`${a}（${b}）`:a);main.lang="ja";frag.append(main);if(flip)frag.append($("div","card-detail",c));
