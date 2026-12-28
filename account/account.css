@@ -96,6 +96,7 @@ a.reset-row {display:flex;text-decoration:none;color:inherit;}
 .language-review-time,.language-review-counts{white-space:nowrap}
 .language-review-summary::after{transform:rotate(-45deg);margin:0 4px 0 0}
 .language-review-entry[open] .language-review-summary::after{transform:rotate(45deg);margin:0 4px 3px 0}
+.language-review-scope{margin:-4px 2px 8px;font-size:13px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
 .language-review-words{list-style:none;padding:0 0 10px;margin:0;display:grid;gap:8px}
 .language-review-word{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:white;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:13px}
 .language-review-word small{color:var(--muted);font-size:11px}

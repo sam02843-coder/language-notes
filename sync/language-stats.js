@@ -50,8 +50,13 @@ window.StudyLanguageStats=(()=>{
  function validRow(row,review){
   return Array.isArray(row)&&cardRE.test(row[0]||"")&&validCount(row[1])&&validCount(row[2])&&row[2]<=row[1]&&(review?row.length===5&&typeof row[3]==="string"&&typeof row[4]==="string":row.length===3);
  }
+ function validScope(scope,cards){
+  if(!scope||!["all","mastered","custom"].includes(scope.mode)||!Number.isSafeInteger(scope.fromDay)||!Number.isSafeInteger(scope.toDay)||scope.fromDay<1||scope.toDay<scope.fromDay||scope.toDay>9999999||typeof scope.masteredOnly!=="boolean"||!Array.isArray(scope.types)||!scope.types.length||new Set(scope.types).size!==scope.types.length||!scope.types.every(t=>["en","ja","kanji","es"].includes(t)))return false;
+  if(scope.mode!=="custom"&&(scope.types.length!==4||scope.fromDay!==1||scope.masteredOnly!==(scope.mode==="mastered")))return false;
+  return cards.every(([cardId])=>{const [day,type]=cardId.split("-");return Number(day)>=scope.fromDay&&Number(day)<=scope.toDay&&scope.types.includes(type);});
+ }
  function validPayload(p){
-  return p&&["daily","review"].includes(p.kind)&&Array.isArray(p.cards)&&p.cards.length>0&&p.cards.length<=(p.kind==="review"?30:100)&&new Set(p.cards.map(r=>r?.[0])).size===p.cards.length&&p.cards.every(r=>validRow(r,p.kind==="review"))&&(p.kind!=="review"||Number.isSafeInteger(p.completedAt)&&p.completedAt>0);
+  return p&&["daily","review"].includes(p.kind)&&Array.isArray(p.cards)&&p.cards.length>0&&p.cards.length<=(p.kind==="review"?30:100)&&new Set(p.cards.map(r=>r?.[0])).size===p.cards.length&&p.cards.every(r=>validRow(r,p.kind==="review"))&&(p.kind!=="review"||Number.isSafeInteger(p.completedAt)&&p.completedAt>0&&(p.scope===undefined||validScope(p.scope,p.cards)));
  }
  async function decrypt(id,generation,row,key){
   if(!uuidRE.test(row.id||""))throw Error("잘못된 통계 기록");
@@ -83,8 +88,8 @@ window.StudyLanguageStats=(()=>{
   });
   if(mastered)void flush(id).catch(()=>{});
  }
- async function recordReview(id,eventId,completedAt,cards){
-  demand(id);const payload={kind:"review",completedAt,cards};
+ async function recordReview(id,eventId,completedAt,cards,scope){
+  demand(id);const payload={kind:"review",completedAt,cards,...(scope===undefined?{}:{scope})};
   if(!uuidRE.test(eventId)||!validPayload(payload))throw Error("잘못된 복습 기록");
   await mutate(id,s=>{
    if(!s.outbox.some(e=>e.id===eventId))s.outbox.push({id:eventId,payload});

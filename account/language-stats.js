@@ -101,6 +101,25 @@
   const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
   return p.year.slice(-2)+". "+Number(p.month)+". "+Number(p.day)+". "+p.hour+":"+p.minute;
  }
+ function reviewScopeLabel(scope){
+  if(!scope)return "";
+  if(scope.mode==="all")return "범위: 전 범위";
+  if(scope.mode==="mastered")return "범위: 학습한 어휘만";
+  const {fromDay,toDay,types,masteredOnly}=scope,oneDay=fromDay===toDay;
+  const day="DAY "+fromDay+(oneDay?"":"-"+toDay),languages=[];
+  // The quick options and an unrestricted mastered filter need no language list.
+  if(!(masteredOnly&&types.length===4)){
+   if(types.includes("en"))languages.push("영어");
+   if(types.includes("ja")&&types.includes("kanji"))languages.push("한자 및 일본어");
+   else if(types.includes("kanji"))languages.push("한자");
+   else if(types.includes("ja"))languages.push("일본어");
+   if(types.includes("es"))languages.push("스페인어");
+  }
+  let label="범위: "+day;
+  if(languages.length)label+=(oneDay?" · ":" ")+languages.join(" · ");
+  if(masteredOnly)label+=" · 학습한 어휘만";
+  return label;
+ }
  function history(sets,onClose){
   const box=make("section","","language-review-history");box.hidden=true;box.id="language-review-history";
   const header=make("div","","language-review-header"),close=make("button","접기","language-review-close");close.type="button";close.setAttribute("aria-label","완료된 복습 세트 접기");close.addEventListener("click",onClose);header.append(make("h3","완료된 복습 세트"),close);box.append(header);
@@ -108,7 +127,7 @@
   for(const set of sets){
    const item=make("details","","language-review-entry"),sum=make("summary","","language-review-summary"),total=set.cards.reduce((n,c)=>n+c[1],0);
    const line=make("span","","language-review-line");line.append(make("span",koreanTime(set.completedAt)+" -","language-review-time"),make("span","단어 "+fmt(set.cards.length)+"개 · 시도 "+fmt(total)+"회","language-review-counts"));sum.append(line);item.append(sum);
-   let shown=false;item.addEventListener("toggle",()=>{if(!item.open||shown)return;shown=true;const list=make("ol","","language-review-words");
+   let shown=false;item.addEventListener("toggle",()=>{if(!item.open||shown)return;shown=true;const scope=reviewScopeLabel(set.scope);if(scope)item.append(make("p",scope,"language-review-scope"));const list=make("ol","","language-review-words");
     for(const [cardId,attempts,retries,word,meaning] of set.cards){const p=cardParts(cardId),li=make("li","","language-review-word"),main=make("div"),meta=make("small","DAY "+p.day+" · "+labels[p.type]);main.append(meta,make("strong",word),make("p",meaning));li.append(main,make("span",fmt(attempts)+"회 시도","language-review-attempts"));list.append(li);}item.append(list);
    });
    box.append(item);

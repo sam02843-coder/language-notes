@@ -499,7 +499,8 @@ function finishReview(s){
   const meaning=(ja?c:b)+(gloss?" · "+gloss:""),[attempts,retries]=s.reviewCounts.get(card.id)||[0,0];
   return [card.id,attempts,retries,word,meaning];
  });
- StudyLanguageStats.recordReview(s.randomConfig.memberId,id,completedAt,cards).then(r=>{s.reviewSaveState=r.synced?"saved":"local";updateReviewSaveMessage(s);}).catch(()=>{s.reviewSaveState="error";updateReviewSaveMessage(s);});
+ const {mode,fromDay,toDay,types,masteredOnly}=s.randomConfig,scope={mode,fromDay,toDay,types:[...types],masteredOnly};
+ StudyLanguageStats.recordReview(s.randomConfig.memberId,id,completedAt,cards,scope).then(r=>{s.reviewSaveState=r.synced?"saved":"local";updateReviewSaveMessage(s);}).catch(()=>{s.reviewSaveState="error";updateReviewSaveMessage(s);});
 }
 function answer(known){
  const s=session;if(!s||!s.flipped||!s.queue.length||s.view==="list")return;
