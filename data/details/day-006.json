@@ -112,5 +112,159 @@
       "etymology": "그리스어 en- (안에, 여기서는 em-) + phainein (보이다·나타내다) → emphasis (강조) + -ize."
     }
   },
-  "es": {}
+  "es": {
+    "el sol": "태양",
+    "la luna": "달",
+    "la estrella": "별",
+    "el cielo": "하늘 · 천국",
+    "la nube": "구름",
+    "la lluvia": "비",
+    "la nieve": "눈",
+    "el viento": "바람",
+    "el mar": "바다",
+    "el río": "강 · 하천",
+    "el lago": "호수",
+    "la montaña": "산",
+    "el valle": "골짜기 · 계곡",
+    "el bosque": "숲",
+    "la isla": "섬",
+    "la playa": "해변",
+    "la tierra": "땅 · 지구",
+    "el campo": "들판 · 시골",
+    "la flor": "꽃",
+    "el árbol": "나무",
+    "el tiempo": "시간 · 날씨",
+    "el clima": "기후"
+  },
+  "esHints": {
+    "el sol": "라틴어 sol(태양) → 영어 solar(태양의)와 같은 어원.",
+    "la luna": "라틴어 luna(달) → 영어 lunar(달의)와 같은 어원.",
+    "la estrella": "라틴어 stella(별) → 영어 stellar(별의)와 같은 어원.",
+    "el cielo": "라틴어 caelum(하늘) → 영어 celestial(천상의)과 같은 어원.",
+    "la nube": "라틴어 nubes(구름)에서 유래.",
+    "la lluvia": "라틴어 pluvia(비) → 영어 pluvial(강우의)과 같은 어원.",
+    "la nieve": "라틴어 nix, nivis(눈) → 영어 nival(눈의)과 같은 어원.",
+    "el viento": "라틴어 ventus(바람) → 영어 ventilation(환기)과 같은 어원.",
+    "el mar": "라틴어 mare(바다) → 영어 marine(해양의)과 같은 어원.",
+    "el río": "라틴어 rivus(시내, 물줄기)에서 유래.",
+    "el lago": "라틴어 lacus(호수) → 영어 lacustrine(호수의)과 같은 어원.",
+    "la montaña": "라틴어 mons, montis(산)에서 파생된 속라틴어 *montanea → 영어 mountain과 같은 계열.",
+    "el valle": "라틴어 vallis(골짜기) → 영어 valley와 같은 어원.",
+    "el bosque": "옥시탄어 또는 카탈루냐어 bosc(숲)에서 유래. 그 이전 어원은 불확실함.",
+    "la isla": "라틴어 insula(섬) → 영어 insular(섬의)와 같은 어원.",
+    "la playa": "그리스어 plagia(옆면, 측면)에서 후기 라틴어 plagia를 거쳐 유래.",
+    "la tierra": "라틴어 terra(땅) → 영어 terrestrial(지상의)과 같은 어원.",
+    "el campo": "라틴어 campus(들판) → 영어 campus와 같은 어원.",
+    "la flor": "라틴어 flos, floris(꽃) → 영어 floral(꽃의)과 같은 어원.",
+    "el árbol": "라틴어 arbor(나무) → 영어 arboreal(나무의)과 같은 어원.",
+    "el tiempo": "라틴어 tempus(시간) → 영어 temporal(시간의)과 같은 어원.",
+    "el clima": "그리스어 klima(기울기), 라틴어 clima를 거쳐 유래 → 영어 climate와 같은 어원."
+  },
+  "kanjiHints": {
+    "山": {
+      "radical": "山 (메 산)",
+      "examples": [
+        "산맥(山脈)",
+        "화산(火山)",
+        "등산(登山)"
+      ],
+      "hint": "세 봉우리가 솟은 산의 모습 → 산."
+    },
+    "川": {
+      "radical": "川 (내 천, 巛의 변형)",
+      "examples": [
+        "하천(河川)",
+        "천변(川邊)",
+        "산천(山川)"
+      ],
+      "hint": "세 줄기의 물이 흐르는 모습을 연상 → 하천."
+    },
+    "田": {
+      "radical": "田 (밭 전)",
+      "examples": [
+        "전답(田畓)",
+        "유전(油田)",
+        "수전(水田)"
+      ],
+      "hint": "네 구획으로 나뉜 논밭의 모습 → 밭."
+    },
+    "林": {
+      "radical": "木 (나무 목)",
+      "components": "木(나무 목)",
+      "examples": [
+        "산림(山林)",
+        "임업(林業)",
+        "임야(林野)"
+      ],
+      "hint": "木(나무) 두 그루가 모인 모습 → 수풀."
+    },
+    "池": {
+      "radical": "氵 (물 수, 水의 변형)",
+      "components": "也(어조사 야)",
+      "examples": [
+        "저수지(貯水池)",
+        "전지(電池)",
+        "침전지(沈澱池)"
+      ],
+      "hint": "氵(물)과 也의 굽은 획을 물이 고인 웅덩이로 연상 → 연못."
+    },
+    "湖": {
+      "radical": "氵 (물 수, 水의 변형)",
+      "components": "胡(오랑캐 호)",
+      "examples": [
+        "호수(湖水)",
+        "호반(湖畔)",
+        "호소(湖沼)"
+      ],
+      "hint": "氵(물)과 胡(호)의 음을 연결 → 호수."
+    },
+    "空": {
+      "radical": "穴 (구멍 혈)",
+      "components": "工(장인 공)",
+      "examples": [
+        "공간(空間)",
+        "공항(空港)",
+        "공기(空氣)"
+      ],
+      "hint": "穴(구멍)처럼 비어 있는 공간을 연상 → 비다."
+    },
+    "雨": {
+      "radical": "雨 (비 우)",
+      "examples": [
+        "강우(降雨)",
+        "우산(雨傘)",
+        "폭우(暴雨)"
+      ],
+      "hint": "하늘에서 떨어지는 빗방울의 모습 → 비."
+    },
+    "雪": {
+      "radical": "雨 (비 우)",
+      "components": "彐(돼지머리 계)",
+      "examples": [
+        "강설(降雪)",
+        "적설(積雪)",
+        "설경(雪景)"
+      ],
+      "hint": "雨(비) 아래 층층이 쌓인 획을 눈으로 연상 → 눈."
+    },
+    "風": {
+      "radical": "風 (바람 풍)",
+      "examples": [
+        "풍향(風向)",
+        "풍속(風速)",
+        "태풍(颱風)"
+      ],
+      "hint": "바깥쪽의 굽은 획을 소용돌이치는 바람으로 연상 → 바람."
+    },
+    "雲": {
+      "radical": "雨 (비 우)",
+      "components": "云(이를 운)",
+      "examples": [
+        "운량(雲量)",
+        "적운(積雲)",
+        "층운(層雲)"
+      ],
+      "hint": "雨(비)를 품은 云(운)이 하늘에 떠 있는 모습으로 연상 → 구름."
+    }
+  }
 }
