@@ -1,0 +1,116 @@
+{
+  "day": 7,
+  "en": {
+    "narrow": {
+      "example": "A drumlin is an elongated hill formed beneath moving ice, with a steep, rounded up-ice end and a long, gradually narrowing down-ice end.",
+      "translation": "드럼린은 이동하는 빙하 아래에서 형성되는 길쭉한 구릉으로, 빙하가 흘러오는 쪽은 급경사이고 둥글며 흘러가는 쪽은 길고 점차 좁아진다.",
+      "etymology": "고대 영어 nearu (폭이 좁은·제한된)에서 유래한 게르만계 단어로, 더 오래된 어원은 불확실하다."
+    },
+    "distinguish": {
+      "example": "A geologist distinguishes a pediment, an exposed and gently sloping rock-cut surface below a mountain front, from an adjoining plain of accumulated alluvium.",
+      "translation": "지질학자는 산지 전면 아래에 노출된 완만한 기반암 침식면인 산록완사면을 인접한 충적 퇴적 평야와 구별한다.",
+      "etymology": "라틴어 distinguere (분리하다·구별하다), 프랑스어 distinguer에서 유래. dis- (떨어져)와 관련되며 나머지 어근의 의미 변화는 불확실하다."
+    },
+    "angular": {
+      "example": "Talus forms when angular rock fragments detached from a steep rock face by weathering accumulate under gravity at the base of a cliff.",
+      "translation": "애추는 풍화에 의해 급경사의 암벽에서 떨어져 나온 모난 암석 조각들이 중력에 의해 절벽 기슭에 집적될 때 형성된다.",
+      "etymology": "라틴어 angulus (각·모서리) → angularis (각을 가진)에서 유래."
+    },
+    "fragment": {
+      "example": "A talus deposit consists of loose angular rock fragments that accumulate under gravity at the base of a steep rock face rather than being deposited by flowing water.",
+      "translation": "애추는 흐르는 물에 의해 퇴적되는 대신 중력에 의해 급경사 암벽의 기슭에 쌓인 느슨하고 모난 암석 파편으로 구성된다.",
+      "etymology": "라틴어 frangere (부수다) → fragmentum (떨어져 나온 조각)에서 유래."
+    },
+    "detach": {
+      "example": "Talus is a sloping deposit formed when rock fragments detached from a steep rock face by weathering accumulate under gravity at the base of a cliff.",
+      "translation": "애추는 풍화로 급경사 암벽에서 떨어져 나온 암석 조각들이 중력에 의해 절벽 기슭에 쌓여 형성된 경사진 퇴적 지형이다.",
+      "etymology": "프랑스어 détacher, 고프랑스어 des- (떨어져) + attachier (붙이다) → 떼어내다."
+    },
+    "drainage": {
+      "example": "Drainage density is the combined length of stream channels within a drainage basin divided by the total area of the basin.",
+      "translation": "하계밀도는 유역 내부 하천 수로의 총길이를 유역의 전체 면적으로 나눈 값이다.",
+      "etymology": "고대 영어 dreahnian (물을 서서히 빼내다) → drain (배수하다) + -age (행위·결과)."
+    },
+    "density": {
+      "example": "A drainage basin with an area of 120 square kilometres and a total stream-channel length of 300 kilometres has a drainage density of 2.5 kilometres per square kilometre.",
+      "translation": "면적이 120㎢이고 하천 수로 총길이가 300km인 유역의 하계밀도는 1㎢당 2.5km이다.",
+      "etymology": "라틴어 densus (빽빽한) → densitas (밀집한 상태), 프랑스어 densité를 거쳐 유래."
+    },
+    "midlatitude": {
+      "example": "Rossby waves are large-scale meanders in the prevailing westerlies of the midlatitudes, with ridges extending poleward and troughs extending equatorward.",
+      "translation": "로스비파는 중위도 탁월편서풍에 나타나는 대규모 사행으로, 기압능은 극 방향으로, 기압골은 적도 방향으로 뻗는다.",
+      "etymology": "mid (중간) + latitude (위도, 라틴어 latitudo '너비', latus '넓은') → 중위도."
+    },
+    "disturbance": {
+      "example": "Rossby waves are large-scale atmospheric disturbances in the prevailing midlatitude westerlies that contribute to the meridional transport of heat.",
+      "translation": "로스비파는 중위도 탁월편서풍에 나타나는 대규모 대기 교란으로, 열의 남북 방향 수송에 기여한다.",
+      "etymology": "라틴어 disturbare (혼란에 빠뜨리다; dis- '완전히' + turbare '어지럽히다') → disturb + -ance (상태·행위)."
+    },
+    "meridional": {
+      "example": "Rossby waves, characterized by poleward ridges and equatorward troughs in the midlatitude westerlies, contribute to the meridional transport of heat.",
+      "translation": "중위도 편서풍에서 극 방향 기압능과 적도 방향 기압골을 특징으로 하는 로스비파는 열의 남북 방향 수송에 기여한다.",
+      "etymology": "라틴어 meridies (정오·남쪽; medius '중간' + dies '날') → meridian (자오선)과 관련된 형용사."
+    },
+    "comparatively": {
+      "example": "Steam fog forms when very cold air passes over comparatively warm, unfrozen lake water and evaporated water mixes with the cold air to produce visible droplets.",
+      "translation": "증기안개는 매우 차가운 공기가 비교적 따뜻하고 얼지 않은 호수 위를 지나갈 때 증발한 물이 찬 공기와 혼합되어 눈에 보이는 물방울을 형성하는 현상이다.",
+      "etymology": "라틴어 comparare (비교하다·같게 하다; com- '함께' + par '같은') → comparative (비교의) + -ly."
+    },
+    "adiabatic": {
+      "example": "An atmospheric layer is conditionally unstable when its environmental lapse rate lies between the dry adiabatic and saturated adiabatic lapse rates, such as 8°C per kilometre between 10°C and 6°C per kilometre.",
+      "translation": "대기 환경감률이 건조단열감률과 포화단열감률 사이에 있을 때, 예를 들어 각각 10°C/km와 6°C/km 사이의 8°C/km일 때 대기층은 조건부 불안정 상태에 있다.",
+      "etymology": "그리스어 a- (아닌) + dia- (통과하여) + bainein (가다) → adiabatos (통과할 수 없는) + -ic → 열교환이 없는."
+    },
+    "droplet": {
+      "example": "Steam fog develops when water evaporates from a comparatively warm lake into very cold air and mixes with it, producing visible water droplets near the surface.",
+      "translation": "증기안개는 비교적 따뜻한 호수에서 증발한 물이 매우 차가운 공기와 섞이면서 수면 가까이에 눈에 보이는 작은 물방울을 형성할 때 발생한다.",
+      "etymology": "drop (물방울, 고대 영어 dropa) + -let (작은 것을 나타내는 지소 접미사)."
+    },
+    "identify": {
+      "example": "The thermal equator is the line drawn on a world temperature map by identifying the latitude of the highest annual mean temperature at each longitude and connecting those locations.",
+      "translation": "열적도는 세계 기온 지도에서 각 경도별 연평균 기온이 가장 높은 위도를 확인한 뒤 그 지점들을 연결한 선이다.",
+      "etymology": "프랑스어 identifier, identité (동일성)에서 유래하며, 궁극적으로 라틴어 idem (같은 것)과 관련된다."
+    },
+    "timber": {
+      "example": "Localization economies arise when independent furniture makers in the same district share skilled carpenters, specialized timber suppliers and craft knowledge because their own industry is geographically concentrated.",
+      "translation": "지역화 경제는 동일 산업의 지리적 집적으로 같은 지역의 독립 가구 제조업체들이 숙련 목수, 전문 목재 공급업체 및 공예 지식을 공유하면서 발생한다.",
+      "etymology": "고대 영어 timber (건물·구조물)에서 유래 → 건축에 사용하는 목재로 의미가 발전."
+    },
+    "racial": {
+      "example": "Redlining is a discriminatory practice in which lenders restrict mortgage credit in particular neighbourhoods because of the racial or ethnic composition of their residents.",
+      "translation": "레드라이닝은 대출 기관이 주민들의 인종적 또는 민족적 구성 때문에 특정 근린 지역에서 주택담보대출을 제한하는 차별적 관행이다.",
+      "etymology": "race (인종, 프랑스어 race를 거쳐 유래했으며 더 오래된 어원은 불확실) + -ial (관련성을 나타내는 형용사 접미사)."
+    },
+    "discriminatory": {
+      "example": "Redlining is the discriminatory practice of systematically restricting mortgage credit in particular neighbourhoods based on the racial or ethnic composition of their residents, even when comparable applicants elsewhere receive loans.",
+      "translation": "레드라이닝은 다른 지역의 비슷한 조건의 신청자가 대출을 받더라도 주민들의 인종적 또는 민족적 구성을 이유로 특정 근린 지역의 주택담보대출을 체계적으로 제한하는 차별적 관행이다.",
+      "etymology": "라틴어 discriminare (분리하다·구별하다), discrimen (구분·차이) → discriminate + -ory (성질을 나타내는 접미사)."
+    },
+    "depict": {
+      "example": "Hoyt's sector model depicts a city in which residential zones extend outward along transport routes and higher-rent housing occupies a continuous wedge from the central district toward the outskirts.",
+      "translation": "호이트의 선형 모형은 주거 지역이 교통로를 따라 외곽으로 확장되고 고임대료 주택이 중심지에서 외곽까지 연속적인 부채꼴 형태를 이루는 도시를 묘사한다.",
+      "etymology": "라틴어 depingere (그리다·묘사하다; de- + pingere '그림을 그리다')의 과거분사 depictus에서 유래."
+    },
+    "physiological": {
+      "example": "Physiological population density is calculated by dividing a country's total population by its area of arable land; a country with 600,000 residents and 1,200 square kilometres of arable land has a density of 500 people per square kilometre.",
+      "translation": "생리적 인구밀도는 국가의 총인구를 경지 면적으로 나눈 값으로, 인구가 60만 명이고 경지 면적이 1,200㎢인 국가는 1㎢당 500명의 밀도를 갖는다.",
+      "etymology": "그리스어 physis (자연) + -logia (학문·연구) → physiology (생리학) + -ical (형용사 접미사)."
+    },
+    "proportion": {
+      "example": "A demographic dividend can arise after a sustained fertility decline when the proportion of working-age people increases relative to the dependent population, provided employment opportunities and supportive institutions are available.",
+      "translation": "인구배당은 지속적인 출산율 감소 이후 부양인구에 대한 생산연령인구의 비중이 증가하고 취업 기회와 이를 뒷받침하는 제도가 마련될 때 발생할 수 있다.",
+      "etymology": "라틴어 pro portione (부분 사이의 관계에 따라; pars '부분'과 관련) → proportio (비례·비율)."
+    },
+    "irrigation": {
+      "example": "Cultural ecology examines how agricultural calendars, housing materials and irrigation arrangements evolve as communities adapt to contrasting environmental conditions and in turn reshape their surroundings.",
+      "translation": "문화생태학은 공동체가 서로 다른 환경 조건에 적응하고 다시 주변 환경을 변화시키면서 농업 달력, 주택 재료 및 관개 체계가 어떻게 발달하는지를 연구한다.",
+      "etymology": "라틴어 irrigare (물을 대다·물을 공급하다) → irrigatio (물을 대는 행위)에서 유래."
+    },
+    "arrangement": {
+      "example": "Cultural ecology compares agricultural calendars, housing materials and irrigation arrangements among communities in contrasting environments to study how cultural practices adapt to local conditions and transform them.",
+      "translation": "문화생태학은 서로 다른 환경에 사는 공동체의 농업 달력, 주택 재료 및 관개 체계를 비교하여 문화적 관행이 지역 환경에 적응하고 이를 변형시키는 방식을 연구한다.",
+      "etymology": "고프랑스어 a- (쪽으로) + rangier (줄을 세우다) → arrange (배치하다) + -ment (행위·결과)."
+    }
+  },
+  "es": {}
+}
