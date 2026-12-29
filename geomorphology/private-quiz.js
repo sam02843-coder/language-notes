@@ -3,6 +3,46 @@
 window.GeomorphContent=(()=>{
  const isAdmin=()=>StudyAuth.currentUser()?.role==="admin";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ // Prompt text remains private and is always escaped. Support only bare line-break
+ // markers and text tables; HTML, scripts, and attributes never become active markup.
+ function promptHtml(value){
+  const text=String(value??"").replace(/\r\n?/g,"\n").replace(/<br\s*\/?>/gi,"\n");
+  const lines=text.split("\n"),out=[];
+  const cells=line=>{
+   if(!line.includes("|"))return null;
+   const row=line.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(s=>s.trim());
+   return row.length>=2&&row.every(Boolean)?row:null;
+  };
+  const divider=row=>row.every(c=>/^:?-{3,}:?$/.test(c));
+  function renderTable(rows){
+   const header=rows.length>=3&&divider(rows[1]),body=header?rows.slice(2):rows;
+   return '<div class="geomorph-prompt-table-wrap" role="region" aria-label="문항 자료 표" tabindex="0"><table class="geomorph-prompt-table">'+(header?'<thead><tr>'+rows[0].map(c=>'<th scope="col">'+esc(c)+'</th>').join("")+'</tr></thead>':"")+'<tbody>'+body.map(row=>'<tr>'+row.map((c,j)=>!header&&j===0?'<th scope="row">'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+  }
+  function prose(line){
+   // Legacy long prompts had no paragraph markers. Separate the last question
+   // and the lead from the body at sentence boundaries, never within decimals.
+   if(line.length<145)return esc(line);
+   const parts=line.split(/([.!?。！？])(?:[ \t\u3000]+)(?=\S)/);
+   const sentences=[];
+   for(let i=0;i<parts.length;i+=2)sentences.push(parts[i]+(parts[i+1]||""));
+   if(sentences.length<3)return esc(line);
+   if(sentences.length===3)return esc(sentences.slice(0,2).join(" "))+"<br><br>"+esc(sentences[2]);
+   return esc(sentences[0])+"<br><br>"+esc(sentences.slice(1,-1).join(" "))+"<br><br>"+esc(sentences.at(-1));
+  }
+  for(let i=0;i<lines.length;){
+   const first=cells(lines[i]);
+   if(first){
+    const rows=[first];let j=i+1;
+    while(j<lines.length){const row=cells(lines[j]);if(!row||row.length!==first.length)break;rows.push(row);j++;}
+    if(rows.length>=2&&(!divider(rows[1])||rows.length>=3)){
+     out.push(renderTable(rows));i=j;if(i<lines.length&&lines[i].trim())out.push("<br>");continue;
+    }
+   }
+   out.push(prose(lines[i]));
+   i++;if(i<lines.length)out.push("<br>");
+  }
+  return out.join("");
+ }
  const layout=day=>day>=4?{count:18,fill:10,choice:6,essay:2,fillPoints:5,essayPoints:10}:{count:10,fill:8,choice:0,essay:2,fillPoints:8,essayPoints:18};
  const type=(l,i)=>i<l.fill?"fill":i<l.fill+l.choice?"choice":"essay";
  const points=(l,i)=>type(l,i)==="essay"?l.essayPoints:l.fillPoints;
@@ -62,6 +102,6 @@ window.GeomorphContent=(()=>{
    }catch(e){status.textContent="등록 실패: "+(e?.message||"서버 확인 필요");}finally{upload.disabled=false;}
   };
  }
- return Object.freeze({manifest,load,figure,appendAdminPanel,layout,type,points});
+ return Object.freeze({manifest,load,figure,promptHtml,appendAdminPanel,layout,type,points});
 })();
 

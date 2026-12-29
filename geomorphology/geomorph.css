@@ -39,3 +39,14 @@ textarea.geomorph-answer{min-height:120px;resize:vertical;line-height:1.65}
 .geomorph-choice:has(input:checked){border-color:#628752;background:rgba(104,145,76,.12)}
 .geomorph-choice span{min-width:0;overflow-wrap:anywhere}
 .score-grid.geomorph-score-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Question passages and accessible, horizontally scrollable data tables. */
+.geomorph-prompt{white-space:normal;min-width:0;max-width:100%;word-break:normal;overflow-wrap:anywhere}
+.geomorph-prompt-table-wrap{display:block;max-width:100%;overflow-x:auto;margin:12px 0;scrollbar-width:thin;border:1px solid #d8ddd3;border-radius:8px}
+.geomorph-prompt-table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.45;table-layout:auto}
+.geomorph-prompt-table th,.geomorph-prompt-table td{padding:9px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid #d8ddd3;border-right:1px solid #e5e7e2;min-width:64px;white-space:normal;overflow-wrap:normal;word-break:keep-all}
+.geomorph-prompt-table th{font-weight:600;background:#f2f5ed;color:#40523d}
+.geomorph-prompt-table tr>:last-child{border-right:0}
+.geomorph-prompt-table tbody tr:last-child>*{border-bottom:0}
+.geomorph-prompt-options{margin-top:14px}
+@media(max-width:480px){.geomorph-prompt-table th,.geomorph-prompt-table td{padding:7px 5px;min-width:58px}}
