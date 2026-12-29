@@ -1,0 +1,12 @@
+.help-main{max-width:880px}
+.help-main [hidden]{display:none!important}
+#help-content{display:grid;gap:14px}
+.help-section{padding:22px 24px;line-height:1.65;overflow-wrap:anywhere}
+.help-section h2{font-size:20px;font-weight:750;letter-spacing:-.5px;margin:0 0 12px}
+.help-section h3{font-size:16px;font-weight:700;color:var(--teal-dark);margin:18px 0 6px}
+.help-section p{margin:8px 0}
+.help-section ul,.help-section ol{padding-left:1.3em;margin:8px 0}
+.help-section li+li{margin-top:4px}
+#help-text{width:100%;min-width:0;resize:vertical;box-sizing:border-box;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+#help-editor-status:not(:empty){margin:0 0 12px}
+@media(max-width:480px){.help-section{padding:17px}.help-section h2{font-size:18px}.help-section h3{font-size:16px}}
