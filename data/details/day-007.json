@@ -36,10 +36,10 @@
       "translation": "면적이 120㎢이고 하천 수로 총길이가 300km인 유역의 하계밀도는 1㎢당 2.5km이다.",
       "etymology": "라틴어 densus (빽빽한) → densitas (밀집한 상태), 프랑스어 densité를 거쳐 유래."
     },
-    "midlatitude": {
-      "example": "Rossby waves are large-scale meanders in the prevailing westerlies of the midlatitudes, with ridges extending poleward and troughs extending equatorward.",
-      "translation": "로스비파는 중위도 탁월편서풍에 나타나는 대규모 사행으로, 기압능은 극 방향으로, 기압골은 적도 방향으로 뻗는다.",
-      "etymology": "mid (중간) + latitude (위도, 라틴어 latitudo '너비', latus '넓은') → 중위도."
+    "abrasion": {
+      "example": "Abrasion is the wearing away of a rock surface by sediment transported by moving water, wind or ice, such as when pebbles trapped in a rotating river eddy grind against bedrock to form a pothole.",
+      "translation": "마식은 흐르는 물, 바람 또는 빙하가 운반하는 퇴적물이 암석 표면을 깎는 작용으로, 하천의 회전하는 소용돌이에 갇힌 자갈이 기반암을 마모시켜 포트홀을 형성하는 것이 그 사례이다.",
+      "etymology": "라틴어 ab- (떨어져) + radere (긁다) → abradere (긁어내다), 중세 라틴어 abrasio (긁어내는 행위)에서 유래."
     },
     "disturbance": {
       "example": "Rossby waves are large-scale atmospheric disturbances in the prevailing midlatitude westerlies that contribute to the meridional transport of heat.",
