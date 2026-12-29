@@ -1,10 +1,4 @@
 {
   "version": 1,
-  "permits": [
-    {
-      "scope": "geography",
-      "sha256": "2834253d2772c6f2772229d4d159e5d8e53b58c259f61c018d31d4ed4c4489c3",
-      "expiresAt": 1798532714939
-    }
-  ]
+  "permits": []
 }
