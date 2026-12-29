@@ -1,10 +1,4 @@
 {
   "version": 1,
-  "permits": [
-    {
-      "scope": "geomorphology",
-      "sha256": "0759a4a79795aca1743e87f29249b98cdbcd620575bd8db2316459f23a075812",
-      "expiresAt": 1798533841153
-    }
-  ]
+  "permits": []
 }
