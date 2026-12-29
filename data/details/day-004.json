@@ -26,10 +26,10 @@
       "translation": "폴리에는 석회암 지역에 발달하는 급경사의 가장자리와 넓고 비교적 평탄한 바닥을 갖는 대규모 폐쇄 와지로, 하천이 지하 배수로로 사라지기도 한다.",
       "etymology": "라틴어 margo (가장자리, 경계)의 어간 margin-에서 유래."
     },
-    "unsaturated": {
-      "example": "Adiabatic warming occurs when an unsaturated air parcel sinks into an environment of higher pressure, decreasing in volume and rising in temperature without exchanging heat with its surroundings.",
-      "translation": "단열 가열은 불포화 공기 덩어리가 기압이 더 높은 환경으로 하강해 주변과 열을 교환하지 않으면서 부피가 감소하고 기온이 상승하는 과정이다.",
-      "etymology": "un- (아닌) + saturate (포화시키다, 라틴어 satur '가득 찬') + -ed."
+    "hydraulic": {
+      "example": "Hydraulic action is the erosion of a river's bed and banks by the force of flowing water, particularly when water pressure acts on cracks in the rock.",
+      "translation": "수압 작용은 흐르는 물의 힘에 의해 하상과 하안이 침식되는 작용으로, 특히 암석의 균열에 수압이 작용할 때 일어난다.",
+      "etymology": "그리스어 hydōr (물) + aulos (관, 피리)에서 유래한 hydraulikos (물로 작동하는) → 라틴어 hydraulicus를 거쳐 영어에 정착."
     },
     "condense": {
       "example": "Orographic precipitation occurs when moist air is forced to ascend the windward slope of a mountain, where it cools, condenses and produces rain or snow.",
