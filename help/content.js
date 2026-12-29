@@ -15,6 +15,13 @@
    if(!value){list=null;continue;}
    if(value.startsWith("## ")){section=element("section",undefined,"account-card help-section");fragment.append(section);section.append(element("h2",value.slice(3)));list=null;continue;}
    if(value.startsWith("### ")){getSection().append(element("h3",value.slice(4)));list=null;continue;}
+   const image=/^!\[([^\]\r\n]*)\]\(help-image:([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\)$/.exec(value);
+   if(image){
+    const picture=element("img",undefined,"help-image");
+    picture.alt=image[1];picture.crossOrigin="anonymous";picture.loading="lazy";picture.decoding="async";
+    picture.src=window.STUDY_SYNC_ENDPOINT+"/v2/help-image/"+image[2];
+    getSection().append(picture);list=null;continue;
+   }
    const item=/^(?:- |(\d+)\. )(.*)$/.exec(value);
    if(item){const tag=item[1]?"ol":"ul";if(!list||list.tagName.toLowerCase()!==tag){list=element(tag);if(item[1])list.start=Number(item[1]);getSection().append(list);}list.append(element("li",item[2]));continue;}
    list=null;getSection().append(element("p",value));

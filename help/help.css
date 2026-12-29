@@ -10,3 +10,7 @@
 #help-text{width:100%;min-width:0;resize:vertical;box-sizing:border-box;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
 #help-editor-status:not(:empty){margin:0 0 12px}
 @media(max-width:480px){.help-section{padding:17px}.help-section h2{font-size:18px}.help-section h3{font-size:16px}}
+.help-section .help-image{display:block;max-width:100%;height:auto;margin:14px auto;object-fit:contain}
+.help-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.help-image-button{appearance:none;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:9px 12px;cursor:pointer}
+.help-image-button:disabled,#help-editor .account-primary:disabled{opacity:.55;cursor:default}
