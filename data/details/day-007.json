@@ -112,5 +112,158 @@
       "etymology": "고프랑스어 a- (쪽으로) + rangier (줄을 세우다) → arrange (배치하다) + -ment (행위·결과)."
     }
   },
-  "es": {}
+  "es": {
+    "levantarse": "일어나다 · 기상하다",
+    "acostarse": "잠자리에 들다 · 눕다",
+    "despertarse": "잠에서 깨다",
+    "ducharse": "샤워하다",
+    "lavarse": "몸을 씻다",
+    "vestirse": "옷을 입다",
+    "cocinar": "요리하다",
+    "caminar": "걷다",
+    "correr": "달리다",
+    "llegar": "도착하다",
+    "volver": "돌아오다 · 돌아가다",
+    "empezar": "시작하다",
+    "terminar": "끝내다 · 끝나다",
+    "buscar": "찾다 · 검색하다",
+    "encontrar": "찾아내다 · 발견하다 · 마주치다",
+    "esperar": "기다리다 · 바라다 · 희망하다",
+    "necesitar": "필요로 하다",
+    "llevar": "가져가다 · 운반하다 · 착용하다",
+    "usar": "사용하다",
+    "pagar": "지불하다",
+    "aprender": "배우다 · 익히다",
+    "llamar": "부르다 · 전화하다"
+  },
+  "esHints": {
+    "levantarse": "재귀동사: me levanto (I get up). levantar는 들어 올리다라는 뜻.",
+    "acostarse": "재귀동사: me acuesto (I go to bed). o → ue 변화에 주의.",
+    "despertarse": "재귀동사: me despierto (I wake up). e → ie 변화에 주의.",
+    "ducharse": "ducha(shower) + -se: 스스로 샤워하는 일.",
+    "lavarse": "라틴어 lavare(씻다)에서 유래한 lavar + -se. lavarse las manos(손을 씻다).",
+    "vestirse": "라틴어 vestire(옷을 입히다) → 영어 vest와 같은 어원. me visto (I get dressed).",
+    "cocinar": "cocina(kitchen)와 관련된 동사. cocinar la cena (to cook dinner).",
+    "caminar": "camino(길)와 관련. caminar a la escuela (to walk to school).",
+    "correr": "라틴어 currere(달리다)에서 유래 → 영어 current의 어원과 관련.",
+    "llegar": "llegar a casa (to arrive home). 목적지는 보통 a로 연결한다.",
+    "volver": "라틴어 volvere(굴리다, 돌리다)에서 유래 → 영어 revolve와 같은 어근.",
+    "empezar": "empiezo (I start): e → ie 변화에 주의. empezar a estudiar (to start studying).",
+    "terminar": "라틴어 terminare(끝맺다, 경계를 정하다) → 영어 terminate와 같은 어원.",
+    "buscar": "buscar는 찾는 행동, encontrar는 찾아내는 결과에 초점을 둔다.",
+    "encontrar": "encuentro (I find): o → ue 변화에 주의.",
+    "esperar": "라틴어 sperare(희망하다)에서 유래 → 영어 despair의 어근과 관련.",
+    "necesitar": "necesidad(필요), 영어 necessity·necessary와 같은 라틴어 계열.",
+    "llevar": "llevar una maleta (to carry a suitcase), llevar ropa (to wear clothes).",
+    "usar": "라틴어 계열로 영어 use와 같은 어원.",
+    "pagar": "라틴어 pacare(달래다, 평화롭게 하다)에서 유래 → 채무를 해결한다는 의미로 발전.",
+    "aprender": "라틴어 apprehendere(붙잡다, 이해하다)에서 유래 → 영어 apprehend와 관련.",
+    "llamar": "라틴어 clamare(외치다)에서 유래 → 영어 exclaim과 관련. llamar a alguien (to call someone)."
+  },
+  "kanjiHints": {
+    "新": {
+      "radical": "斤 (도끼 근)",
+      "components": "立(설 립)·木(나무 목)을 닮은 왼쪽 부분 + 斤(도끼 근)",
+      "examples": [
+        "신년(新年)",
+        "신설(新設)",
+        "신도시(新都市)"
+      ],
+      "hint": "도끼로 나무를 새로 깎는 장면을 연상 → 새롭다."
+    },
+    "古": {
+      "radical": "口 (입 구)",
+      "components": "十(열 십)",
+      "examples": [
+        "고대(古代)",
+        "고도(古都)",
+        "고전(古典)"
+      ],
+      "hint": "여러 세대를 거쳐 입으로 전해진 오래된 이야기를 연상 → 옛것."
+    },
+    "高": {
+      "radical": "高 (높을 고)",
+      "examples": [
+        "고도(高度)",
+        "고층(高層)",
+        "고속(高速)"
+      ],
+      "hint": "층층이 높이 솟은 건물을 연상 → 높다."
+    },
+    "大": {
+      "radical": "大 (큰 대)",
+      "examples": [
+        "대형(大型)",
+        "대륙(大陸)",
+        "대학(大學)"
+      ],
+      "hint": "사람이 두 팔을 크게 벌린 모습 → 크다."
+    },
+    "小": {
+      "radical": "小 (작을 소)",
+      "examples": [
+        "소형(小型)",
+        "소규모(小規模)",
+        "소수(小數)"
+      ],
+      "hint": "작게 흩어진 점과 획을 연상 → 작다."
+    },
+    "長": {
+      "radical": "長 (긴 장)",
+      "examples": [
+        "장거리(長距離)",
+        "장기(長期)",
+        "성장(成長)"
+      ],
+      "hint": "길게 늘어진 머리카락이나 옷자락을 연상 → 길다."
+    },
+    "早": {
+      "radical": "日 (날 일)",
+      "examples": [
+        "조기(早期)",
+        "조조(早朝)",
+        "조숙(早熟)"
+      ],
+      "hint": "하루의 시작에 해(日)가 떠오르는 장면을 연상 → 이르다."
+    },
+    "安": {
+      "radical": "宀 (갓머리, 집 면)",
+      "components": "女(계집 녀)",
+      "examples": [
+        "안전(安全)",
+        "안정(安定)",
+        "안심(安心)"
+      ],
+      "hint": "집 안에서 편안히 쉬는 모습을 연상 → 편안하다."
+    },
+    "多": {
+      "radical": "夕 (저녁 석)",
+      "components": "夕(저녁 석) 두 개",
+      "examples": [
+        "다수(多數)",
+        "다양(多樣)",
+        "다문화(多文化)"
+      ],
+      "hint": "같은 요소 두 개가 겹쳐 있는 모습 → 많다."
+    },
+    "少": {
+      "radical": "小 (작을 소)",
+      "examples": [
+        "소수(少數)",
+        "희소(稀少)",
+        "감소(減少)"
+      ],
+      "hint": "작은 것에서 수량이 줄어드는 모습을 연상 → 적다."
+    },
+    "広": {
+      "radical": "广 (엄호)",
+      "components": "厶(사사 사); 구자체 廣은 广(엄호) + 黃(누를 황)",
+      "examples": [
+        "광역(廣域)",
+        "광장(廣場)",
+        "광대(廣大)"
+      ],
+      "hint": "넓게 펼쳐진 건물 내부나 지붕 아래 공간을 연상 → 넓다."
+    }
+  }
 }
