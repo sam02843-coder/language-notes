@@ -1,0 +1,116 @@
+{
+  "day": 8,
+  "en": {
+    "occur": {
+      "example": "Drumlins often occur in groups as streamlined hills of glacial sediment, with their long axes approximately parallel to the former direction of ice flow.",
+      "translation": "드럼린은 빙하 퇴적물로 이루어진 유선형 구릉으로 흔히 무리를 이루며, 장축은 과거 빙하의 흐름 방향과 대체로 평행하다.",
+      "etymology": "라틴어 occurrere (마주 달려오다, 일어나다), ob- (마주하여) + currere (달리다)에서 유래."
+    },
+    "obstruct": {
+      "example": "A shutter ridge is displaced laterally along a strike-slip fault until it obstructs a valley outlet on the opposite side.",
+      "translation": "셔터리지는 주향이동단층을 따라 측방으로 변위되어 반대편 계곡의 출구를 가로막는 능선이다.",
+      "etymology": "라틴어 obstruere (막다), ob- (앞을 가로막아) + struere (쌓다, 짓다)에서 유래."
+    },
+    "vegetated": {
+      "example": "Deflation is particularly effective on poorly vegetated surfaces where wind can readily remove loose fine particles.",
+      "translation": "취식은 식생이 빈약하여 바람이 결합력이 느슨한 세립 물질을 쉽게 제거할 수 있는 지표에서 특히 활발하다.",
+      "etymology": "라틴어 vegetare (활기를 주다, 생장하게 하다)에서 유래한 vegetate (식물이 자라다) + -ed."
+    },
+    "sparsely": {
+      "example": "On a dry, sparsely vegetated plain, deflation removes fine particles and may leave coarser material exposed at the surface.",
+      "translation": "건조하고 식생이 드문 평야에서 취식은 세립 입자를 제거하여 지표에 더 굵은 물질을 드러나게 할 수 있다.",
+      "etymology": "라틴어 sparsus (흩어진), spargere (흩뿌리다)에서 유래한 sparse (드문, 희박한) + -ly."
+    },
+    "leaching": {
+      "example": "Leaching removes soluble substances from soil as they dissolve in water percolating through the soil profile.",
+      "translation": "용탈은 토양 단면을 침투하는 물에 가용성 물질이 용해되어 토양에서 제거되는 작용이다.",
+      "etymology": "고대 영어 leccan (물을 대다, 적시다)에서 유래한 leach (물을 통과시켜 물질을 제거하다) + -ing."
+    },
+    "eluviation": {
+      "example": "Eluviation involves the physical removal of fine mineral particles from an upper soil horizon and their downward transport by percolating water.",
+      "translation": "세탈은 침투하는 물에 의해 상부 토양층에서 세립 광물 입자가 물리적으로 제거되어 아래로 이동하는 작용이다.",
+      "etymology": "라틴어 eluere (씻어내다), e-/ex- (밖으로) + luere (씻다) 계열에서 유래한 토양학 용어."
+    },
+    "soluble": {
+      "example": "In leaching, soluble substances are removed in dissolved form by water moving through the soil, unlike the particulate transport involved in eluviation.",
+      "translation": "용탈에서는 세탈에 수반되는 입자 이동과 달리, 가용성 물질이 토양을 통과하는 물에 녹은 형태로 제거된다.",
+      "etymology": "라틴어 solubilis (풀 수 있는, 용해될 수 있는), solvere (풀다, 용해하다)에서 유래."
+    },
+    "latitude": {
+      "example": "Rossby waves can facilitate exchanges of air between lower and higher latitudes as their troughs and ridges redirect weather systems.",
+      "translation": "로스비파는 골과 마루가 기상계의 이동 방향을 바꾸면서 저위도와 고위도 사이의 공기 교환을 촉진할 수 있다.",
+      "etymology": "라틴어 latitudo (너비), latus (넓은)에서 유래. 지리학에서는 적도로부터 남북의 각거리라는 의미."
+    },
+    "large-amplitude": {
+      "example": "Large-amplitude Rossby waves in the midlatitude upper atmosphere can redirect weather systems and promote meridional air exchange.",
+      "translation": "중위도 상층 대기의 진폭이 큰 로스비파는 기상계의 이동 방향을 바꾸고 남북 방향의 공기 교환을 촉진할 수 있다.",
+      "etymology": "large (큰; 라틴어 largus 계열) + amplitude (진폭; 라틴어 amplitudo, amplus '넓은, 큰'에서 유래)."
+    },
+    "negligible": {
+      "example": "Gradient wind describes flow along curved isobars in the free atmosphere where surface friction is negligible.",
+      "translation": "경도풍은 지표 마찰을 무시할 수 있는 자유대기에서 곡선형 등압선을 따라 부는 바람을 설명한다.",
+      "etymology": "프랑스어 négligeable에서 유래하며, 라틴어 neglegere (소홀히 하다)와 연결된다."
+    },
+    "centripetal": {
+      "example": "In gradient-wind balance, centripetal acceleration is required to account for the changing direction of an air parcel following curved isobars.",
+      "translation": "경도풍의 힘의 균형에서는 곡선형 등압선을 따라 이동하는 공기 덩어리의 방향 변화를 설명하기 위해 구심 가속도가 필요하다.",
+      "etymology": "현대 라틴어 centripetus, centrum (중심) + petere (향하다, 추구하다)에서 유래."
+    },
+    "idealized": {
+      "example": "Gradient wind is an idealized wind that accounts for the curvature of isobars while neglecting friction.",
+      "translation": "경도풍은 마찰을 무시하면서 등압선의 곡률을 고려한 이상화된 바람이다.",
+      "etymology": "그리스어 idea (형태, 관념) 계열의 ideal (이상의, 이상적인) + -ize (되게 하다) + -ed."
+    },
+    "sufficiently": {
+      "example": "Related variety arises when firms in different industries share sufficiently similar knowledge bases to recombine skills and technologies.",
+      "translation": "관련 다양성은 서로 다른 산업의 기업들이 기술과 역량을 재결합할 수 있을 정도로 충분히 유사한 지식 기반을 공유할 때 나타난다.",
+      "etymology": "라틴어 sufficere (충분하다, 충족하다), sub- (아래에서) + facere (하다) 계열의 sufficient + -ly."
+    },
+    "ceramic": {
+      "example": "Localization economies arise when a concentration of ceramic manufacturers makes specialized suppliers and experienced workers available to firms in the same industry.",
+      "translation": "국지화경제는 도자기 제조업체의 집적으로 같은 산업의 기업들이 전문 공급업체와 숙련 노동력을 이용할 수 있게 될 때 발생한다.",
+      "etymology": "그리스어 keramikos (도자기의), keramos (도기, 점토)에서 유래."
+    },
+    "kiln-repair": {
+      "example": "The emergence of a kiln-repair service in a town with many ceramic manufacturers illustrates localization economies arising from same-industry clustering.",
+      "translation": "도자기 제조업체가 많이 모인 마을에 가마 수리 서비스가 생기는 것은 동종 산업 집적에서 발생하는 국지화경제의 사례이다.",
+      "etymology": "kiln (가마; 고대 영어 cyln, 라틴어 culina '부엌, 화덕' 계열) + repair (수리하다; 라틴어 reparare '다시 마련하다' 계열)."
+    },
+    "precision": {
+      "example": "Medical imaging equipment, precision optical components and industrial inspection systems can exemplify related variety when their manufacturers draw on similar knowledge bases.",
+      "translation": "의료 영상 장비, 정밀 광학 부품 및 산업용 검사 장비의 제조업체들이 유사한 지식 기반을 활용한다면 관련 다양성의 사례가 될 수 있다.",
+      "etymology": "라틴어 praecisio (잘라냄), praecidere (잘라내다; prae- + caedere '자르다')에서 정확하게 구분한다는 의미로 발전."
+    },
+    "exclusively": {
+      "example": "Global pipelines are intentionally developed links to distant sources of knowledge that help local firms avoid relying exclusively on knowledge exchanged within their own region.",
+      "translation": "글로벌 파이프라인은 지역 기업들이 지역 내부에서 교환되는 지식에만 전적으로 의존하지 않도록 원거리 지식 공급원과 의도적으로 구축하는 연결망이다.",
+      "etymology": "라틴어 excludere (밖으로 내보내다, 배제하다), ex- (밖으로) + claudere (닫다)에서 유래한 exclusive + -ly."
+    },
+    "eclectic": {
+      "example": "In Dunning's eclectic paradigm, internalization advantage explains why a firm may coordinate a foreign operation internally rather than license its technology to an independent producer.",
+      "translation": "더닝의 절충이론에서 내부화우위는 기업이 독립 생산자에게 기술 사용을 허가하는 대신 해외 사업을 기업 내부에서 통제하려는 이유를 설명한다.",
+      "etymology": "그리스어 eklektikos (선별하는), eklegein (골라내다; ek- '밖으로' + legein '고르다')에서 유래."
+    },
+    "exponent": {
+      "example": "Under the rank-size rule with an exponent of 1, the population of the fourth-largest city is one-quarter that of the largest city.",
+      "translation": "지수가 1인 순위규모법칙에 따르면 네 번째로 큰 도시의 인구는 수위도시 인구의 4분의 1이다.",
+      "etymology": "라틴어 exponere (밖에 내놓다, 설명하다), ex- (밖으로) + ponere (놓다)에서 유래. 수학에서는 거듭제곱을 나타내는 지수."
+    },
+    "stewardship": {
+      "example": "Urban commons are shared resources such as plazas and neighbourhood parks that residents collectively use and manage through arrangements for community stewardship.",
+      "translation": "도시커먼즈는 광장과 근린공원 등 주민들이 공동으로 이용하고 공동체의 책임 있는 관리 체계를 통해 운영하는 공유 자원이다.",
+      "etymology": "고대 영어 stīweard (관리인, 집안의 지킴이)에서 유래한 steward (관리인) + -ship (지위·상태·역할)."
+    },
+    "childbearing": {
+      "example": "Fecundity denotes the biological capacity to reproduce, whereas fertility describes realized childbearing in a population.",
+      "translation": "fecundity는 생물학적 출산 가능성을 의미하는 반면, 출산력(fertility)은 인구 집단에서 실제로 이루어진 출산 수준을 뜻한다.",
+      "etymology": "child (아이; 고대 영어 cild) + bearing (낳음, 지님; 고대 영어 beran '나르다, 낳다'에서 유래)."
+    },
+    "distinctive": {
+      "example": "Place identity refers to the distinctive character of a place that emerges through interactions among its physical environment, human activities and accumulated social meanings.",
+      "translation": "장소정체성은 물리적 환경, 인간의 활동 및 축적된 사회적 의미가 상호작용하여 형성되는 장소의 고유한 특징을 의미한다.",
+      "etymology": "라틴어 distinguere (구별하다)에서 유래한 distinct (뚜렷이 구별되는) 계열에 -ive (성질을 나타내는 접미사)가 결합."
+    }
+  },
+  "es": {}
+}
