@@ -43,6 +43,14 @@
       "status": "completed",
       "file": "day-005.json",
       "resultFile": "day-005-result.enc.json"
+    },
+    {
+      "day": 6,
+      "sourceDay": 6,
+      "date": "2026-12-30",
+      "status": "completed",
+      "file": "day-006.json",
+      "resultFile": "day-006-result.enc.json"
     }
   ]
 }
