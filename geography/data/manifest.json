@@ -59,6 +59,14 @@
       "status": "completed",
       "file": "day-007.json",
       "resultFile": "day-007-result.enc.json"
+    },
+    {
+      "day": 8,
+      "sourceDay": 50,
+      "date": "2026-12-30",
+      "status": "completed",
+      "file": "day-008.json",
+      "resultFile": "day-008-result.enc.json"
     }
   ]
 }
