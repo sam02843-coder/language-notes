@@ -10,6 +10,13 @@ Site DAY1 maps to original conversation DAY43; each site DAY equals sourceDay mi
 - ChatGPT link is stored in localStorage only. Official submission drafts use existing encrypted sync. Review drafts/latest review results use authenticated encrypted D1 records per completed day; original grade envelope unchanged. Admin-only unknown vocabulary list encrypted and synced per DAY. A 10-question random review uses completed DAYs, requires DAY2 completion, one replaceable set per account. The dedicated random result page remains deferred. Submission copies answers and question text, including private SVG source when relevant, to the private grading chat. Review and retry also fetch private questions via authenticated APIs.
 - First-time key setup remains `grade-setup.html`; publish only the existing validated `result-keyring.json` envelope. For owner grading, encrypt privately using the published public key and RESULT-SCHEMA.md; keep encrypted `day-NNN-result.enc.json` files and existing encryption format unchanged. Never publish raw results.
 - Automation is paused as of 2026-12-26. Generate future quizzes only on direct user request; do not pre-generate DAY5. Keep the previous actual owner submission and verified grading, prior-day completion, and next KST day at **08:00** after submission-before-midnight condition. If reactivated only on explicit user request, the same workflow applies. A missing server deployment or administrator credentials is a blocker; never publish plaintext as a workaround. Do not change geometry, language notes or other pages when publishing.
+## 인구지리 계산형 문항 출제 지침 (2026-12-30)
+- 인구지리 계산형 문항은 영어 용어와 계산에 필요한 인구 통계만 제시한다. 학습자가 한·영 용어 대응, 지표의 개념, 산출 공식을 알고 있어야 풀 수 있게 한다. 발문에 공식·분자/분모의 관계·100명당 환산 등의 정의를 덧붙여 독해만으로 풀 수 있게 하지 않는다.
+- 예: `What is its ageing index?`처럼 지표의 영어 명칭만 묻는다. `expressed as the number of people aged 65 or older per 100 people aged 0–14`와 같이 산출 방법을 직접 설명하는 문구는 넣지 않는다.
+- 고령화율, 노령화지수(ageing index / aging index), 노년부양비, 유소년부양비, 총부양비, 지방소멸위험지수 등 구별이 필요한 지표를 다룬다. 한국어 및 영어 명칭·정의·산출식은 사용자 단권화 자료 또는 신뢰할 만한 통계기관·학술자료에서 확인하고, 지표별 연령 기준 및 단위 차이를 검증한다. 지방소멸위험지수처럼 특정 국가/연구의 지표는 필요하면 적용 기준의 출처를 명시하되 계산 공식 자체는 제공하지 않는다.
+- 선다형에서는 같은 자료에 다른 지표의 공식을 잘못 적용한 결과 등을 오답 선택지로 활용할 수 있다. 모든 선택지를 사전 검산하여 유일한 정답 및 동일한 표시 정밀도를 확인한다. 정답, 산출식, 계산 과정, 지표 간 차이와 출처는 채점 후 해설에서 제공한다.
+- 이 규칙은 이후 인구지리 계산형 문항에 적용한다. 이미 게시된 회차 및 나머지 출제·채점·게시 규칙은 변경하지 않는다.
+
 ## Deployment
 Deploy study-backend/sync/worker.mjs to existing Cloudflare Worker with DB and SYNC_HMAC_KEY bindings intact. Health reports geoContentVersion:1. Verify no anonymous/Basic access, correct signed administrator access and Standard sequential availability. Existing DAY1–4 question files, grade JSON, D1 grade records, and 08:00 release timing must remain unchanged.
 
