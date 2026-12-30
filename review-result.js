@@ -67,7 +67,7 @@ window.ReviewResult=(()=>{
        if(x.clue)detail+=block("핵심 독해",esc(x.clue));
        if(x.explanation)detail+=block("해설",esc(x.explanation));
        if(visuals)detail+=visuals(x,source.report)||"";
-       if(x.material)detail+=block("단권화 자료",esc(x.material));
+       if(x.material)detail+=block("단권화 자료",geo&&GeoContent.materialHtml?GeoContent.materialHtml(x.material):esc(x.material));
        if(!detail)detail=block("해설","등록된 해설이 없습니다.");
      }else detail=block("해설","해설을 불러오지 못했습니다.");
    }

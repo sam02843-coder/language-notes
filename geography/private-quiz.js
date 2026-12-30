@@ -7,6 +7,24 @@ window.GeoContent=(()=>{
  const svgName=(day,n)=>"day-"+String(day).padStart(3,"0")+"-q"+String(n).padStart(2,"0")+".svg";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+ // Keep source titles readable while preserving their original external URLs.
+ function materialHtml(value){
+  const source=String(value??"");
+  let out="",cursor=0;
+  for(const match of source.matchAll(/https?:\/\/[^\s<>"']+/gi)){
+   const before=source.slice(cursor,match.index),address=match[0];
+   let url;
+   try{url=new URL(address);}catch{continue;}
+   if(!["http:","https:"].includes(url.protocol)||url.username||url.password)continue;
+   const markers=[...before.matchAll(/(?:출제 시 원어 추가 검증|보충 확인(?:\([^)]*\))?)\s*[:：]\s*/g)];
+   const start=markers.length?markers[markers.length-1].index:before.length;
+   const label=before.slice(start).trim().replace(/[:：]\s*$/,"").trim();
+   out+=esc(before.slice(0,start))+'<a class="grade-source-link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label||"원문 보기")+'</a>';
+   cursor=match.index+address.length;
+  }
+  return out+esc(source.slice(cursor));
+ }
+
  // Multiple-choice prompts use five final A.–E. lines, so old D1 quiz strings remain valid.
  function choice(q){
   if(typeof q!=="string")return null;
@@ -122,5 +140,5 @@ window.GeoContent=(()=>{
    }catch(e){status.textContent="등록 실패: "+(e?.message||"서버 확인 필요");}finally{upload.disabled=false;}
   };
  }
- return Object.freeze({filename,manifest,load,figure,diagramText,appendAdminPanel,choice,choiceField,choose,selected,choiceText,promptHtml,parts,choicePoints,keyRow,scoreGrid,gradeLabel,modelLabel,answerHtml,retryHtml});
+ return Object.freeze({filename,manifest,load,figure,diagramText,appendAdminPanel,choice,choiceField,choose,selected,choiceText,promptHtml,materialHtml,parts,choicePoints,keyRow,scoreGrid,gradeLabel,modelLabel,answerHtml,retryHtml});
 })();

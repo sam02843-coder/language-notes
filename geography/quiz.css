@@ -63,7 +63,7 @@
 .grade-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:10px}
 .grade-item summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;color:var(--geo-deep);font-weight:750}
 .grade-item summary span:last-child{white-space:nowrap}
-.grade-body{padding-top:14px;font-size:14px;display:grid;gap:10px}
+.grade-body{padding-top:14px;font-size:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;overflow-wrap:anywhere}
 .grade-body .question-text{font-size:16px;margin:0}
 .grade-answer{background:#f3f6ee;border-radius:9px;padding:10px;font-size:14px}
 .grade-answer strong{display:block}
@@ -120,3 +120,6 @@
 .geo-choice-list{padding-left:1.5em;margin:8px 0;line-height:1.6}
 .score-grid:has(>div:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:480px){.score-grid:has(>div:nth-child(3)) strong{font-size:20px}.score-grid:has(>div:nth-child(3)) div{padding:10px}}
+
+/* Source labels link to their original references without widening grade cards. */
+.grade-source-link{color:var(--geo-deep);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
