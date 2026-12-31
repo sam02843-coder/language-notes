@@ -25,7 +25,7 @@ window.QuizReview=(()=>{
    }finally{clearTimeout(timeout);}
   }
   async function cryptAAD(kind,generation,revision,data,encrypting,promptUser=true){
-   await credentials(promptUser);const aad=enc.encode("study-quiz-review-v1\n"+id+"\n"+scope+"\n"+slot+"\n"+generation+"\n"+kind+"\n"+revision);
+   await credentials(promptUser);const aad=enc.encode("study-quiz-review-v1\n"+id+"\n"+scope+"\n"+(ReviewResult.isRandom(slot)?"random":slot)+"\n"+generation+"\n"+kind+"\n"+revision);
    if(encrypting){const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad},key.encryption,enc.encode(JSON.stringify(data)));const b=K.b64(new Uint8Array(cipher));if(b.length>60000)throw Error("답안이 너무 깁니다.");return {iv:K.b64(iv),data:b};}
    return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:K.unb64(data.iv),additionalData:aad},key.encryption,K.unb64(data.data))));
   }
@@ -63,7 +63,7 @@ window.QuizReview=(()=>{
   if(!record){location.hash="";return true;}
   const qs=await questions(scope,record.refs),saved=await c.decrypt("draft",record);await c.credentials(true);if(location.hash!==hash)return true;
   // A failed network save leaves an encrypted, account- and generation-bound fallback on this device.
-  const localKey="quiz-review-local:v1:"+c.id+":"+scope+":"+slot+":"+record.generation;
+  const localKey="quiz-review-local:v1:"+c.id+":"+scope+":"+(ReviewResult.isRandom(slot)?"random":slot)+":"+record.generation;
   const readLocal=()=>{try{return localStorage.getItem(localKey);}catch{return null;}};
   function clearLocal(expected){try{if(readLocal()===expected)localStorage.removeItem(localKey);}catch{}}
   let cached=readLocal(),recovered=null;
@@ -81,8 +81,8 @@ window.QuizReview=(()=>{
   if(location.hash!==hash)return true;
   let a=normal(scope,recovered||saved?.answers||(!record.result&&legacy?legacy.answers:null),qs.length,c.admin),busy=false;
   const initialDirty=!!recovered||(!saved&&!record.result&&Array.isArray(legacy?.answers));
-  const random=slot==="random",title=random?"무작위 복습 퀴즈":"DAY "+slot.slice(6)+" 다시 풀기",total=qs.reduce((n,q)=>n+q.points,0);
-  app.innerHTML=crumb+QuizDraft.heading(title,qs.length+"문항 · "+total+"점","복습 모드")+'<p class="muted">복습 성적은 최초 성적과 별도로 암호화 저장됩니다. 답안은 60초마다, 회차 목록으로 돌아갈 때 자동 임시저장됩니다.</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="review-count"></strong></div><div class="progress-track"><div id="review-fill" class="progress-fill"></div></div></div><form id="review-form"><section class="quiz-section">'+qs.map((q,i)=>questionHtml(q,i,a[i],c.admin,legacy?.decoratePrompt)).join("")+'</section><div class="submit-panel"><button class="quiz-button primary" type="submit">복습 답안 제출</button><p id="review-status" role="status"></p></div></form>'+(legacy?.vocabPanel?.()||"");
+  const random=ReviewResult.isRandom(slot),title=random?"무작위 복습 퀴즈":"DAY "+slot.slice(6)+" 다시 풀기",total=qs.reduce((n,q)=>n+q.points,0);
+  app.innerHTML=(random&&slot!=="random"?ReviewResult.historyCrumb:crumb)+QuizDraft.heading(title,qs.length+"문항 · "+total+"점","복습 모드")+'<p class="muted">복습 성적은 최초 성적과 별도로 암호화 저장됩니다. 답안은 60초마다, 회차 목록으로 돌아갈 때 자동 임시저장됩니다.</p><div class="quiz-progress"><div class="progress-top"><strong>작성 현황</strong><strong id="review-count"></strong></div><div class="progress-track"><div id="review-fill" class="progress-fill"></div></div></div><form id="review-form"><section class="quiz-section">'+qs.map((q,i)=>questionHtml(q,i,a[i],c.admin,legacy?.decoratePrompt)).join("")+'</section><div class="submit-panel"><button class="quiz-button primary" type="submit">복습 답안 제출</button><p id="review-status" role="status"></p></div></form>'+(legacy?.vocabPanel?.()||"");
   const form=app.querySelector("#review-form"),save=app.querySelector("#quiz-draft-save"),status=app.querySelector("#review-status"),submit=form.querySelector('button[type="submit"]');
   legacy?.attachVocab?.(form);
   const progress=()=>{const n=a.filter(x=>x.answer?.trim()||x.ko?.trim()||x.en?.trim()).length;app.querySelector("#review-count").textContent=n+"/"+qs.length+"문항";app.querySelector("#review-fill").style.width=(100*n/qs.length)+"%";};
@@ -115,7 +115,7 @@ window.QuizReview=(()=>{
    record=await c.write("result",record,ReviewResult.storeModels({rows:minimal,score,total,completedAt:new Date().toISOString()},rows,qs));
    autosave.finish();clearLegacy();
    if(location.hash!==hash)return;
-   location.hash=ReviewResult.resultHash(slot);
+   location.hash=ReviewResult.resultHash(slot==="random"&&record.round?"random-"+record.round:slot);
   }
   function selfgrade(rows){
    const essay=rows.map((r,i)=>({r,i})).filter(x=>Array.isArray(x.r.rubric));
@@ -127,22 +127,27 @@ window.QuizReview=(()=>{
   form.onsubmit=async e=>{e.preventDefault();if(busy||!confirm("복습 답안을 제출할까요? 기존 최초 성적은 변경되지 않습니다."))return;setBusy(true);status.textContent="채점 중…";try{await autosave.pause();const saved=await persist(JSON.parse(JSON.stringify(a)),true);if(!saved.synced){status.textContent=saved.message;return;}const rows=await grade();if(rows.some(r=>r.score===null)){selfgrade(rows);return;}await finish(rows,{});}catch(e){status.textContent=errMsg(e);}finally{autosave.resume();setBusy(false);}};
   progress();window.scrollTo(0,0);return true;
  }
+ let homePanel=null,homeIdentity="";
+ function resetHome(){homePanel=null;homeIdentity="";}
  function injectHome(scope,app){
-  if(!allowed(role()))return;const target=app.querySelector(".section-title");if(!target)return;const panel=document.createElement("section");panel.className="review-home submit-panel";panel.style.margin="0 0 20px";target.before(panel);
+  if(!allowed(role())){resetHome();return;}const target=app.querySelector(".section-title");if(!target)return;
+  const who=role().role+":"+identity(role())+":"+scope;
+  if(homePanel&&homeIdentity===who){target.before(homePanel);return;}
+  const panel=document.createElement("section");panel.className="review-home submit-panel";panel.style.margin="0 0 20px";target.before(panel);homePanel=panel;homeIdentity=who;
   const c=context(scope,"random");let loading=false;
   async function render(promptUser=false){
-   if(loading||!panel.isConnected)return;loading=true;panel.innerHTML='<p role="status">복습 퀴즈 확인 중…</p>';
-   try{const {record,eligible}=await c.read(promptUser);if(!panel.isConnected)return;
+   if(loading||!panel.isConnected||homePanel!==panel)return;loading=true;panel.innerHTML='<p role="status">복습 퀴즈 확인 중…</p>';
+   try{const {record,eligible,historyVersion}=await c.read(promptUser);if(!panel.isConnected||homePanel!==panel)return;
     const create=record?"새로운 복습 퀴즈 세트 만들기":"복습 퀴즈 세트 만들기";
-    panel.innerHTML='<div class="quiz-actions single" style="margin:0">'+(!record?'<button class="quiz-button primary" data-r="create">'+create+'</button>':!record.completed?'<button class="quiz-button primary" data-r="continue">복습 퀴즈 세트 이어서 풀기</button>':'<button class="quiz-button primary" data-r="create">'+create+'</button><button class="quiz-button" data-r="result">이전 복습 퀴즈 채점 결과 보기</button><button class="quiz-button" data-r="continue">이전 복습 퀴즈 다시 풀기</button>')+'</div>';
+    panel.innerHTML='<div class="quiz-actions single" style="margin:0">'+(!record?'<button class="quiz-button primary" data-r="create">'+create+'</button>':(!record.completed?'<button class="quiz-button primary" data-r="continue">복습 퀴즈 세트 이어서 풀기</button>':'<button class="quiz-button primary" data-r="create">'+create+'</button>')+'<a class="quiz-button" href="#review-list">복습 퀴즈 목록 보기</a>')+'</div>';
     panel.onclick=async e=>{const b=e.target.closest("[data-r]");if(!b||loading)return;const action=b.dataset.r;
      if(action==="continue"){location.hash="review-random";return;}
-     if(action==="result"){location.hash=ReviewResult.resultHash("random");return;}
      if(!eligible){alert(day2);return;}
-     if(record&&!confirm("새로운 복습 퀴즈 세트를 만들면 이전 복습 문제 세트와 채점 기록이 삭제됩니다. 계속하시겠습니까?"))return;
+     if(historyVersion!==1){alert(unavailable);return;}
+     if(record&&!confirm("새로운 복습 퀴즈 세트를 만들까요?"))return;
      b.disabled=true;try{await c.request(c.path,"POST",{expectedGeneration:record?.generation||null,expectedRevision:record?.revision??0},true);location.hash="review-random";}catch(err){alert(err.status===403?day2:errMsg(err));b.disabled=false;await render(true);}
     };
-   }catch(e){if(!panel.isConnected)return;panel.innerHTML='<button class="quiz-button" data-r="unlock">복습 퀴즈 세트 확인</button><p role="status">'+esc(e.status===404?unavailable:"복습 기록 확인을 위해 비밀번호 또는 서버 연결을 확인해 주세요.")+'</p>';panel.onclick=e=>{if(e.target.closest("[data-r]"))render(true);};}finally{loading=false;}
+   }catch(e){if(!panel.isConnected||homePanel!==panel)return;panel.innerHTML='<button class="quiz-button" data-r="unlock">복습 퀴즈 세트 확인</button><p role="status">'+esc(e.status===404?unavailable:"복습 기록 확인을 위해 비밀번호 또는 서버 연결을 확인해 주세요.")+'</p>';panel.onclick=e=>{if(e.target.closest("[data-r]"))render(true);};}finally{loading=false;}
   }
   render();
  }
@@ -164,5 +169,5 @@ window.QuizReview=(()=>{
   async function change(word,remove){for(let i=0;i<2;i++){try{return await put(remove?words.filter(w=>w!==word):normalize([...words,word]));}catch(e){if(e.status!==409||i===1)throw e;await pull();}}}
   return {words:words.slice(),change,migrated};
  }
- return Object.freeze({showDaily:(scope,day,app,legacy)=>show(scope,"daily-"+day,app,legacy),showRandom:(scope,app)=>show(scope,"random",app),injectHome,linkedResult,resultSlot:ReviewResult.slotFromHash,showResult:(scope,slot,app,visuals)=>ReviewResult.show(context(scope,slot),app,questions,visuals),vocab,errMsg});
+ return Object.freeze({showDaily:(scope,day,app,legacy)=>show(scope,"daily-"+day,app,legacy),showRandom:(scope,app,slot="random")=>show(scope,slot,app),showHistory:(scope,app)=>ReviewResult.showHistory(context(scope,"random"),app),solveSlot:ReviewResult.solveSlot,resetHome,injectHome,linkedResult,resultSlot:ReviewResult.slotFromHash,showResult:(scope,slot,app,visuals)=>ReviewResult.show(context(scope,slot),app,questions,visuals),vocab,errMsg});
 })();

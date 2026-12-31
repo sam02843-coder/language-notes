@@ -2,8 +2,40 @@
 window.ReviewResult=(()=>{
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const crumb='<nav class="quiz-crumb"><a href="#" class="quiz-button">← 회차 목록</a></nav>';
- const slotFromHash=hash=>hash==="#review-random/result"?"random":/^#day-([1-9]\d*)\/review-result$/.test(hash)?"daily-"+hash.match(/^#day-(\d+)/)[1]:null;
- const resultHash=slot=>slot==="random"?"#review-random/result":"#day-"+slot.slice(6)+"/review-result";
+ const isRandom=slot=>/^random(?:-[1-9]\d{0,6})?$/.test(slot);
+ const solveSlot=hash=>/^#review-(random(?:-[1-9]\d{0,6})?)$/.exec(hash)?.[1]||null;
+ const slotFromHash=hash=>/^#review-(random(?:-[1-9]\d{0,6})?)\/result$/.exec(hash)?.[1]||(/^#day-([1-9]\d*)\/review-result$/.test(hash)?"daily-"+hash.match(/^#day-(\d+)/)[1]:null);
+ const resultHash=slot=>isRandom(slot)?"#review-"+slot+"/result":"#day-"+slot.slice(6)+"/review-result";
+ const historyCrumb='<nav class="quiz-crumb"><a href="#review-list" class="quiz-button">← 복습 퀴즈 목록</a></nav>';
+ const historyDate=value=>{
+  const date=new Date(value);if(!value||!Number.isFinite(date.getTime()))return "날짜 정보 없음";
+  const parts=Object.fromEntries(new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date).map(x=>[x.type,x.value]));
+  return parts.year+"년 "+parts.month+"월 "+parts.day+"일 "+parts.hour+":"+parts.minute;
+ };
+ async function showHistory(c,app){
+   const hash=location.hash,current=()=>{if(location.hash!==hash)return false;try{c.assert();return true;}catch{return false;}};
+   const heading=crumb+'<div class="section-title"><h2>완료한 복습 퀴즈 목록</h2></div>';
+   if(!current())return;
+   app.innerHTML=heading+'<p role="status">복습 퀴즈 목록 불러오는 중…</p>';
+   try{
+     const {records}=await c.request(c.prefix+"reviews/"+c.scope+"/history","GET",undefined,true);
+     if(!Array.isArray(records))throw Error("invalid history");
+     if(records.length)await c.credentials(true);
+     const items=await Promise.all(records.map(async r=>{
+       if(!Number.isSafeInteger(r.round)||r.round<1||r.round>9999999)throw Error("invalid round");
+       const v=await c.decrypt("result",r,true);
+       if(!v||!Number.isFinite(v.score)||!Number.isFinite(v.total))throw Error("invalid result");
+       return {round:r.round,value:v};
+     }));
+     if(!current())return;
+     app.innerHTML=heading+(items.length?'<div class="quiz-day-list">'+items.sort((a,b)=>b.round-a.round).map(({round,value:v})=>'<article class="quiz-day"><div class="day-top"><div><div class="day-number">복습 퀴즈 '+round+'회</div><p class="day-date">'+esc(historyDate(v.completedAt))+'</p></div><span class="day-status">학습 완료</span></div><div class="day-info"><strong>'+esc(v.score)+'/'+esc(v.total)+'점</strong></div><div class="quiz-actions"><a class="quiz-button primary" href="'+resultHash("random-"+round)+'">채점 결과 보기</a><a class="quiz-button" href="#review-random-'+round+'">다시 풀기</a></div></article>').join("")+'</div>':'<p class="muted">완료한 복습 퀴즈가 없습니다.</p>');
+     window.scrollTo(0,0);
+   }catch(e){
+     if(!current())return;
+     app.innerHTML=heading+'<div class="submit-panel"><p role="alert">복습 퀴즈 목록을 불러오지 못했습니다.</p><button class="quiz-button" type="button">다시 시도</button></div>';
+     app.querySelector("button").onclick=()=>showHistory(c,app);
+   }
+ }
  const modelFor=(q,r)=>q.type==="dual"?{correctKo:r.correctKo,correctEn:r.correctEn}:q.type==="choice"&&q.options===undefined?{correctChoice:r.correctChoice}:{correct:r.correct,...(q.type==="choice"?{correctChoice:r.correctChoice}:{})};
  const hasModel=(q,m)=>!!m&&(q.type==="dual"?typeof m.correctKo==="string"&&typeof m.correctEn==="string":q.type==="choice"?/^[A-E]$/.test(m.correctChoice||""):typeof m.correct==="string");
  const validRows=(rows,qs)=>Array.isArray(rows)&&rows.length===qs.length&&rows.every((r,i)=>r&&r.day===qs[i].day&&r.index===qs[i].index);
@@ -74,9 +106,9 @@ window.ReviewResult=(()=>{
    return '<details class="grade-item"><summary><span>Q'+(i+1)+'. DAY '+q.day+' · Q'+(q.index+1)+'</span><span>'+esc(verdict)+'</span></summary><div class="grade-body">'+question+block("모범 답안",model,"grade-answer")+block("복습 제출 답안",answer)+detail+'</div></details>';
  }
  async function show(c,app,questions,visuals){
-   const hash=location.hash,random=c.slot==="random",day=c.slot.slice(6),title=random?"무작위 복습 퀴즈 채점 결과":"DAY "+day+" 복습 퀴즈 채점 결과";
+   const hash=location.hash,random=isRandom(c.slot),day=c.slot.slice(6),title=random?"무작위 복습 퀴즈 채점 결과":"DAY "+day+" 복습 퀴즈 채점 결과";
    const current=()=>{if(location.hash!==hash)return false;try{c.assert();return true;}catch{return false;}};
-   const heading=crumb+'<div class="quiz-heading"><h1>'+title+'</h1></div>';
+   const heading=(random?historyCrumb:crumb)+'<div class="quiz-heading"><h1>'+title+'</h1></div>';
    if(!current())return;
    // Unlock the owner grade key only when owner explanations are requested.
    if(c.admin&&!await GeoCrypto.ready()){
@@ -100,8 +132,8 @@ window.ReviewResult=(()=>{
      if(!current())return;
      const [models,original]=await Promise.all([modelsFor(c,record,value,qs),c.admin?originalGrades(c.scope,qs).catch(()=>new Map()):null]);
      if(!current())return;
-     const retry=random?"#review-random":"#day-"+day+"/retry",back=random?"#":"#day-"+day+"/result";
-     app.innerHTML=heading+'<div class="submit-panel"><h2>'+esc(value.score)+' / '+esc(value.total)+'점</h2></div><section class="quiz-section">'+qs.map((q,i)=>rowHtml(c.scope,q,value.rows[i],models[i],original,visuals,c.admin,i)).join("")+'</section><div class="quiz-actions"><a class="quiz-button primary" href="'+retry+'">다시 풀기</a><a class="quiz-button" href="'+back+'">'+(random?"회차 목록":"최초 채점 결과")+'</a></div>';
+     const retry=random?"#review-"+c.slot:"#day-"+day+"/retry",back=random?"#review-list":"#day-"+day+"/result";
+     app.innerHTML=heading+'<div class="submit-panel"><h2>'+esc(value.score)+' / '+esc(value.total)+'점</h2></div><section class="quiz-section">'+qs.map((q,i)=>rowHtml(c.scope,q,value.rows[i],models[i],original,visuals,c.admin,i)).join("")+'</section><div class="quiz-actions"><a class="quiz-button primary" href="'+retry+'">다시 풀기</a><a class="quiz-button" href="'+back+'">'+(random?"복습 퀴즈 목록":"최초 채점 결과")+'</a></div>';
      window.scrollTo(0,0);
    }catch(e){
      if(!current())return;
@@ -109,5 +141,5 @@ window.ReviewResult=(()=>{
      app.querySelector("button").onclick=()=>show(c,app,questions,visuals);
    }
  }
- return Object.freeze({slotFromHash,resultHash,storeModels,show});
+ return Object.freeze({isRandom,solveSlot,slotFromHash,resultHash,storeModels,show,showHistory,historyCrumb});
 })();

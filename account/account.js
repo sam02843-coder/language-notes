@@ -49,9 +49,10 @@
    for(const {scope,results,failed,manifestError} of groups){
      const section=make("h3",scope.title);
      if(scope.path==="geomorphology")section.className="stats-note";
-     if(manifestError){statsContent.append(section,make("p","성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.","account-muted"));continue;}
+     const history=make("a","복습 퀴즈 내역 확인하기 >","stats-review-link");history.href="../"+scope.path+"/#review-list";
+     if(manifestError){statsContent.append(section,make("p","성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.","account-muted"),history);continue;}
      if(!results.length){
-       statsContent.append(section,make("p",failed?"성적을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.":"아직 채점된 퀴즈가 없습니다.","account-muted"));
+       statsContent.append(section,make("p",failed?"성적을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.":"아직 채점된 퀴즈가 없습니다.","account-muted"),history);
        continue;
      }
      if(failed)messages.push(scope.title+": "+failed+"개 회차의 성적을 불러오지 못했습니다.");
@@ -70,8 +71,7 @@
        row.append(cell,...grade.cells.map(value=>make("td",value)));tbody.append(row);
      }
      table.append(head,tbody);
-     if(scope.path==="geography")statsContent.append(metrics,section,table);
-     else statsContent.append(section,metrics,table);
+     statsContent.append(section,metrics,table,history);
    }
    statsStatus.textContent=messages.length?messages.join(" ")+" 확인된 성적만 집계합니다.":"";
    statsContent.hidden=false;
