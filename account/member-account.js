@@ -11,7 +11,7 @@ if(!standard)$("quiz-stats").hidden=true;
 let gradeKey=null,busy=false,statsVersion=0;
 const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t??"";return e;};
 const decryptGeomorph=(r,kind,key,day)=>StudyMembers.decryptGeomorphGrade(r,key,kind,day);
-function historyLink(path){const a=make("a","복습 퀴즈 내역 확인하기 >");a.className="stats-review-link";a.href="../"+path+"/#review-list";return a;}
+function historyLink(path){const a=make("a","복습 퀴즈 내역 확인하기");a.className="stats-review-link";a.href="../"+path+"/#review-list";return a;}
 function showGrades(content,title,path,labels,grades){
  const section=make("section"),heading=make("h3",title);section.append(heading);content.append(section);
  if(!grades.length){const empty=make("p","아직 채점된 퀴즈가 없습니다.");empty.className="account-muted";section.append(empty,historyLink(path));return;}

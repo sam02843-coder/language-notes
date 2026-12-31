@@ -28,7 +28,7 @@ window.ReviewResult=(()=>{
        return {round:r.round,value:v};
      }));
      if(!current())return;
-     app.innerHTML=heading+(items.length?'<div class="quiz-day-list">'+items.sort((a,b)=>b.round-a.round).map(({round,value:v})=>'<article class="quiz-day"><div class="day-top"><div><div class="day-number">복습 퀴즈 '+round+'회</div><p class="day-date">'+esc(historyDate(v.completedAt))+'</p></div><span class="day-status">학습 완료</span></div><div class="day-info"><strong>'+esc(v.score)+'/'+esc(v.total)+'점</strong></div><div class="quiz-actions"><a class="quiz-button primary" href="'+resultHash("random-"+round)+'">채점 결과 보기</a><a class="quiz-button" href="#review-random-'+round+'">다시 풀기</a></div></article>').join("")+'</div>':'<p class="muted">완료한 복습 퀴즈가 없습니다.</p>');
+     app.innerHTML=heading+(items.length?'<div class="quiz-day-list">'+items.sort((a,b)=>b.round-a.round).map(({round,value:v})=>'<article class="quiz-day"><div class="day-top"><div><div class="day-number review-round-title">복습 퀴즈 '+round+'회</div><p class="day-date">'+esc(historyDate(v.completedAt))+'</p></div><span class="day-status">학습 완료</span></div><div class="day-info"><strong>'+esc(v.score)+'/'+esc(v.total)+'점</strong></div><div class="quiz-actions"><a class="quiz-button primary" href="'+resultHash("random-"+round)+'">채점 결과 보기</a><a class="quiz-button" href="#review-random-'+round+'">다시 풀기</a></div></article>').join("")+'</div>':'<p class="muted">완료한 복습 퀴즈가 없습니다.</p>');
      window.scrollTo(0,0);
    }catch(e){
      if(!current())return;

@@ -44,7 +44,8 @@
 .stats-table th{color:var(--muted);font-weight:650}
 .stats-table td:first-child a{color:var(--teal-dark);font-weight:700;text-decoration:none}
 .stats-note{margin-top:10px}
-.stats-review-link{display:flex;justify-content:flex-end;align-items:center;min-height:42px;padding:8px 3px;margin:4px 0 8px;color:var(--teal-dark);font-size:13px;font-weight:700;text-decoration:none}
+.stats-review-link{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:42px;padding:8px 3px;margin:4px 0 8px;color:var(--teal-dark);font-size:13px;font-weight:700;text-decoration:none}
+.stats-review-link::after{content:"";width:7px;height:7px;flex:0 0 7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin-right:3px}
 .stats-review-link:hover,.stats-review-link:focus-visible{text-decoration:underline}
 @media(max-width:480px){.account-main h1{margin-bottom:20px}.profile-card{padding:18px}.account-stats summary,.reset-row{padding:15px;min-height:57px;font-size:15px}.stats-body{padding:0 15px 15px}.reset-status{font-size:11px}.account-main h1,.account-section-heading{font-size:18px}.stats-metric strong{font-size:19px}}
 @media(max-width:480px){.stats-table{font-size:12px}.stats-table th,.stats-table td{padding-inline:2px}}

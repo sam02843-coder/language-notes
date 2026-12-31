@@ -49,7 +49,7 @@
    for(const {scope,results,failed,manifestError} of groups){
      const section=make("h3",scope.title);
      if(scope.path==="geomorphology")section.className="stats-note";
-     const history=make("a","복습 퀴즈 내역 확인하기 >","stats-review-link");history.href="../"+scope.path+"/#review-list";
+     const history=make("a","복습 퀴즈 내역 확인하기","stats-review-link");history.href="../"+scope.path+"/#review-list";
      if(manifestError){statsContent.append(section,make("p","성적 목록을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.","account-muted"),history);continue;}
      if(!results.length){
        statsContent.append(section,make("p",failed?"성적을 불러오지 못했습니다. 통계를 닫고 다시 열어 주세요.":"아직 채점된 퀴즈가 없습니다.","account-muted"),history);

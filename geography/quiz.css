@@ -13,6 +13,7 @@
 .day-status.open{background:var(--geo-tint);color:var(--geo)}
 .day-status.pending{background:#f5eddc;color:#85642d}
 .quiz-day .day-number{font-size:32px}
+.quiz-day .review-round-title{font-size:28px}
 .day-info{margin-top:14px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px;flex-wrap:wrap}
 .day-info strong{color:var(--geo-deep);font-size:18px}
 .quiz-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
