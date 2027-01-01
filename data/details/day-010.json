@@ -1,0 +1,161 @@
+{
+  "day": 10,
+  "en": {},
+  "es": {
+    "la cabeza": "머리",
+    "el pelo": "머리카락 · 털",
+    "la cara": "얼굴",
+    "el ojo": "눈",
+    "la nariz": "코",
+    "la boca": "입",
+    "el diente": "이 · 치아",
+    "la oreja": "귀 (귓바퀴)",
+    "el cuello": "목 · 옷깃",
+    "el brazo": "팔",
+    "la mano": "손",
+    "el dedo": "손가락 · 발가락",
+    "la pierna": "다리",
+    "el pie": "발",
+    "la espalda": "등",
+    "la camisa": "셔츠",
+    "la camiseta": "티셔츠",
+    "el pantalón": "바지",
+    "el vestido": "원피스 · 드레스",
+    "el zapato": "신발 · 구두",
+    "el calcetín": "양말",
+    "la chaqueta": "재킷 · 상의"
+  },
+  "esHints": {
+    "la cabeza": "라틴어 caput(머리) → 속라틴어 capitia에서 유래.",
+    "el pelo": "라틴어 pilus(털)에서 유래.",
+    "la cara": "그리스어 kara(머리, 얼굴) → 속라틴어 cara에서 유래.",
+    "el ojo": "라틴어 oculus(눈)에서 유래 → 영어 ocular(눈의)과 같은 어원.",
+    "la nariz": "라틴어 nares(콧구멍)에서 유래.",
+    "la boca": "라틴어 bucca(볼, 입)에서 유래.",
+    "el diente": "라틴어 dens, dentis(이)에서 유래 → 영어 dental(치아의)과 같은 어원.",
+    "la oreja": "라틴어 auricula(귀)에서 유래.",
+    "el cuello": "라틴어 collum(목)에서 유래 → 영어 collar(옷깃)와 관련.",
+    "el brazo": "그리스어 brachion(팔) → 라틴어 brachium에서 유래.",
+    "la mano": "라틴어 manus(손)에서 유래 → 영어 manual(손의, 수동의)과 같은 어원.",
+    "el dedo": "라틴어 digitus(손가락, 발가락)에서 유래 → 영어 digit와 같은 어원.",
+    "la pierna": "라틴어 perna(다리, 넓적다리)에서 유래.",
+    "el pie": "라틴어 pes, pedis(발)에서 유래 → 영어 pedal(페달, 발의)과 관련.",
+    "la espalda": "후기 라틴어 spathula(견갑골, 주걱)에서 유래.",
+    "la camisa": "켈트어 기원의 후기 라틴어 camisia(셔츠)에서 유래.",
+    "la camiseta": "camisa(셔츠) + 축소 접미사 -eta.",
+    "el pantalón": "프랑스어 pantalon(바지)에서 유래.",
+    "el vestido": "라틴어 vestitus(옷, 옷을 입은)에서 유래 → 영어 vest와 관련.",
+    "el zapato": "스페인 왕립학술원 사전은 튀르키예어 zabata에서 유래한 것으로 설명.",
+    "la chaqueta": "프랑스어 jaquette → 스페인어 jaqueta → chaqueta에서 유래."
+  },
+  "kanjiHints": {
+    "言": {
+      "radical": "言 (말씀 언)",
+      "examples": [
+        "언어(言語)",
+        "발언(發言)",
+        "언행(言行)"
+      ],
+      "hint": "입으로 생각을 말하는 모습을 연상."
+    },
+    "話": {
+      "radical": "言 (말씀 언)",
+      "components": "舌(혀 설) 모양",
+      "examples": [
+        "회화(會話)",
+        "전화(電話)",
+        "대화(對話)"
+      ],
+      "hint": "말(言)과 혀(舌)로 사람과 이야기를 나누는 모습을 연상."
+    },
+    "答": {
+      "radical": "竹 (대 죽)",
+      "components": "合(합할 합)",
+      "examples": [
+        "답변(答辯)",
+        "응답(應答)",
+        "정답(正答)"
+      ],
+      "hint": "대나무(竹)로 만든 필기 도구로 질문에 맞는(合) 답을 적는 모습을 연상."
+    },
+    "歌": {
+      "radical": "欠 (하품 흠)",
+      "components": "哥(형 가)",
+      "examples": [
+        "가수(歌手)",
+        "가사(歌詞)",
+        "가창(歌唱)"
+      ],
+      "hint": "입을 크게 벌려(欠) 소리 내어 노래 부르는 모습을 연상."
+    },
+    "笑": {
+      "radical": "竹 (대 죽)",
+      "components": "아래쪽 夭(일찍 죽을 요) 모양",
+      "examples": [
+        "미소(微笑)",
+        "폭소(爆笑)",
+        "실소(失笑)"
+      ],
+      "hint": "대나무(竹) 아래에서 활짝 웃는 모습을 연상."
+    },
+    "泣": {
+      "radical": "氵 (삼수변, 水의 변형)",
+      "components": "立(설 립)",
+      "examples": [
+        "읍소(泣訴)",
+        "감읍(感泣)"
+      ],
+      "hint": "서서(立) 눈물(氵)을 흘리는 모습을 연상."
+    },
+    "怒": {
+      "radical": "心 (마음 심)",
+      "components": "奴(종 노)",
+      "examples": [
+        "분노(憤怒)",
+        "격노(激怒)",
+        "노기(怒氣)"
+      ],
+      "hint": "마음(心)에 화가 치밀어 오르는 모습을 연상."
+    },
+    "困": {
+      "radical": "囗 (큰입구, 에울 위)",
+      "components": "木(나무 목)",
+      "examples": [
+        "곤란(困難)",
+        "빈곤(貧困)",
+        "곤경(困境)"
+      ],
+      "hint": "나무(木)가 울타리(囗)에 갇혀 자라기 어려운 모습을 연상."
+    },
+    "忘": {
+      "radical": "心 (마음 심)",
+      "components": "亡(망할 망)",
+      "examples": [
+        "망각(忘却)",
+        "건망증(健忘症)",
+        "망년회(忘年會)"
+      ],
+      "hint": "마음(心)속에 있던 기억이 사라지는(亡) 모습을 연상."
+    },
+    "覚": {
+      "radical": "見 (볼 견)",
+      "components": "윗부분 冖(민갓머리)와 작은 획",
+      "examples": [
+        "감각(感覺)",
+        "자각(自覺)",
+        "각성(覺醒)"
+      ],
+      "hint": "새로운 것을 보고(見) 깨달아 기억하는 모습을 연상."
+    },
+    "考": {
+      "radical": "耂 (老의 변형, 늙을 로)",
+      "components": "아랫부분 丂 모양",
+      "examples": [
+        "사고(思考)",
+        "참고(參考)",
+        "고찰(考察)"
+      ],
+      "hint": "오랜 경험을 가진 어른(耂)이 깊이 생각하는 모습을 연상."
+    }
+  }
+}
